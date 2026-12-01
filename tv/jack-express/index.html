@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV</title>
+<!-- Bumerangue TV. A mesma página serve para todas as lojas: o que muda fica em config.json (cores, anúncios,
+     cidade) e dados.json (notícias, cotação, clima, gerado pelo _tv/buscar-dados.mjs). Original em src/tv/tv.html. -->
+<style>
+  :root { --fundo: #0b5cff; --fundo2: #0838a8; --texto: #fff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; cursor: none; }
+  body { font-family: Roboto, system-ui, "Segoe UI", sans-serif; color: var(--texto); }
+  #palco { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+    display: grid; grid-template-columns: 1fr 440px; grid-template-rows: minmax(0, 1fr) 120px;
+    background: linear-gradient(160deg, var(--fundo), var(--fundo2)); }
+
+  /* Área que gira */
+  #giro { position: relative; margin: 40px 0 32px 40px; border-radius: 36px; overflow: hidden;
+    box-shadow: 0 20px 60px rgb(0 0 0 / .35); }
+  .tela { position: absolute; inset: 0; padding: 72px 80px 64px; display: flex; flex-direction: column;
+    opacity: 0; transition: opacity .8s ease; }
+  .tela.ativa { opacity: 1; }
+  .tag { align-self: flex-start; padding: 10px 26px; border-radius: 999px; background: rgb(255 255 255 / .22);
+    font-size: 34px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+  .manchete { margin: auto 0; font-size: 82px; line-height: 1.12; font-weight: 800; letter-spacing: -.01em;
+    text-wrap: balance; }
+  .manchete.longa { font-size: 68px; }
+  .rodape-tela { font-size: 32px; opacity: .85; }
+  .anuncio { align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(circle at 50% 30%, rgb(255 255 255 / .18), transparent 60%), var(--fundo2); }
+  .anuncio .emoji { font-size: 180px; line-height: 1; }
+  .anuncio h2 { margin: 36px 0 0; font-size: 104px; line-height: 1.05; font-weight: 800; text-wrap: balance; }
+  .anuncio p { margin: 28px 0 0; max-width: 1200px; font-size: 54px; line-height: 1.25; opacity: .95; text-wrap: balance; }
+  .anuncio.imagem { padding: 0; background: #000; }
+  .anuncio.imagem img { width: 100%; height: 100%; object-fit: contain; }
+  .previsao { background: linear-gradient(160deg, #0e7490, #164e63); }
+  .previsao .dias { margin: auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .dia { padding: 44px 52px; border-radius: 28px; background: rgb(255 255 255 / .14); }
+  .dia h3 { margin: 0; font-size: 48px; font-weight: 700; opacity: .9; }
+  .dia .grande { display: flex; align-items: center; gap: 28px; margin-top: 18px; font-size: 120px; font-weight: 800; }
+  .dia .grande span:first-child { font-size: 130px; }
+  .dia .desc { margin-top: 12px; font-size: 44px; }
+  .dia .min { opacity: .75; font-size: 72px; }
+  #barra { position: absolute; left: 0; bottom: 0; height: 8px; background: rgb(255 255 255 / .6); width: 0; }
+
+  /* Coluna da direita */
+  #lado { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 40px 40px 32px; min-height: 0; text-align: center; }
+  #logo { width: 100%; padding: 14px; border-radius: 28px; background: #fff; }
+  #logo img { display: block; width: 100%; max-height: 170px; object-fit: contain; }
+  #hora { font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  #data { margin-top: -8px; font-size: 40px; opacity: .9; }
+  #agora { font-size: 56px; font-weight: 700; }
+  #qr { margin-top: auto; width: 100%; padding: 20px 20px 16px; border-radius: 28px; background: #fff; color: var(--fundo2); }
+  #qr img { display: block; width: 230px; height: 230px; margin: 0 auto; }
+  #qr div { margin-top: 10px; font-size: 27px; font-weight: 700; line-height: 1.2; }
+
+  /* Faixa de baixo */
+  #faixa { grid-column: 1 / -1; display: flex; align-items: center; overflow: hidden; background: rgb(0 0 0 / .55);
+    font-size: 46px; font-weight: 600; white-space: nowrap; }
+  #faixa .rolo { display: inline-flex; animation: rolar linear infinite; will-change: transform; }
+  #faixa .item { padding: 0 44px; }
+  #faixa .sep { opacity: .5; }
+  #faixa .sobe { color: #86efac; } #faixa .desce { color: #fca5a5; }
+  #faixa .credito { font-size: 28px; opacity: .6; }
+  @keyframes rolar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div id="giro"><div id="barra"></div></div>
+  <aside id="lado">
+    <div id="logo" hidden><img alt=""></div>
+    <div><div id="hora">--:--</div><div id="data"></div></div>
+    <div id="agora"></div>
+    <div id="qr" hidden><img alt="QR code"><div></div></div>
+  </aside>
+  <div id="faixa"></div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const FUSO = 'America/Sao_Paulo';
+  const inicio = Date.now();
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, texto) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texto != null) e.textContent = texto;
+    return e;
+  };
+  // Guarda local: se a internet cair, a TV continua com o que já tinha. Nunca pode travar a página.
+  const guarda = {
+    get(k) { try { return JSON.parse(localStorage.getItem('tv:' + k)); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem('tv:' + k, JSON.stringify(v)); } catch { /* sem espaço ou bloqueado */ } },
+  };
+
+  let cfg = null;
+  let dados = {};
+  let versao = null;
+
+  // ---------- encaixa 1920×1080 em qualquer tela ----------
+  function encaixar() {
+    const p = $('#palco');
+    const e = Math.min(innerWidth / 1920, innerHeight / 1080);
+    p.style.transform = `translate(${(innerWidth - 1920 * e) / 2}px, ${(innerHeight - 1080 * e) / 2}px) scale(${e})`;
+  }
+  addEventListener('resize', encaixar);
+  encaixar();
+
+  // ---------- dados ----------
+  async function json(arq) {
+    const r = await fetch(`${arq}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(arq + ' ' + r.status);
+    return r.json();
+  }
+
+  async function carregar() {
+    try { cfg = await json('config.json'); guarda.set('cfg', cfg); } catch { cfg = cfg || guarda.get('cfg'); }
+    try {
+      const d = await json('dados.json');
+      if (versao && d.versao && d.versao !== versao) { location.reload(); return; }
+      versao = versao || d.versao;
+      const velho = guarda.get('dados') || {};
+      dados = { ...d, noticias: d.noticias || velho.noticias, cotacao: d.cotacao || velho.cotacao, clima: d.clima || velho.clima };
+      guarda.set('dados', dados);
+    } catch {
+      if (!dados.geradoEm) dados = guarda.get('dados') || {};
+    }
+    aplicarMarca();
+    montarFaixa();
+  }
+
+  const fresco = (parte, horas) => parte && parte.em && Date.now() - Date.parse(parte.em) < horas * 3600e3;
+
+  // ---------- marca ----------
+  let marcaAplicada = false;
+  function aplicarMarca() {
+    if (!cfg || marcaAplicada) return;
+    marcaAplicada = true;
+    const r = document.documentElement.style;
+    r.setProperty('--fundo', cfg.cores.fundo);
+    r.setProperty('--fundo2', cfg.cores.fundoEscuro);
+    r.setProperty('--texto', cfg.cores.texto);
+    document.title = `${cfg.nome} · TV`;
+    if (cfg.logo) { $('#logo img').src = cfg.logo; $('#logo img').alt = cfg.nome; $('#logo').hidden = false; }
+    if (cfg.qr && cfg.qr.imagem) {
+      $('#qr img').src = cfg.qr.imagem;
+      $('#qr div').textContent = cfg.qr.texto || '';
+      $('#qr').hidden = false;
+    }
+  }
+
+  // ---------- relógio ----------
+  const fmtHora = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' });
+  const fmtData = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, weekday: 'short', day: '2-digit', month: '2-digit' });
+  const horaLocal = () => Number(new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+  function relogio() {
+    const agora = new Date();
+    $('#hora').textContent = fmtHora.format(agora);
+    $('#data').textContent = fmtData.format(agora).replace('.', '').replace(',', '');
+    const c = dados.clima;
+    $('#agora').textContent = fresco(c, 6) ? `${tempo(c.agora.simbolo)[0]} ${c.agora.temp}°` : '';
+    // Recarrega uma vez de madrugada: navegador ligado dias seguidos fica lento.
+    if (horaLocal() === 4 && Date.now() - inicio > 2 * 3600e3) location.reload();
+  }
+
+  // ---------- clima ----------
+  function tempo(simbolo) {
+    if (!simbolo) return ['🌡️', ''];
+    const noite = simbolo.endsWith('_night');
+    const s = simbolo.replace(/_(day|night|polartwilight)$/, '');
+    if (s.includes('thunder')) return ['⛈️', 'Tempestade'];
+    if (s.includes('heavyrain')) return ['🌧️', 'Chuva forte'];
+    if (s.includes('lightrain')) return ['🌦️', 'Chuva fraca'];
+    if (s.includes('rain')) return ['🌧️', 'Chuva'];
+    if (s.includes('sleet') || s.includes('snow')) return ['🌨️', 'Frio com chuva'];
+    return ({
+      clearsky: [noite ? '🌙' : '☀️', 'Céu limpo'],
+      fair: [noite ? '🌙' : '🌤️', 'Poucas nuvens'],
+      partlycloudy: ['⛅', 'Parcialmente nublado'],
+      cloudy: ['☁️', 'Nublado'],
+      fog: ['🌫️', 'Neblina'],
+    })[s] || ['🌡️', ''];
+  }
+
+  // ---------- faixa de baixo ----------
+  // Formatado à mão: o navegador de alguns TV box não tem os dados de idioma e mostraria 5.59 em vez de 5,59.
+  const real = (v) => Number(v).toFixed(2).replace('.', ',');
+  let faixaAtual = '';
+  function montarFaixa() {
+    const itens = [];
+    const q = dados.cotacao;
+    if (fresco(q, 26)) {
+      for (const [nome, m] of [['Dólar', q.dolar], ['Euro', q.euro]]) {
+        const sobe = m.variacao >= 0;
+        itens.push([`${nome} R$ ${real(m.valor)} `, '', `${sobe ? '▲' : '▼'} ${real(Math.abs(m.variacao))}%`, sobe ? 'sobe' : 'desce']);
+      }
+    }
+    const c = dados.clima;
+    if (fresco(c, 6)) {
+      const h = c.hoje, a = c.amanha;
+      if (h.max != null) itens.push([`${c.cidade} hoje: ${tempo(h.simbolo)[0]} máx ${h.max}° · mín ${h.min}°`]);
+      if (a.max != null) itens.push([`Amanhã: ${tempo(a.simbolo)[0]} ${a.max}° / ${a.min}°${c.chuvaAmanha ? ' · chuva' : ''}`]);
+    }
+    for (const r of (cfg && cfg.recados) || []) itens.push([r]);
+    if (fresco(c, 6)) itens.push([c.credito, 'credito']);
+
+    const chave = JSON.stringify(itens);
+    if (chave === faixaAtual) return;
+    faixaAtual = chave;
+    const faixa = $('#faixa');
+    faixa.replaceChildren();
+    if (!itens.length) return;
+    const rolo = el('div', 'rolo');
+    for (let vez = 0; vez < 2; vez++) {
+      for (const [texto, cls, extra, clsExtra] of itens) {
+        const i = el('span', 'item ' + (cls || ''), texto);
+        if (extra) i.append(el('span', clsExtra, extra));
+        rolo.append(i, el('span', 'sep', '•'));
+      }
+    }
+    faixa.append(rolo);
+    requestAnimationFrame(() => { rolo.style.animationDuration = `${rolo.scrollWidth / 2 / 110}s`; });
+  }
+
+  // ---------- telas que giram ----------
+  function haQuanto(iso) {
+    const min = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (min < 60) return `há ${Math.max(1, min)} min`;
+    const h = Math.round(min / 60);
+    return `há ${h} h`;
+  }
+
+  function telaNoticia(n) {
+    const t = el('section', 'tela');
+    t.style.background = `linear-gradient(160deg, ${n.cor || '#334155'}, #0f172a)`;
+    t.append(el('div', 'tag', n.assunto || 'Notícia'));
+    t.append(el('div', 'manchete' + (n.titulo.length > 90 ? ' longa' : ''), n.titulo));
+    t.append(el('div', 'rodape-tela', `${n.fonte} · ${haQuanto(n.quando)}`));
+    return t;
+  }
+
+  function telaAnuncio(a) {
+    const t = el('section', 'tela anuncio' + (a.imagem ? ' imagem' : ''));
+    if (a.imagem) {
+      const img = el('img');
+      img.src = a.imagem;
+      img.alt = a.titulo || '';
+      t.append(img);
+      return t;
+    }
+    if (a.emoji) t.append(el('div', 'emoji', a.emoji));
+    if (a.titulo) t.append(el('h2', null, a.titulo));
+    if (a.texto) t.append(el('p', null, a.texto));
+    return t;
+  }
+
+  function telaPrevisao(c) {
+    const t = el('section', 'tela previsao');
+    t.append(el('div', 'tag', `Previsão · ${c.cidade}`));
+    const dias = el('div', 'dias');
+    for (const [nome, d] of [['Hoje', c.hoje], ['Amanhã', c.amanha]]) {
+      if (d.max == null) continue;
+      const [emoji, desc] = tempo(d.simbolo);
+      const caixa = el('div', 'dia');
+      caixa.append(el('h3', null, nome));
+      const g = el('div', 'grande');
+      g.append(el('span', null, emoji), el('span', null, `${d.max}°`), el('span', 'min', `${d.min}°`));
+      caixa.append(g, el('div', 'desc', d.chuvaMm >= 1 ? `${desc || 'Chuva'} · ${real(d.chuvaMm).replace(/,0+$/, '')} mm` : desc));
+      dias.append(caixa);
+    }
+    t.append(dias, el('div', 'rodape-tela', c.credito));
+    return t;
+  }
+
+  function anunciosValidos() {
+    const h = horaLocal();
+    const chuva = fresco(dados.clima, 6) && dados.clima.chuvaAmanha;
+    return ((cfg && cfg.anuncios) || []).filter((a) => {
+      if (a.quando === 'chuva-amanha' && !chuva) return false;
+      if (a.horas && !(h >= a.horas[0] && h < a.horas[1])) return false;
+      return true;
+    });
+  }
+
+  let passo = 0, iNoticia = 0, iAnuncio = 0;
+  function proxima() {
+    passo++;
+    const noticias = (dados.noticias && dados.noticias.itens || []).filter((n) => Date.now() - Date.parse(n.quando) < 30 * 3600e3);
+    const anuncios = anunciosValidos();
+    const cada = (cfg && cfg.anunciosACada) || 3;
+    if (passo % 10 === 0 && fresco(dados.clima, 6)) return telaPrevisao(dados.clima);
+    if ((passo % (cada + 1) === 0 || !noticias.length) && anuncios.length) return telaAnuncio(anuncios[iAnuncio++ % anuncios.length]);
+    if (noticias.length) return telaNoticia(noticias[iNoticia++ % noticias.length]);
+    if (fresco(dados.clima, 6)) return telaPrevisao(dados.clima);
+    return telaAnuncio({ titulo: (cfg && cfg.nome) || '', emoji: '' });
+  }
+
+  function girar() {
+    const giro = $('#giro');
+    const nova = proxima();
+    giro.insertBefore(nova, $('#barra'));
+    requestAnimationFrame(() => requestAnimationFrame(() => nova.classList.add('ativa')));
+    // Tira as telas antigas depois do fade (não acumula elementos com a TV ligada o dia todo).
+    setTimeout(() => { for (const t of giro.querySelectorAll('.tela')) if (t !== nova) t.remove(); }, 1000);
+    const seg = (cfg && cfg.segundosPorTela) || 11;
+    const barra = $('#barra');
+    barra.style.transition = 'none';
+    barra.style.width = '0';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      barra.style.transition = `width ${seg}s linear`;
+      barra.style.width = '100%';
+    }));
+    setTimeout(girar, seg * 1000);
+  }
+
+  // ---------- liga ----------
+  carregar().then(() => {
+    relogio();
+    setInterval(relogio, 1000);
+    setInterval(carregar, 5 * 60 * 1000);
+    girar();
+  });
+})();
+</script>
+</body>
+</html>

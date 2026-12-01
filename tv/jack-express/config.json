@@ -1,0 +1,84 @@
+{
+  "id": "jack-express",
+  "nome": "Jack Express",
+  "logo": "logo.jpg",
+  "cores": {
+    "fundo": "#0b5cff",
+    "fundoEscuro": "#0838a8",
+    "texto": "#ffffff"
+  },
+  "cidade": {
+    "nome": "Cabreúva",
+    "lat": -23.31,
+    "lon": -47.13
+  },
+  "horarioFuncionamento": {
+    "abre": 7,
+    "fecha": 22
+  },
+  "qr": {
+    "imagem": "../../jack-express/qr.svg",
+    "texto": "WhatsApp, Instagram e como chegar"
+  },
+  "segundosPorTela": 11,
+  "anunciosACada": 3,
+  "noticias": {
+    "maxHoras": 24,
+    "maxPorFonte": 12,
+    "bloquearPolitica": true,
+    "fontes": [
+      {
+        "url": "https://g1.globo.com/rss/g1/sp/sorocaba-jundiai/",
+        "nome": "g1 Sorocaba e Jundiaí",
+        "assunto": "Região",
+        "cor": "#0f766e"
+      },
+      {
+        "url": "https://g1.globo.com/rss/g1/economia/",
+        "nome": "g1 Economia",
+        "assunto": "Economia",
+        "cor": "#7c3aed"
+      },
+      {
+        "url": "https://g1.globo.com/rss/g1/tecnologia/",
+        "nome": "g1 Tecnologia",
+        "assunto": "Tecnologia",
+        "cor": "#0369a1"
+      },
+      {
+        "url": "https://ge.globo.com/rss/ge/",
+        "nome": "ge",
+        "assunto": "Esporte",
+        "cor": "#15803d"
+      }
+    ],
+    "palavrasBloqueadas": []
+  },
+  "recados": [
+    "Aberto todos os dias, das 7h às 22h",
+    "Siga @lavanderia_jackexpress"
+  ],
+  "anuncios": [
+    {
+      "titulo": "Aberto todos os dias",
+      "texto": "Das 7h às 22h, de domingo a domingo.",
+      "emoji": "🕖"
+    },
+    {
+      "titulo": "Salve nosso contato",
+      "texto": "Aponte a câmera para o QR ao lado: WhatsApp, Instagram e como chegar.",
+      "emoji": "📱"
+    },
+    {
+      "titulo": "Siga a Jack Express",
+      "texto": "@lavanderia_jackexpress no Instagram: novidades e promoções.",
+      "emoji": "🐊"
+    },
+    {
+      "quando": "chuva-amanha",
+      "titulo": "Amanhã tem chuva",
+      "texto": "Roupa que não seca no varal sai sequinha daqui. Traga amanhã!",
+      "emoji": "🌧️"
+    }
+  ]
+}
