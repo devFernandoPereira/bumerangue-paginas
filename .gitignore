@@ -3,3 +3,4 @@ exemplo-*/
 
 # Dados das TVs: gerados pelo GitHub Actions a cada 15 min
 tv/*/dados.json
+tv/*/fotos/

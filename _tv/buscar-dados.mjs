@@ -51,7 +51,55 @@ function textoDe(xml, tag) {
     .trim();
 }
 
-async function noticias(cfg) {
+const decodificar = (s) =>
+  s
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&amp;/g, '&');
+
+/** Resumo: o subtítulo do g1 ou o primeiro parágrafo da descrição (Agência Brasil), com até ~230 letras. */
+function resumoDe(bloco) {
+  let t = textoDe(bloco, 'atom:subtitle');
+  if (!t) {
+    const m = bloco.match(/<description[^>]*>([\s\S]*?)<\/description>/);
+    if (m) {
+      const html = decodificar(m[1]).split(/<h3|Notícias relacionadas/i)[0];
+      t = decodificar(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    }
+  }
+  if (t.length <= 230) return t;
+  const corte = t.slice(0, 230);
+  const ponto = corte.lastIndexOf('. ');
+  return ponto > 120 ? corte.slice(0, ponto + 1) : `${corte.slice(0, corte.lastIndexOf(' '))}…`;
+}
+
+/** Foto da notícia: só de fontes com licença aberta ("fotos": true no tv.json, ex.: Agência Brasil, CC BY). */
+function fotoDe(bloco) {
+  const m =
+    bloco.match(/<imagem-destaque>\s*([^<\s]+)\s*<\/imagem-destaque>/) ??
+    bloco.match(/<enclosure[^>]+url="([^"]+)"[^>]*type="image/) ??
+    bloco.match(/<media:content[^>]+url="([^"]+)"/);
+  return m ? decodificar(m[1]) : null;
+}
+
+/** Baixa a foto para tv/<id>/fotos/: abre rápido na TV, fica no cache do navegador e não depende do site deles. */
+async function baixarFoto(url, pastaFotos) {
+  const nome = `${crypto.createHash('sha1').update(url).digest('hex').slice(0, 16)}.jpg`;
+  const destino = path.join(pastaFotos, nome);
+  if (!fs.existsSync(destino)) {
+    const r = await fetch(url, { headers: { 'user-agent': AGENTE }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok || !(r.headers.get('content-type') ?? '').startsWith('image/')) throw new Error(`foto HTTP ${r.status}`);
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length > 2_000_000) throw new Error('foto grande demais');
+    fs.mkdirSync(pastaFotos, { recursive: true });
+    fs.writeFileSync(destino, buf);
+  }
+  return `fotos/${nome}`;
+}
+
+async function noticias(cfg, pasta) {
+  const pastaFotos = path.join(pasta, 'fotos');
   const n = cfg.noticias ?? {};
   const ruins = [...RUINS, ...(n.palavrasBloqueadas ?? [])];
   const limite = Date.now() - (n.maxHoras ?? 24) * 3600_000;
@@ -68,7 +116,7 @@ async function noticias(cfg) {
           .replace(/\s+-\s+globoesporte\.com$/i, '')
           .replace(/[;:]\s*(VÍDEOS?|FOTOS?|AO VIVO)$/i, '')
           .trim();
-        const resumo = textoDe(bloco, 'atom:subtitle');
+        const resumo = resumoDe(bloco);
         const quando = Date.parse(textoDe(bloco, 'pubDate'));
         if (!titulo || titulo.length > 140 || !Number.isFinite(quando) || quando < limite) continue;
         const tudo = `${titulo} ${resumo}`;
@@ -76,7 +124,17 @@ async function noticias(cfg) {
         const chave = semAcento(titulo);
         if (vistos.has(chave)) continue;
         vistos.add(chave);
-        daFonte.push({ titulo, fonte: f.nome, assunto: f.assunto, cor: f.cor, quando: new Date(quando).toISOString() });
+        const item = { titulo, resumo, fonte: f.nome, assunto: f.assunto, cor: f.cor, emoji: f.emoji, quando: new Date(quando).toISOString() };
+        const urlFoto = f.fotos ? fotoDe(bloco) : null;
+        if (urlFoto) {
+          try {
+            item.foto = await baixarFoto(urlFoto, pastaFotos);
+            item.creditoFoto = f.creditoFoto ?? `Foto: ${f.nome}`;
+          } catch (e) {
+            console.warn(`  foto: ${e.message}`);
+          }
+        }
+        daFonte.push(item);
         if (daFonte.length >= (n.maxPorFonte ?? 12)) break;
       }
     } catch (e) {
@@ -88,6 +146,11 @@ async function noticias(cfg) {
   const itens = [];
   for (let i = 0; porFonte.some((l) => i < l.length); i++) for (const l of porFonte) if (l[i]) itens.push(l[i]);
   if (!itens.length && falhas) throw new Error('nenhuma fonte de notícia respondeu');
+  // Apaga fotos de notícias que já saíram da lista.
+  if (fs.existsSync(pastaFotos)) {
+    const usadas = new Set(itens.map((i) => i.foto && path.basename(i.foto)));
+    for (const a of fs.readdirSync(pastaFotos)) if (!usadas.has(a)) fs.rmSync(path.join(pastaFotos, a));
+  }
   return { em: new Date().toISOString(), itens };
 }
 
@@ -181,7 +244,7 @@ async function main() {
     const dados = {
       versao: versao(pasta),
       geradoEm: new Date().toISOString(),
-      noticias: await parte('noticias', () => noticias(cfg)),
+      noticias: await parte('noticias', () => noticias(cfg, pasta)),
       cotacao: await parte('cotacao', () => cotacao()),
       clima: await parte('clima', () => clima(cfg)),
     };

@@ -20,8 +20,65 @@
     "imagem": "../../jack-express/qr.svg",
     "texto": "WhatsApp, Instagram e como chegar"
   },
-  "segundosPorTela": 11,
-  "anunciosACada": 3,
+  "video": {
+    "minutosPorFonte": 15,
+    "som": false,
+    "fontes": [
+      {
+        "nome": "Como dobrar e cuidar das roupas",
+        "youtube": "PLC1D_kRoMDlbbSOAu-9Ec2kNO6muBtrNp"
+      },
+      {
+        "nome": "Lavagem e cuidados com as roupas",
+        "youtube": "PLbAV-crVHd_LhFPjlGGGs8m09C-53IjhX"
+      },
+      {
+        "nome": "Organizar guarda-roupa",
+        "youtubeVideos": [
+          "Y_KEX98Y67c",
+          "7Ry7QXHa04I",
+          "uhbiWc9LYu8"
+        ]
+      },
+      {
+        "nome": "Arrumar a cama e dobrar lençol",
+        "youtubeVideos": [
+          "_ke41aJF11g",
+          "hnd3V8bfAmI",
+          "dP1gqf5Xnvs",
+          "tAJgj8AQP7w",
+          "9UNasK-sVOo",
+          "zc-Ae4E46-U"
+        ]
+      },
+      {
+        "nome": "Mesa posta simples",
+        "youtube": "PLjOnyIWbB0otOm76YKisnYzC_sA8hRT_s"
+      },
+      {
+        "nome": "Flávia Ferrari (canal: dicas de casa)",
+        "canal": "UC_50btAo-GnBHLUW18BhOLA"
+      },
+      {
+        "nome": "Ingrid Lisboa Home Organizer (canal)",
+        "canal": "UCBDPjqT12AYhmTJhe8AkkaQ"
+      },
+      {
+        "nome": "Casa Caprichosa (canal)",
+        "canal": "UCL8H8C3hn-hBh31RlGYLX4w"
+      },
+      {
+        "nome": "Boas de Ideias (canal)",
+        "canal": "UCS102JXphTADePtUGtNxaVA"
+      },
+      {
+        "nome": "Organize sem Frescuras (canal)",
+        "canal": "UCqELvJZyaMtvdAfb66zdhNg"
+      }
+    ]
+  },
+  "segundosPorTela": 18,
+  "velocidadeFaixa": 60,
   "noticias": {
     "maxHoras": 24,
     "maxPorFonte": 12,
@@ -31,25 +88,42 @@
         "url": "https://g1.globo.com/rss/g1/sp/sorocaba-jundiai/",
         "nome": "g1 Sorocaba e Jundiaí",
         "assunto": "Região",
-        "cor": "#0f766e"
+        "cor": "#0f766e",
+        "emoji": "📍"
       },
       {
-        "url": "https://g1.globo.com/rss/g1/economia/",
-        "nome": "g1 Economia",
+        "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+        "nome": "Agência Brasil",
+        "assunto": "Brasil",
+        "cor": "#b45309",
+        "emoji": "🇧🇷",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+        "nome": "Agência Brasil",
         "assunto": "Economia",
-        "cor": "#7c3aed"
+        "cor": "#7c3aed",
+        "emoji": "💰",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/rss/esportes/feed.xml",
+        "nome": "Agência Brasil",
+        "assunto": "Esporte",
+        "cor": "#15803d",
+        "emoji": "⚽",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
       },
       {
         "url": "https://g1.globo.com/rss/g1/tecnologia/",
         "nome": "g1 Tecnologia",
         "assunto": "Tecnologia",
-        "cor": "#0369a1"
-      },
-      {
-        "url": "https://ge.globo.com/rss/ge/",
-        "nome": "ge",
-        "assunto": "Esporte",
-        "cor": "#15803d"
+        "cor": "#0369a1",
+        "emoji": "💻"
       }
     ],
     "palavrasBloqueadas": []
@@ -62,17 +136,17 @@
     {
       "titulo": "Aberto todos os dias",
       "texto": "Das 7h às 22h, de domingo a domingo.",
-      "emoji": "🕖"
+      "icone": "relogio"
     },
     {
       "titulo": "Salve nosso contato",
       "texto": "Aponte a câmera para o QR ao lado: WhatsApp, Instagram e como chegar.",
-      "emoji": "📱"
+      "icone": "celular"
     },
     {
       "titulo": "Siga a Jack Express",
       "texto": "@lavanderia_jackexpress no Instagram: novidades e promoções.",
-      "emoji": "🐊"
+      "icone": "logo.jpg"
     },
     {
       "quando": "chuva-amanha",
