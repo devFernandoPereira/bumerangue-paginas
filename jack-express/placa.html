@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Plaquinha Jack Express</title>
+<style>
+  @page { size: 105mm 148mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: #eee; }
+  .placa { width: 105mm; height: 148mm; margin: 10mm auto; padding: 7mm 8mm 6mm; text-align: center; color: #fff;
+    background: linear-gradient(180deg, #0b5cff, #0838a8); display: flex; flex-direction: column; align-items: center; }
+  h1 { margin: 0; font-size: 22pt; }
+  p { margin: 2mm 0 0; font-size: 12pt; }
+  .logo { width: 48mm; padding: 2mm; background: #fff; border-radius: 4mm; }
+  .logo img { display: block; width: 100%; height: auto; }
+  .logo + .qr { width: 60mm; height: 60mm; margin: 4mm 0 4mm; }
+  .qr { width: 72mm; height: 72mm; margin: 7mm 0 5mm; padding: 3mm; background: #fff; border-radius: 4mm; }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .chamada { font-size: 15pt; font-weight: 700; }
+  .redes { margin-top: auto; font-size: 10pt; opacity: .9; }
+  @media print { body { background: none; } .placa { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style></head>
+<body><div class="placa">
+  <div class="logo"><img src="logo.jpg" alt="Jack Express"></div>
+  <div class="qr"><img src="qr.svg" alt="QR code"></div>
+  <div class="chamada">Aponte a câmera do celular</div>
+  <p>WhatsApp · Instagram · Como chegar</p>
+  <div class="redes">@lavanderia_jackexpress</div>
+</div></body></html>

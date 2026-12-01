@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jack Express</title>
+<meta name="description" content="Lavanderia de autoatendimento · R. Antônio Furquim, 220 – Jardim André, Cabreúva – SP, 13318-108">
+<meta name="theme-color" content="#0b5cff">
+<style>
+  :root { --fundo: #0b5cff; --fundo2: #0838a8; --texto: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto); background: linear-gradient(180deg, var(--fundo), var(--fundo2)); }
+  main { max-width: 440px; margin: 0 auto; padding: 40px 20px 32px; text-align: center; }
+  .logo { width: 112px; height: 112px; border-radius: 50%; background: #fff; object-fit: contain;
+    display: block; margin: 0 auto 16px; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+  .logo.emoji { display: grid; place-items: center; font-size: 64px; line-height: 1; }
+  .logo-cartao { width: min(280px, 80vw); margin: 0 auto 16px; padding: 12px; border-radius: 24px; background: #fff;
+    box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+  .logo-cartao img { display: block; width: 100%; height: auto; }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -.01em; }
+  .sub { margin: 4px 0 0; opacity: .9; font-size: 16px; }
+  .horario { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 999px;
+    background: rgb(255 255 255 / .16); font-size: 14px; }
+  nav { display: grid; gap: 12px; margin-top: 28px; }
+  .botao { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px;
+    padding: 12px 16px; border: 0; border-radius: 16px; background: #fff; color: var(--fundo2);
+    font: inherit; font-size: 18px; font-weight: 650; text-decoration: none; cursor: pointer;
+    box-shadow: 0 4px 14px rgb(0 0 0 / .18); transition: transform .1s; }
+  .botao:active { transform: scale(.98); }
+  .botao svg { flex: none; }
+  .precos { margin-top: 28px; padding: 16px; border-radius: 16px; background: rgb(255 255 255 / .12); }
+  .precos h2 { margin: 0 0 8px; font-size: 16px; font-weight: 650; }
+  .precos ul { list-style: none; margin: 0; padding: 0; }
+  .precos li { display: flex; justify-content: space-between; padding: 6px 0; font-size: 17px; }
+  .precos li + li { border-top: 1px solid rgb(255 255 255 / .2); }
+  address { margin-top: 24px; font-style: normal; font-size: 14px; opacity: .85; line-height: 1.5; }
+  .copiado { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 18px;
+    border-radius: 999px; background: #111; color: #fff; font-size: 15px; opacity: 0; transition: opacity .2s;
+    pointer-events: none; }
+  .copiado.mostra { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo-cartao"><img src="logo.jpg" alt="Jack Express"></div>
+  <h1 class="so-leitor">Jack Express</h1>
+  
+  <span class="horario">Todos os dias, das 7h às 22h</span>
+  <nav>
+    <a class="botao" href="https://wa.me/5511914690317?text=Oi!%20Vim%20pelo%20QR%20da%20lavanderia%2C%20preciso%20de%20uma%20Informa%C3%A7%C3%A3o!"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+    <a class="botao" href="https://instagram.com/lavanderia_jackexpress"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a>
+    <a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Ant%C3%B4nio%20Furquim%2C%20220%2C%20Jardim%20Andr%C3%A9%2C%20Cabre%C3%BAva%20-%20SP%2C%2013318-108"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Como chegar</span></a>
+    <a class="botao" href="contato.vcf" download><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="9" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Salvar contato</span></a>
+  </nav>
+  
+  <address>R. Antônio Furquim, 220 – Jardim André, Cabreúva – SP, 13318-108</address>
+</main>
+<div class="copiado" id="aviso" role="status" aria-live="polite"></div>
+<script>
+  var pix = document.getElementById('pix');
+  if (pix) pix.addEventListener('click', function () {
+    var chave = pix.getAttribute('data-chave');
+    var aviso = document.getElementById('aviso');
+    function mostra(t) { aviso.textContent = t; aviso.classList.add('mostra'); setTimeout(function () { aviso.classList.remove('mostra'); }, 2200); }
+    function antigo() {
+      var t = document.createElement('textarea'); t.value = chave; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); mostra('Chave Pix copiada!'); } catch (e) { mostra('Chave: ' + chave); }
+      t.remove();
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(chave).then(function () { mostra('Chave Pix copiada!'); }, antigo);
+    else antigo();
+  });
+</script>
+</body>
+</html>
