@@ -93,6 +93,7 @@
       },
       {
         "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+        "direto": true,
         "nome": "Agência Brasil",
         "assunto": "Brasil",
         "cor": "#b45309",
@@ -102,6 +103,7 @@
       },
       {
         "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+        "direto": true,
         "nome": "Agência Brasil",
         "assunto": "Economia",
         "cor": "#7c3aed",
@@ -111,6 +113,7 @@
       },
       {
         "url": "https://agenciabrasil.ebc.com.br/rss/esportes/feed.xml",
+        "direto": true,
         "nome": "Agência Brasil",
         "assunto": "Esporte",
         "cor": "#15803d",

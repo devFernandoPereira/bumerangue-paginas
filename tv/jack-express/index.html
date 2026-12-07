@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV</title>
 <!-- Bumerangue TV. A mesma página serve para todas as lojas: o que muda fica em config.json (cores, vídeos, anúncios,
-     cidade) e dados.json (notícias, cotação, clima; gerado pelo _tv/buscar-dados.mjs). Original em src/tv/tv.html.
+     cidade) e dados.json (notícias, cotação, clima; gerado pelo _tv/buscar-dados.mjs e completado pela própria TV). Original em src/tv/tv.html.
 
      Tela (1920×1080):
      ┌──────────────────────────────┬──────────────────┐
@@ -193,14 +193,62 @@
       const d = await json('dados.json');
       if (versao && d.versao && d.versao !== versao) { location.reload(); return; }
       versao = versao || d.versao;
-      const velho = guarda.get('dados') || {};
-      dados = { ...d, noticias: d.noticias || velho.noticias, cotacao: d.cotacao || velho.cotacao, clima: d.clima || velho.clima };
-      guarda.set('dados', dados);
-    } catch {
-      if (!dados.geradoEm) dados = guarda.get('dados') || {};
-    }
+      base = d;
+    } catch { /* sem internet: fica com o que já tinha */ }
+    juntar();
     aplicarMarca();
     ligarVideo();
+    montarFaixa();
+  }
+
+  // ---------- busca direta ----------
+  // O robô do GitHub (dados.json) só roda algumas vezes por dia. Entre uma vez e outra, a própria TV busca o clima, a
+  // cotação e as notícias das fontes com "direto": true (as que deixam outro site ler). O g1 não deixa: vem do robô.
+  let base = {}; // último dados.json
+  let comuns = null;
+  const diretos = { fontes: {} };
+  const maisNovo = (...partes) => partes.filter((p) => p && p.em).sort((a, b) => Date.parse(b.em) - Date.parse(a.em))[0] || null;
+
+  function juntar() {
+    const velho = guarda.get('dados') || {};
+    let noticias = maisNovo(base.noticias, velho.noticias);
+    if (comuns && cfg && Object.keys(diretos.fontes).length) {
+      const doRobo = (noticias && noticias.itens) || [];
+      const doRoboNovo = (base.noticias && base.noticias.itens) || doRobo;
+      const itens = comuns.intercalar(((cfg.noticias && cfg.noticias.fontes) || []).map((f) => {
+        const mesma = (i) => i.fonte === f.nome && i.assunto === f.assunto;
+        return diretos.fontes[f.url] || (f.direto ? doRobo : doRoboNovo).filter(mesma);
+      }));
+      if (itens.length) noticias = { em: diretos.em, itens };
+    }
+    dados = { ...base, noticias, cotacao: maisNovo(base.cotacao, diretos.cotacao, velho.cotacao), clima: maisNovo(base.clima, diretos.clima, velho.clima) };
+    guarda.set('dados', dados);
+  }
+
+  async function ler(url, tipo) {
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), 20000);
+    try {
+      const r = await fetch(url, { signal: c.signal });
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return await r[tipo]();
+    } finally { clearTimeout(t); }
+  }
+
+  async function buscarDireto() {
+    if (!cfg) return;
+    try { comuns = comuns || await import('../../_tv/dados-comuns.mjs'); } catch { return; }
+    const n = cfg.noticias || {};
+    // Cada parte falha sozinha, sem atrapalhar as outras.
+    await Promise.all([
+      ler(comuns.urlClima(cfg.cidade), 'json').then((j) => { diretos.clima = comuns.lerClima(j, cfg); }),
+      ler(comuns.URL_COTACAO, 'json').then((j) => { diretos.cotacao = comuns.lerCotacao(j); }),
+      ...(n.fontes || []).filter((f) => f.direto).map((f) => ler(f.url, 'text').then((xml) => {
+        diretos.fontes[f.url] = comuns.lerNoticias(xml, f, n);
+        diretos.em = new Date().toISOString();
+      })),
+    ].map((p) => p.catch(() => {})));
+    juntar();
     montarFaixa();
   }
 
@@ -685,6 +733,8 @@
     relogio();
     setInterval(relogio, 1000);
     setInterval(carregar, 5 * 60 * 1000);
+    buscarDireto();
+    setInterval(buscarDireto, 20 * 60 * 1000);
     setInterval(ligarVideo, 60 * 1000);
     const seg = () => (cfg && cfg.segundosPorTela) || 18;
     rodizio($('#noticias'), $('#barraNoticias'), proximaNoticia, seg);

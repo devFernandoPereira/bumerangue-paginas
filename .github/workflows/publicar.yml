@@ -1,4 +1,5 @@
-# Publica o site (páginas de links e TVs) no GitHub Pages e atualiza os dados das TVs a cada 15 minutos.
+# Publica o site (páginas de links e TVs) no GitHub Pages e atualiza os dados das TVs.
+# O GitHub atrasa e pula horários (na prática, poucas vezes por dia); a TV busca direto quase tudo enquanto isso.
 # Gerado pelo `npm run tv` do projeto Bumerangue (original em src/tv/publicar.yml). Não editar aqui.
 name: Publicar
 
@@ -6,7 +7,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '11,41 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -35,4 +36,10 @@ jobs:
         with:
           path: .
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # Às vezes o GitHub falha na hora de publicar: espera um pouco e tenta mais uma vez.
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
