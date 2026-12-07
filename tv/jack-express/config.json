@@ -22,7 +22,7 @@
   },
   "video": {
     "minutosPorFonte": 15,
-    "som": false,
+    "som": true,
     "fontes": [
       {
         "nome": "Como dobrar e cuidar das roupas",
