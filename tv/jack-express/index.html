@@ -199,11 +199,10 @@
 
   // ---------- dados ----------
   async function json(arq) {
-    const r = await fetch(`${arq}?t=${Date.now()}`, { cache: 'no-store' });
-    if (!r.ok) throw new Error(arq + ' ' + r.status);
-    return r.json();
+    return ler(`${arq}?t=${Date.now()}`, 'json', { cache: 'no-store' });
   }
 
+  let falhasRede = 0; // buscas seguidas que falharam
   async function carregar() {
     try { cfg = await json('config.json'); guarda.set('cfg', cfg); } catch { cfg = cfg || guarda.get('cfg'); }
     try {
@@ -211,7 +210,8 @@
       if (versao && d.versao && d.versao !== versao) { location.reload(); return; }
       versao = versao || d.versao;
       base = d;
-    } catch { /* sem internet: fica com o que já tinha */ }
+      falhasRede = 0;
+    } catch { falhasRede++; /* sem internet: fica com o que já tinha */ }
     juntar();
     aplicarMarca();
     ligarVideo();
@@ -253,11 +253,11 @@
     guarda.set('dados', dados);
   }
 
-  async function ler(url, tipo) {
+  async function ler(url, tipo, opcoes) {
     const c = new AbortController();
     const t = setTimeout(() => c.abort(), 20000);
     try {
-      const r = await fetch(url, { signal: c.signal });
+      const r = await fetch(url, { ...opcoes, signal: c.signal });
       if (!r.ok) throw new Error(url + ' ' + r.status);
       return await r[tipo]();
     } finally { clearTimeout(t); }
@@ -328,7 +328,8 @@
 
   function ligarVideo() {
     const v = (cfg && cfg.video) || {};
-    const online = navigator.onLine !== false;
+    // Sem internet de verdade: duas buscas falharam e o vídeo também parou (nem toda TV avisa que a rede caiu).
+    const online = navigator.onLine !== false && !(falhasRede >= 2 && Date.now() - andouEm > 30000);
     // ?semvideo=1 desliga o vídeo (só para testes e capturas de tela).
     const semVideo = new URLSearchParams(location.search).get('semvideo') === '1';
     const fontes = semVideo ? [] : fontesVideo().filter((f) => (online || f.arquivos) && !quebradas.has(JSON.stringify(f)));
@@ -349,6 +350,7 @@
     const chave = JSON.stringify(f);
     if (chave === videoAtual) return;
     videoAtual = chave;
+    andouEm = Date.now();
     pararVideo();
     if (f.arquivos && f.arquivos.length) tocarArquivos(f, v);
     else tocarYoutube(f, v, chave);
@@ -358,7 +360,7 @@
   // O vídeo sempre começa mudo, porque navegador nenhum garante tocar sozinho com som. Depois a página tenta ligar o
   // som; se o navegador pausar o vídeo por causa disso, volta para o mudo e espera um OK no controle (ou um clique).
   let estadoSom = 'novo'; // novo → tentando → liberado | bloqueado
-  let saida = null; // o que está tocando: { ligar(), desligar(), parado() }
+  let saida = null; // o que está tocando: { ligar(), desligar(), continuar(), parado(), tempo() }
 
   function mudarSom(estado) {
     estadoSom = estado;
@@ -393,6 +395,53 @@
   }
   for (const ev of ['click', 'keydown']) addEventListener(ev, apertouOk);
 
+  // ---------- vigia: a TV fica sozinha o dia todo, então a página se conserta ----------
+  // Vídeo parado há 10 s: manda tocar. 30 s: confere a internet. 90 s: toca no mudo (o som pode estar sendo bloqueado). 3 min: monta o player de
+  // novo (propaganda do YouTube não passa disso). Se travar outra vez, pula para a próxima fonte.
+  let andouEm = Date.now();
+  let ultimoTempo = null;
+  let travadas = 0;
+  let conferiuEm = 0;
+  function vigiar() {
+    const agora = Date.now();
+    if (falhasRede >= 2 && agora - andouEm > 30000) ligarVideo(); // sem internet: anúncios grandes no lugar do vídeo
+    if (document.documentElement.classList.contains('sem-video')) return;
+    let t = 0;
+    try { t = (saida && saida.tempo()) || 0; } catch { /* player ainda carregando */ }
+    if (t > 0 && t !== ultimoTempo) {
+      ultimoTempo = t;
+      andouEm = agora;
+      if (t > 5) travadas = 0;
+      return;
+    }
+    const parado = agora - andouEm;
+    if (parado > 180000) {
+      andouEm = agora;
+      if (++travadas >= 2 && videoAtual) { quebradas.add(videoAtual); travadas = 0; }
+      videoAtual = '';
+      ligarVideo();
+      return;
+    }
+    if (parado > 30000 && agora - conferiuEm > 25000) { conferiuEm = agora; carregar().catch(() => {}); }
+    if (parado > 10000 && saida) {
+      try {
+        if (!saida.parado()) return;
+        if (parado > 90000) { saida.desligar(); if (cfg.video.som) mudarSom('bloqueado'); } else saida.continuar();
+      } catch { /* player ainda carregando */ }
+    }
+  }
+
+  // Pede para a tela não apagar (nem toda TV obedece; o desligamento automático é no menu dela).
+  async function manterTelaLigada() {
+    try { if (document.visibilityState === 'visible') await navigator.wakeLock.request('screen'); } catch { /* sem suporte */ }
+  }
+  document.addEventListener('visibilitychange', manterTelaLigada);
+
+  // Recarrega só se o site responder: sem internet, recarregar deixaria a TV numa página de erro.
+  async function recarregar() {
+    try { await ler(location.href, 'text', { cache: 'no-store' }); location.reload(); } catch { /* tenta na próxima */ }
+  }
+
   // Vídeos em arquivo: ordem embaralhada, começando num vídeo sorteado.
   function tocarArquivos(f, v) {
     const lista = [...f.arquivos].sort(() => Math.random() - 0.5);
@@ -406,8 +455,10 @@
     vid.addEventListener('playing', cuidarDoSom);
     saida = {
       ligar() { vid.muted = false; if (vid.paused) vid.play().catch(() => {}); },
+      continuar() { vid.play().catch(() => {}); },
       desligar() { vid.muted = true; vid.play().catch(() => {}); },
       parado: () => vid.paused,
+      tempo: () => vid.currentTime,
     };
     vid.addEventListener('error', () => setTimeout(tocar, 2000));
     $('#video').append(vid);
@@ -455,7 +506,9 @@
           p.mute();
           saida = {
             ligar() { p.unMute(); p.setVolume(100); if (p.getPlayerState() === 2) p.playVideo(); },
+            continuar() { p.playVideo(); },
             desligar() { p.mute(); p.playVideo(); },
+            tempo: () => p.getCurrentTime(),
             parado: () => ![1, 3].includes(p.getPlayerState()), // 1 tocando, 3 carregando
           };
           const lista = f.youtube || (f.canal ? 'UU' + f.canal.slice(2) : null);
@@ -501,8 +554,6 @@
     $('#data').textContent = fmtData.format(agora).replace('.', '').replace(',', '');
     const c = dados.clima;
     $('#agora').textContent = fresco(c, 6) ? `${tempo(c.agora.simbolo)[0]} ${c.agora.temp}°` : '';
-    // Recarrega uma vez de madrugada: navegador ligado dias seguidos fica lento.
-    if (horaLocal() === 4 && Date.now() - inicio > 2 * 3600e3) location.reload();
   }
 
   // ---------- clima ----------
@@ -780,7 +831,19 @@
   carregar().then(() => {
     relogio();
     setInterval(relogio, 1000);
-    setInterval(carregar, 5 * 60 * 1000);
+    // Com a internet fora, tenta de novo a cada 30 s em vez de 5 min.
+    let voltas = 0;
+    setInterval(() => { if (++voltas % 10 === 0 || falhasRede) carregar().catch(() => {}); }, 30 * 1000);
+    setInterval(vigiar, 5 * 1000);
+    setInterval(() => quebradas.clear(), 3600e3);
+    manterTelaLigada();
+    // Começa do zero de tempos em tempos, para não acumular sujeira: de hora em hora no navegador de smart TV (o mais
+    // fraco) e uma vez de madrugada nos outros. "recarregarMinutos" no config muda o tempo da smart TV.
+    const minutos = (cfg && cfg.recarregarMinutos) || 60;
+    setInterval(() => {
+      const ligada = Date.now() - inicio;
+      if (LEVE ? ligada > minutos * 60000 : horaLocal() === 4 && ligada > 2 * 3600e3) recarregar();
+    }, 60 * 1000);
     buscarDireto();
     setInterval(buscarDireto, 20 * 60 * 1000);
     setInterval(ligarVideo, 60 * 1000);
