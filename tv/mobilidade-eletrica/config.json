@@ -116,5 +116,6 @@
     {
       "imagem": "anuncios/bike.jpg"
     }
-  ]
+  ],
+  "planilha": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTg8cmsUK-MMtt5rtiRz6-oBHdqptEoMWLd775u0e3v5DY-2DpuOE-hcdlR0iWPgM62VSLoBKLpyq64/pub?output=csv"
 }
