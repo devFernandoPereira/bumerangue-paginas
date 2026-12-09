@@ -1,0 +1,114 @@
+{
+  "id": "brothers-imports",
+  "nome": "Brothers Imports",
+  "logo": "logo.jpg",
+  "cores": {
+    "fundo": "#1b2a4a",
+    "fundoEscuro": "#0b1222",
+    "texto": "#ffffff"
+  },
+  "cidade": {
+    "nome": "Cabreúva",
+    "lat": -23.31,
+    "lon": -47.13
+  },
+  "qr": {
+    "imagem": "../../brothers-imports/qr.svg",
+    "texto": "Instagram, Facebook e contato"
+  },
+  "video": {
+    "minutosPorFonte": 15,
+    "som": true,
+    "fontes": [
+      {
+        "nome": "Apple Brasil: iPhone",
+        "youtube": "PL7sElNSV28ILysI7CAmeATahuygbTKizX"
+      },
+      {
+        "nome": "Apple Brasil: Criado com iPhone",
+        "youtube": "PL7sElNSV28IKu19h-6l5mmV_kU2sC_B2j"
+      },
+      {
+        "nome": "Apple Brasil: Suporte da Apple (dicas)",
+        "youtube": "PL7sElNSV28IIBVakqw6tFFL9tqXWrwd-l"
+      },
+      {
+        "nome": "Apple Brasil: AirPods",
+        "youtube": "PL7sElNSV28IJOhwOCGg-8ar9rbqnck8Yj"
+      },
+      {
+        "nome": "Apple Brasil: Apple Watch",
+        "youtube": "PL7sElNSV28ILqfDWcH1ih0gsCz4nF_UhH"
+      },
+      {
+        "nome": "Apple (canal oficial)",
+        "canal": "UCE_M8A5yxnLfW0KghEeajjw"
+      }
+    ]
+  },
+  "segundosPorTela": 18,
+  "velocidadeFaixa": 60,
+  "noticias": {
+    "maxHoras": 24,
+    "maxPorFonte": 12,
+    "bloquearPolitica": true,
+    "fontes": [
+      {
+        "url": "https://g1.globo.com/rss/g1/tecnologia/",
+        "nome": "g1 Tecnologia",
+        "assunto": "Tecnologia",
+        "cor": "#0369a1",
+        "emoji": "💻"
+      },
+      {
+        "url": "https://g1.globo.com/rss/g1/sp/sorocaba-jundiai/",
+        "nome": "g1 Sorocaba e Jundiaí",
+        "assunto": "Região",
+        "cor": "#0f766e",
+        "emoji": "📍"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+        "direto": true,
+        "nome": "Agência Brasil",
+        "assunto": "Brasil",
+        "cor": "#b45309",
+        "emoji": "🇧🇷",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+        "direto": true,
+        "nome": "Agência Brasil",
+        "assunto": "Economia",
+        "cor": "#7c3aed",
+        "emoji": "💰",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+      }
+    ],
+    "palavrasBloqueadas": []
+  },
+  "recados": [
+    "Siga @brothers_imports_2.0 no Instagram",
+    "Aponte a câmera para o QR e fale com a gente"
+  ],
+  "anuncios": [
+    {
+      "titulo": "Brothers Imports",
+      "texto": "iPhones e acessórios. Fale com a gente pelo QR ao lado.",
+      "icone": "logo.jpg"
+    },
+    {
+      "titulo": "Salve nosso contato",
+      "texto": "Aponte a câmera para o QR ao lado: Instagram, Facebook e contato.",
+      "icone": "celular"
+    },
+    {
+      "titulo": "Siga a Brothers Imports",
+      "texto": "@brothers_imports_2.0 no Instagram: novidades e ofertas.",
+      "icone": "logo.jpg"
+    }
+  ]
+}

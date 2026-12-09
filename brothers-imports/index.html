@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brothers Imports</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#1b2a4a">
+<style>
+  :root { --fundo: #1b2a4a; --fundo2: #0b1222; --texto: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto); background: linear-gradient(180deg, var(--fundo), var(--fundo2)); }
+  main { max-width: 440px; margin: 0 auto; padding: 40px 20px 32px; text-align: center; }
+  .logo { width: 112px; height: 112px; border-radius: 50%; background: #fff; object-fit: contain;
+    display: block; margin: 0 auto 16px; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+  .logo.emoji { display: grid; place-items: center; font-size: 64px; line-height: 1; }
+  .logo-cartao { width: min(280px, 80vw); margin: 0 auto 16px; padding: 12px; border-radius: 24px; background: #fff;
+    box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+  .logo-cartao img { display: block; width: 100%; height: auto; }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -.01em; }
+  .sub { margin: 4px 0 0; opacity: .9; font-size: 16px; }
+  .horario { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 999px;
+    background: rgb(255 255 255 / .16); font-size: 14px; }
+  nav { display: grid; gap: 12px; margin-top: 28px; }
+  .botao { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px;
+    padding: 12px 16px; border: 0; border-radius: 16px; background: #fff; color: var(--fundo2);
+    font: inherit; font-size: 18px; font-weight: 650; text-decoration: none; cursor: pointer;
+    box-shadow: 0 4px 14px rgb(0 0 0 / .18); transition: transform .1s; }
+  .botao:active { transform: scale(.98); }
+  .botao svg { flex: none; }
+  .precos { margin-top: 28px; padding: 16px; border-radius: 16px; background: rgb(255 255 255 / .12); }
+  .precos h2 { margin: 0 0 8px; font-size: 16px; font-weight: 650; }
+  .precos ul { list-style: none; margin: 0; padding: 0; }
+  .precos li { display: flex; justify-content: space-between; padding: 6px 0; font-size: 17px; }
+  .precos li + li { border-top: 1px solid rgb(255 255 255 / .2); }
+  address { margin-top: 24px; font-style: normal; font-size: 14px; opacity: .85; line-height: 1.5; }
+  .copiado { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 18px;
+    border-radius: 999px; background: #111; color: #fff; font-size: 15px; opacity: 0; transition: opacity .2s;
+    pointer-events: none; }
+  .copiado.mostra { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo-cartao"><img src="logo.jpg" alt="Brothers Imports"></div>
+  <h1 class="so-leitor">Brothers Imports</h1>
+  
+  
+  <nav>
+    <a class="botao" href="https://instagram.com/brothers_imports_2.0"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a>
+    <a class="botao" href="https://www.facebook.com/profile.php?id=61580501342125"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z" fill="currentColor"/></svg><span>Facebook</span></a>
+  </nav>
+  
+  
+</main>
+<div class="copiado" id="aviso" role="status" aria-live="polite"></div>
+<script>
+  var pix = document.getElementById('pix');
+  if (pix) pix.addEventListener('click', function () {
+    var chave = pix.getAttribute('data-chave');
+    var aviso = document.getElementById('aviso');
+    function mostra(t) { aviso.textContent = t; aviso.classList.add('mostra'); setTimeout(function () { aviso.classList.remove('mostra'); }, 2200); }
+    function antigo() {
+      var t = document.createElement('textarea'); t.value = chave; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); mostra('Chave Pix copiada!'); } catch (e) { mostra('Chave: ' + chave); }
+      t.remove();
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(chave).then(function () { mostra('Chave Pix copiada!'); }, antigo);
+    else antigo();
+  });
+</script>
+</body>
+</html>
