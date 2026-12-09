@@ -1,0 +1,120 @@
+{
+  "id": "mobilidade-eletrica",
+  "nome": "Mobilidade Elétrica",
+  "logo": "logo.jpg",
+  "cores": {
+    "fundo": "#0b3b2c",
+    "fundoEscuro": "#062018",
+    "texto": "#ffffff"
+  },
+  "cidade": {
+    "nome": "Cabreúva",
+    "lat": -23.31,
+    "lon": -47.13
+  },
+  "qr": {
+    "imagem": "../../mobilidade-eletrica/qr.svg",
+    "texto": "Veja todos os preços"
+  },
+  "video": {
+    "minutosPorFonte": 15,
+    "som": true,
+    "fontes": [
+      {
+        "nome": "Motoplay: motos elétricas",
+        "youtube": "PLWAmfNxws_JtKTaQkIE6bHHG_hws17Cnw"
+      },
+      {
+        "nome": "Rodrigo Ono: motos elétricas",
+        "youtube": "PLe4r_C8qq6iLbMJeBo1V9WTNO2KI4x-2A"
+      },
+      {
+        "nome": "Rodrigo Ono: scooters elétricas",
+        "youtube": "PLe4r_C8qq6iJ2hiZg58Z29M-e04Yn8vAV"
+      },
+      {
+        "nome": "Mayco Costa: scooter 1000W no dia a dia",
+        "youtube": "PLPK7OzWFzS4583aFJkfEWm9jRAyfalJPR"
+      }
+    ]
+  },
+  "segundosPorTela": 15,
+  "velocidadeFaixa": 60,
+  "noticias": {
+    "maxHoras": 24,
+    "maxPorFonte": 12,
+    "bloquearPolitica": true,
+    "fontes": [
+      {
+        "url": "https://g1.globo.com/rss/g1/sp/sorocaba-jundiai/",
+        "nome": "g1 Sorocaba e Jundiaí",
+        "assunto": "Região",
+        "cor": "#0f766e",
+        "emoji": "📍"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+        "direto": true,
+        "nome": "Agência Brasil",
+        "assunto": "Brasil",
+        "cor": "#b45309",
+        "emoji": "🇧🇷",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+        "direto": true,
+        "nome": "Agência Brasil",
+        "assunto": "Economia",
+        "cor": "#7c3aed",
+        "emoji": "💰",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+      },
+      {
+        "url": "https://g1.globo.com/rss/g1/tecnologia/",
+        "nome": "g1 Tecnologia",
+        "assunto": "Tecnologia",
+        "cor": "#0369a1",
+        "emoji": "💻"
+      }
+    ],
+    "palavrasBloqueadas": []
+  },
+  "recados": [
+    "Gasolina subiu? Moto elétrica roda 100 km com menos de R$ 5 de energia",
+    "Scooter 1000W não precisa de CNH (autopropelido)",
+    "Parcelamos em até 18x"
+  ],
+  "anuncios": [
+    {
+      "imagem": "anuncios/scooter-urbana.jpg"
+    },
+    {
+      "imagem": "anuncios/moto-retro.jpg"
+    },
+    {
+      "titulo": "Economia de verdade",
+      "texto": "100 km com menos de R$ 5 na tomada. Sem gasolina, sem troca de óleo.",
+      "emoji": "🔌"
+    },
+    {
+      "imagem": "anuncios/scooter-confort.jpg"
+    },
+    {
+      "imagem": "anuncios/moto-trilha.jpg"
+    },
+    {
+      "titulo": "Veja todos os preços",
+      "texto": "Aponte a câmera para o QR ao lado.",
+      "icone": "celular"
+    },
+    {
+      "imagem": "anuncios/patinete.jpg"
+    },
+    {
+      "imagem": "anuncios/bike.jpg"
+    }
+  ]
+}

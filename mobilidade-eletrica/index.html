@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobilidade Elétrica</title>
+<meta name="description" content="Motos, scooters e bikes elétricas (loja de exemplo)">
+<meta name="theme-color" content="#0b3b2c">
+<style>
+  :root { --fundo: #0b3b2c; --fundo2: #062018; --texto: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto); background: linear-gradient(180deg, var(--fundo), var(--fundo2)); }
+  main { max-width: 440px; margin: 0 auto; padding: 40px 20px 32px; text-align: center; }
+  .logo { width: 112px; height: 112px; border-radius: 50%; background: #fff; object-fit: contain;
+    display: block; margin: 0 auto 16px; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+  .logo.emoji { display: grid; place-items: center; font-size: 64px; line-height: 1; }
+  .logo-cartao { width: min(280px, 80vw); margin: 0 auto 16px; padding: 12px; border-radius: 24px; background: #fff;
+    box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+  .logo-cartao img { display: block; width: 100%; height: auto; }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -.01em; }
+  .sub { margin: 4px 0 0; opacity: .9; font-size: 16px; }
+  .horario { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 999px;
+    background: rgb(255 255 255 / .16); font-size: 14px; }
+  nav { display: grid; gap: 12px; margin-top: 28px; }
+  .botao { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px;
+    padding: 12px 16px; border: 0; border-radius: 16px; background: #fff; color: var(--fundo2);
+    font: inherit; font-size: 18px; font-weight: 650; text-decoration: none; cursor: pointer;
+    box-shadow: 0 4px 14px rgb(0 0 0 / .18); transition: transform .1s; }
+  .botao:active { transform: scale(.98); }
+  .botao svg { flex: none; }
+  .precos { margin-top: 28px; padding: 16px; border-radius: 16px; background: rgb(255 255 255 / .12); }
+  .precos h2 { margin: 0 0 8px; font-size: 16px; font-weight: 650; }
+  .precos ul { list-style: none; margin: 0; padding: 0; }
+  .precos li { display: flex; justify-content: space-between; padding: 6px 0; font-size: 17px; }
+  .precos li + li { border-top: 1px solid rgb(255 255 255 / .2); }
+  address { margin-top: 24px; font-style: normal; font-size: 14px; opacity: .85; line-height: 1.5; }
+  .copiado { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 18px;
+    border-radius: 999px; background: #111; color: #fff; font-size: 15px; opacity: 0; transition: opacity .2s;
+    pointer-events: none; }
+  .copiado.mostra { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo-cartao"><img src="logo.jpg" alt="Mobilidade Elétrica"></div>
+  <h1 class="so-leitor">Mobilidade Elétrica</h1>
+  
+  <span class="horario">Seg a sex, 9h às 18h · Sáb, 9h às 13h</span>
+  <nav>
+    
+  </nav>
+  <section class="precos"><h2>Preços</h2><ul><li><span>Patinete Elétrico 500W</span><strong>R$ 2.990</strong></li><li><span>Bike Elétrica Dobrável</span><strong>R$ 5.490</strong></li><li><span>Scooter Urbana 1000W</span><strong>R$ 7.990</strong></li><li><span>Scooter Confort 2000W</span><strong>R$ 11.490</strong></li><li><span>Moto Retrô 3000W</span><strong>R$ 18.900</strong></li><li><span>Moto Trilha E-Cross</span><strong>R$ 21.900</strong></li></ul></section>
+  
+</main>
+<div class="copiado" id="aviso" role="status" aria-live="polite"></div>
+<script>
+  var pix = document.getElementById('pix');
+  if (pix) pix.addEventListener('click', function () {
+    var chave = pix.getAttribute('data-chave');
+    var aviso = document.getElementById('aviso');
+    function mostra(t) { aviso.textContent = t; aviso.classList.add('mostra'); setTimeout(function () { aviso.classList.remove('mostra'); }, 2200); }
+    function antigo() {
+      var t = document.createElement('textarea'); t.value = chave; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); mostra('Chave Pix copiada!'); } catch (e) { mostra('Chave: ' + chave); }
+      t.remove();
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(chave).then(function () { mostra('Chave Pix copiada!'); }, antigo);
+    else antigo();
+  });
+</script>
+</body>
+</html>

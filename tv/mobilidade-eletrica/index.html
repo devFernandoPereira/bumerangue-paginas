@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV</title>
+<!-- Bumerangue TV. A mesma página serve para todas as lojas: o que muda fica em config.json (cores, vídeos, anúncios,
+     cidade) e dados.json (notícias, cotação, clima; gerado pelo _tv/buscar-dados.mjs e completado pela própria TV). Original em src/tv/tv.html.
+
+     Tela (1920×1080):
+     ┌──────────────────────────────┬──────────────────┐
+     │ VÍDEO (ou anúncios grandes)  │ logo  hora  clima│
+     │                              ├──────────────────┤
+     │                              │ NOTÍCIA: foto,   │
+     ├──────┬───────────────────────┤ manchete, resumo │
+     │ QR   │ anúncio / previsão    │                  │
+     ├──────┴───────────────────────┴──────────────────┤
+     │ faixa: dólar, euro, clima, recados               │
+     └──────────────────────────────────────────────────┘ -->
+<style>
+  :root { --fundo: #0b5cff; --fundo2: #0838a8; --texto: #fff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; cursor: none; }
+  body { font-family: Roboto, system-ui, "Segoe UI", sans-serif; color: var(--texto); }
+  #palco { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+    display: grid; grid-template-columns: 1184px 1fr; grid-template-rows: minmax(0, 1fr) 100px;
+    column-gap: 32px; padding: 28px 32px 0; row-gap: 24px;
+    background: linear-gradient(160deg, var(--fundo), var(--fundo2)); }
+  .cartao { border-radius: 24px; overflow: hidden; box-shadow: 0 16px 48px rgb(0 0 0 / .35); }
+
+  /* ---------- esquerda: vídeo + (QR | avisos) ---------- */
+  #esquerda { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+  #video { position: relative; width: 1184px; height: 666px; flex: none; background: #000; }
+  #video iframe, #video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #baixo { flex: 1; min-height: 0; display: flex; gap: 20px; }
+  #qr { flex: none; width: 236px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px; background: #fff; color: var(--fundo2); text-align: center; }
+  #qr[hidden] { display: none; }
+  #qr img { display: block; width: 196px; height: 196px; }
+  #qr div { margin-top: 2px; font-size: 17px; font-weight: 700; line-height: 1.15; }
+  #avisos { position: relative; flex: 1; background: var(--fundo2); }
+  .sem-video #video { display: none; }
+  .sem-video #qr { width: 300px; height: 360px; align-self: flex-end; }
+  .sem-video #qr img { width: 260px; height: 260px; }
+
+  .aviso { position: absolute; inset: 0; display: flex; align-items: center; gap: 32px; padding: 20px 40px;
+    background: radial-gradient(circle at 20% 30%, rgb(255 255 255 / .16), transparent 60%), var(--fundo2);
+    opacity: 0; transition: opacity .9s ease; }
+  .aviso.ativa { opacity: 1; }
+  .aviso .emoji { flex: none; font-size: 104px; line-height: 1; }
+  .aviso .icone { flex: none; width: 170px; height: 170px; padding: 10px; border-radius: 22px; background: #fff;
+    display: grid; place-items: center; box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+  .aviso .icone img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .sem-video .aviso .icone { width: 300px; height: 300px; }
+  .aviso .icone.relogio { padding: 0; background: none; box-shadow: none; border-radius: 50%;
+    filter: drop-shadow(0 10px 20px rgb(0 0 0 / .4)); }
+  .aviso .icone.relogio svg { width: 100%; height: 100%; }
+  .celular { position: relative; flex: none; width: 104px; height: 200px; padding: 5px; border-radius: 22px;
+    background: linear-gradient(135deg, #8a2846, #4a0e22 55%, #6b1832);
+    box-shadow: 0 12px 28px rgb(0 0 0 / .45), inset 0 0 0 1px rgb(255 255 255 / .25); transform: rotate(-8deg); }
+  .botao-cel { position: absolute; right: -3px; top: 52px; width: 3px; height: 30px; border-radius: 2px; background: #5b1229; }
+  .tela-cel { position: relative; width: 100%; height: 100%; border-radius: 18px; background: #fff; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .tela-cel .ilha { position: absolute; top: 6px; width: 34px; height: 10px; border-radius: 6px; background: #0f172a; }
+  .tela-cel img { width: 80px; height: 80px; }
+  .tela-cel .legenda-cel { font-size: 10px; font-weight: 800; color: var(--fundo2); }
+  .sem-video .celular { width: 170px; height: 330px; padding: 8px; border-radius: 34px; }
+  .sem-video .tela-cel { border-radius: 28px; }
+  .sem-video .tela-cel img { width: 130px; height: 130px; }
+  .sem-video .tela-cel .legenda-cel { font-size: 16px; }
+  .aviso h2 { margin: 0; font-size: 50px; line-height: 1.05; font-weight: 800; text-wrap: balance; }
+  .aviso p { margin: 10px 0 0; font-size: 30px; line-height: 1.25; opacity: .95; text-wrap: balance; }
+  .aviso.imagem { padding: 0; background: #000; }
+  .aviso.imagem img { width: 100%; height: 100%; object-fit: contain; }
+  .sem-video .aviso:not(.previsao) { flex-direction: column; justify-content: center; text-align: center; gap: 24px; }
+  .sem-video .aviso .emoji { font-size: 180px; }
+  .sem-video .aviso h2 { font-size: 100px; }
+  .sem-video .aviso p { font-size: 50px; }
+  .previsao { background: linear-gradient(160deg, #0e7490, #164e63); gap: 24px; }
+  .previsao .titulo { flex: none; width: 150px; font-size: 26px; font-weight: 700; line-height: 1.2; opacity: .9; }
+  .dia { flex: 1; display: flex; align-items: center; gap: 16px; padding: 14px 22px; border-radius: 18px; background: rgb(255 255 255 / .14); }
+  .dia .ico { font-size: 70px; line-height: 1; }
+  .dia h3 { margin: 0; font-size: 26px; font-weight: 700; opacity: .9; }
+  .dia .temp { font-size: 50px; font-weight: 800; line-height: 1.1; }
+  .dia .temp small { font-size: 32px; opacity: .75; }
+  .dia .desc { font-size: 22px; opacity: .9; }
+  #barraAvisos, #barraNoticias { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; transform: scaleX(0); transform-origin: 0 0;
+    background: rgb(255 255 255 / .55); z-index: 2; }
+
+  /* ---------- direita: topo (logo, hora, clima) + notícia ---------- */
+  #direita { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+  #topo { flex: none; height: 120px; display: flex; align-items: center; gap: 20px; }
+  #logo { flex: none; height: 120px; width: 150px; padding: 8px; background: #fff; display: grid; place-items: center; }
+  #logo[hidden] { display: none; }
+  #logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #relogio { flex: 1; text-align: center; }
+  #hora { font-size: 84px; font-weight: 800; line-height: .95; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  #data { font-size: 26px; opacity: .9; }
+  #agora { flex: none; font-size: 46px; font-weight: 700; white-space: nowrap; }
+
+  #noticias { position: relative; flex: 1; background: #0f172a; }
+  .noticia { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; transition: opacity .9s ease; }
+  .noticia.ativa { opacity: 1; }
+  .noticia .foto { position: relative; flex: none; height: 380px; background: #1e293b center / cover no-repeat; }
+  .noticia .foto::after { content: ""; position: absolute; inset: auto 0 0; height: 90px;
+    background: linear-gradient(transparent, #0f172a); }
+  .noticia .foto.sem { display: grid; place-items: center; font-size: 150px; }
+  .noticia .foto.sem::after { display: none; }
+  .noticia .corpo { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 18px 34px 26px; }
+  .noticia .linha { display: flex; align-items: center; gap: 14px; font-size: 22px; opacity: .95; }
+  .noticia .tag { padding: 5px 16px; border-radius: 999px; font-size: 20px; font-weight: 800; letter-spacing: .04em;
+    text-transform: uppercase; color: #fff; }
+  .noticia h2 { margin: 14px 0 0; font-size: 42px; line-height: 1.12; font-weight: 800; text-wrap: balance;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .noticia p { margin: 14px 0 0; font-size: 26px; line-height: 1.35; opacity: .88;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .noticia .credito { margin-top: auto; padding-top: 8px; font-size: 16px; opacity: .55; }
+
+  /* ---------- faixa de baixo ---------- */
+  #faixa { grid-column: 1 / -1; margin: 0 -32px; display: flex; align-items: center; overflow: hidden;
+    background: rgb(0 0 0 / .55); font-size: 40px; font-weight: 600; white-space: nowrap; }
+  #faixa .rolo { display: inline-flex; animation: rolar linear infinite; will-change: transform; }
+  #faixa .item { padding: 0 40px; }
+  #faixa .sep { opacity: .5; }
+  #faixa .sobe { color: #86efac; } #faixa .desce { color: #fca5a5; }
+  #faixa .credito { font-size: 24px; opacity: .6; }
+  @keyframes rolar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  #avisoSom { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 9; padding: 18px 36px; border-radius: 99px; background: #111; color: #fff; font-size: 34px; font-weight: 700; white-space: nowrap; }
+  #avisoSom[hidden] { display: none; }
+  .espera-som #video iframe { pointer-events: none; }
+
+  /* ---------- modo leve (navegador de smart TV) ----------
+     Numa LG, depois de um tempo, só o vídeo continuava na tela e o resto ficava preto. Aqui nada fica animando sem
+     parar e nada recorta o vídeo: a página só é redesenhada quando troca de tela. */
+  .leve .cartao { border-radius: 0; box-shadow: none; }
+  .leve #video { overflow: visible; }
+  .leve .aviso, .leve .noticia { transition: none; }
+  .leve .aviso .icone, .leve .celular { box-shadow: none; }
+  .leve .aviso .icone.relogio { filter: none; }
+  .leve #barraAvisos, .leve #barraNoticias { display: none; }
+  .leve #faixa .rolo { animation: none; will-change: auto; margin: 0 auto; align-items: center; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div id="avisoSom" hidden>🔇 Aperte OK no controle para ligar o som</div>
+  <div id="esquerda">
+    <div id="video" class="cartao"></div>
+    <div id="baixo">
+      <div id="qr" class="cartao" hidden><img alt="QR code"><div></div></div>
+      <div id="avisos" class="cartao"><div id="barraAvisos"></div></div>
+    </div>
+  </div>
+  <div id="direita">
+    <div id="topo">
+      <div id="logo" class="cartao" hidden><img alt=""></div>
+      <div id="relogio"><div id="hora">--:--</div><div id="data"></div></div>
+      <div id="agora"></div>
+    </div>
+    <div id="noticias" class="cartao"><div id="barraNoticias"></div></div>
+  </div>
+  <div id="faixa"></div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const FUSO = 'America/Sao_Paulo';
+  const inicio = Date.now();
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, texto) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texto != null) e.textContent = texto;
+    return e;
+  };
+  // Guarda local: se a internet cair, a TV continua com o que já tinha. Nunca pode travar a página.
+  const guarda = {
+    get(k) { try { return JSON.parse(localStorage.getItem('tv:' + k)); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem('tv:' + k, JSON.stringify(v)); } catch { /* sem espaço ou bloqueado */ } },
+  };
+
+  // Modo leve: liga sozinho em smart TV (LG, Samsung...). Para testar no PC: ?leve=1. Para desligar na TV: ?leve=0.
+  const pedido = new URLSearchParams(location.search).get('leve');
+  const LEVE = pedido ? pedido === '1' : /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
+  document.documentElement.classList.toggle('leve', LEVE);
+
+  let cfg = null;
+  let dados = {};
+  let versao = null;
+
+  // ---------- encaixa 1920×1080 em qualquer tela ----------
+  function encaixar() {
+    const p = $('#palco');
+    const e = Math.min(innerWidth / 1920, innerHeight / 1080);
+    p.style.transform = `translate(${(innerWidth - 1920 * e) / 2}px, ${(innerHeight - 1080 * e) / 2}px) scale(${e})`;
+  }
+  addEventListener('resize', encaixar);
+  encaixar();
+
+  // ---------- dados ----------
+  async function json(arq) {
+    return ler(`${arq}?t=${Date.now()}`, 'json', { cache: 'no-store' });
+  }
+
+  let falhasRede = 0; // buscas seguidas que falharam
+  async function carregar() {
+    try { cfg = await json('config.json'); guarda.set('cfg', cfg); } catch { cfg = cfg || guarda.get('cfg'); }
+    try {
+      const d = await json('dados.json');
+      if (versao && d.versao && d.versao !== versao) { location.reload(); return; }
+      versao = versao || d.versao;
+      base = d;
+      falhasRede = 0;
+    } catch { falhasRede++; /* sem internet: fica com o que já tinha */ }
+    juntar();
+    aplicarMarca();
+    ligarVideo();
+    montarFaixa();
+  }
+
+  // ---------- busca direta ----------
+  // O robô do GitHub (dados.json) só roda algumas vezes por dia. Entre uma vez e outra, a própria TV busca o clima, a
+  // cotação e as notícias das fontes com "direto": true (as que deixam outro site ler). O g1 não deixa: vem do robô.
+  let base = {}; // último dados.json
+  let comuns = null;
+  const diretos = { fontes: {} };
+  const maisNovo = (...partes) => partes.filter((p) => p && p.em).sort((a, b) => Date.parse(b.em) - Date.parse(a.em))[0] || null;
+
+  // A previsão só traz as horas que faltam. Guarda a máxima, a mínima e o desenho que já apareceram hoje, para a
+  // "máxima de hoje" não cair no fim da tarde.
+  const local = (em) => new Date(Date.parse(em) - 3 * 3600e3).toISOString();
+  function diaInteiro(novo, velho) {
+    if (!novo || !velho || !velho.hoje || velho.hoje.max == null || novo.hoje.max == null) return novo;
+    if (local(novo.em).slice(0, 10) !== local(velho.em).slice(0, 10)) return novo;
+    const hoje = { ...novo.hoje, max: Math.max(novo.hoje.max, velho.hoje.max), min: Math.min(novo.hoje.min, velho.hoje.min) };
+    if (Number(local(novo.em).slice(11, 13)) > 12) hoje.simbolo = velho.hoje.simbolo;
+    return { ...novo, hoje };
+  }
+
+  function juntar() {
+    const velho = guarda.get('dados') || {};
+    let noticias = maisNovo(base.noticias, velho.noticias);
+    if (comuns && cfg && Object.keys(diretos.fontes).length) {
+      const doRobo = (noticias && noticias.itens) || [];
+      const doRoboNovo = (base.noticias && base.noticias.itens) || doRobo;
+      const itens = comuns.intercalar(((cfg.noticias && cfg.noticias.fontes) || []).map((f) => {
+        const mesma = (i) => i.fonte === f.nome && i.assunto === f.assunto;
+        return diretos.fontes[f.url] || (f.direto ? doRobo : doRoboNovo).filter(mesma);
+      }));
+      if (itens.length) noticias = { em: diretos.em, itens };
+    }
+    dados = { ...base, noticias, cotacao: maisNovo(base.cotacao, diretos.cotacao, velho.cotacao), clima: diaInteiro(maisNovo(base.clima, diretos.clima, velho.clima), velho.clima) };
+    guarda.set('dados', dados);
+  }
+
+  async function ler(url, tipo, opcoes) {
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), 20000);
+    try {
+      const r = await fetch(url, { ...opcoes, signal: c.signal });
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return await r[tipo]();
+    } finally { clearTimeout(t); }
+  }
+
+  async function buscarDireto() {
+    if (!cfg) return;
+    try { comuns = comuns || await import('../../_tv/dados-comuns.mjs'); } catch { return; }
+    const n = cfg.noticias || {};
+    // Cada parte falha sozinha, sem atrapalhar as outras.
+    await Promise.all([
+      ler(comuns.urlClima(cfg.cidade), 'json').then((j) => { diretos.clima = comuns.lerClima(j, cfg); }),
+      ler(comuns.URL_COTACAO, 'json').then((j) => { diretos.cotacao = comuns.lerCotacao(j); }),
+      ...(n.fontes || []).filter((f) => f.direto).map((f) => ler(f.url, 'text').then((xml) => {
+        diretos.fontes[f.url] = comuns.lerNoticias(xml, f, n);
+        diretos.em = new Date().toISOString();
+      })),
+    ].map((p) => p.catch(() => {})));
+    juntar();
+    montarFaixa();
+  }
+
+  const fresco = (parte, horas) => parte && parte.em && Date.now() - Date.parse(parte.em) < horas * 3600e3;
+
+  // ---------- marca ----------
+  let marcaAplicada = false;
+  function aplicarMarca() {
+    if (!cfg || marcaAplicada) return;
+    marcaAplicada = true;
+    const r = document.documentElement.style;
+    r.setProperty('--fundo', cfg.cores.fundo);
+    r.setProperty('--fundo2', cfg.cores.fundoEscuro);
+    r.setProperty('--texto', cfg.cores.texto);
+    document.title = `${cfg.nome} · TV`;
+    if (cfg.logo) { $('#logo img').src = cfg.logo; $('#logo img').alt = cfg.nome; $('#logo').hidden = false; }
+    if (cfg.qr && cfg.qr.imagem) {
+      $('#qr img').src = cfg.qr.imagem;
+      $('#qr div').textContent = cfg.qr.texto || '';
+      $('#qr').hidden = false;
+    }
+  }
+
+  // ---------- vídeo ----------
+  // config.video = { "fontes": [...], "minutosPorFonte": 20, "som": false }. Cada fonte é uma destas:
+  //   { "nome": "...", "youtube": "<id da playlist>" }      playlist (a nossa ou de um canal)
+  //   { "nome": "...", "canal": "<id do canal, UC...>" }     todos os vídeos enviados por um canal
+  //   { "nome": "...", "youtubeVideos": ["id1", "id2"] }     vídeos soltos
+  //   { "nome": "...", "arquivos": ["videos/a.mp4"] }        vídeos nossos (tocam até sem internet)
+  // As fontes se revezam a cada "minutosPorFonte". Sem internet, o YouTube não toca: a tela mostra os anúncios
+  // grandes no lugar do vídeo até a conexão voltar (vídeos em "arquivos" continuam).
+  function fontesVideo() {
+    const v = cfg && cfg.video;
+    if (!v) return [];
+    if (Array.isArray(v.fontes)) return v.fontes;
+    return v.youtube || v.youtubeVideos || v.arquivos || v.canal ? [v] : [];
+  }
+
+  let videoAtual = '';
+  // Fontes que deram erro em todos os vídeos (playlist apagada, tudo bloqueado): saem do rodízio até recarregar.
+  const quebradas = new Set();
+  let player = null;
+
+  function pararVideo() {
+    saida = null;
+    if (player) { try { player.destroy(); } catch { /* já foi */ } player = null; }
+    $('#video').replaceChildren();
+  }
+
+  function ligarVideo() {
+    const v = (cfg && cfg.video) || {};
+    // Sem internet de verdade: duas buscas falharam e o vídeo também parou (nem toda TV avisa que a rede caiu).
+    const online = navigator.onLine !== false && !(falhasRede >= 2 && Date.now() - andouEm > 30000);
+    // ?semvideo=1 desliga o vídeo (só para testes e capturas de tela).
+    const semVideo = new URLSearchParams(location.search).get('semvideo') === '1';
+    const fontes = semVideo ? [] : fontesVideo().filter((f) => (online || f.arquivos) && !quebradas.has(JSON.stringify(f)));
+    if (!fontes.length) {
+      document.documentElement.classList.add('sem-video');
+      videoAtual = '';
+      pararVideo();
+      return;
+    }
+    document.documentElement.classList.remove('sem-video');
+    // A fonte da vez depende do relógio: recarregar a página não volta sempre para a primeira.
+    const min = v.minutosPorFonte || 20;
+    // Para testar uma fonte específica: .../tv/<id>/?fonte=2 (começa em 1).
+    const forcada = Number(new URLSearchParams(location.search).get('fonte'));
+    const f = forcada >= 1 && forcada <= fontes.length
+      ? fontes[forcada - 1]
+      : fontes[Math.floor(Date.now() / (min * 60000)) % fontes.length];
+    const chave = JSON.stringify(f);
+    if (chave === videoAtual) return;
+    videoAtual = chave;
+    andouEm = Date.now();
+    pararVideo();
+    if (f.arquivos && f.arquivos.length) tocarArquivos(f, v);
+    else tocarYoutube(f, v, chave);
+  }
+
+  // ---------- som do vídeo ("som": true) ----------
+  // O vídeo sempre começa mudo, porque navegador nenhum garante tocar sozinho com som. Depois a página tenta ligar o
+  // som; se o navegador pausar o vídeo por causa disso, volta para o mudo e espera um OK no controle (ou um clique).
+  let estadoSom = 'novo'; // novo → tentando → liberado | bloqueado
+  let saida = null; // o que está tocando: { ligar(), desligar(), continuar(), parado(), tempo() }
+
+  function mudarSom(estado) {
+    estadoSom = estado;
+    const esperando = estado === 'bloqueado';
+    // Esperando o OK: o clique em cima do vídeo precisa chegar na página, e não pausar o YouTube.
+    document.documentElement.classList.toggle('espera-som', esperando);
+    $('#avisoSom').hidden = !esperando;
+    if (esperando) setTimeout(() => { $('#avisoSom').hidden = true; }, 60000);
+  }
+
+  // Chamada sempre que um vídeo começa a tocar.
+  function cuidarDoSom() {
+    if (!cfg.video.som || !saida) return;
+    if (estadoSom === 'liberado') { saida.ligar(); return; }
+    if (estadoSom !== 'novo') return;
+    const s = saida;
+    estadoSom = 'tentando';
+    s.ligar();
+    setTimeout(() => {
+      if (estadoSom !== 'tentando') return; // já apertaram OK
+      if (s !== saida) { estadoSom = 'novo'; return; } // trocou de fonte no meio: tenta na próxima
+      if (!s.parado()) { mudarSom('liberado'); return; }
+      s.desligar();
+      mudarSom('bloqueado');
+    }, 2500);
+  }
+
+  function apertouOk() {
+    if (!cfg || !cfg.video || !cfg.video.som || estadoSom === 'liberado') return;
+    mudarSom('liberado');
+    if (saida) saida.ligar();
+  }
+  for (const ev of ['click', 'keydown']) addEventListener(ev, apertouOk);
+
+  // ---------- vigia: a TV fica sozinha o dia todo, então a página se conserta ----------
+  // Vídeo parado há 10 s: manda tocar. 30 s: confere a internet. 90 s: toca no mudo (o som pode estar sendo bloqueado). 3 min: monta o player de
+  // novo (propaganda do YouTube não passa disso). Se travar outra vez, pula para a próxima fonte.
+  let andouEm = Date.now();
+  let ultimoTempo = null;
+  let travadas = 0;
+  let conferiuEm = 0;
+  function vigiar() {
+    const agora = Date.now();
+    if (falhasRede >= 2 && agora - andouEm > 30000) ligarVideo(); // sem internet: anúncios grandes no lugar do vídeo
+    if (document.documentElement.classList.contains('sem-video')) return;
+    let t = 0;
+    try { t = (saida && saida.tempo()) || 0; } catch { /* player ainda carregando */ }
+    if (t > 0 && t !== ultimoTempo) {
+      ultimoTempo = t;
+      andouEm = agora;
+      if (t > 5) travadas = 0;
+      return;
+    }
+    const parado = agora - andouEm;
+    if (parado > 180000) {
+      andouEm = agora;
+      if (++travadas >= 2 && videoAtual) { quebradas.add(videoAtual); travadas = 0; }
+      videoAtual = '';
+      ligarVideo();
+      return;
+    }
+    if (parado > 30000 && agora - conferiuEm > 25000) { conferiuEm = agora; carregar().catch(() => {}); }
+    if (parado > 10000 && saida) {
+      try {
+        if (!saida.parado()) return;
+        if (parado > 90000) { saida.desligar(); if (cfg.video.som) mudarSom('bloqueado'); } else saida.continuar();
+      } catch { /* player ainda carregando */ }
+    }
+  }
+
+  // Pede para a tela não apagar (nem toda TV obedece; o desligamento automático é no menu dela).
+  async function manterTelaLigada() {
+    try { if (document.visibilityState === 'visible') await navigator.wakeLock.request('screen'); } catch { /* sem suporte */ }
+  }
+  document.addEventListener('visibilitychange', manterTelaLigada);
+
+  // Recarrega só se o site responder: sem internet, recarregar deixaria a TV numa página de erro.
+  async function recarregar() {
+    try { await ler(location.href, 'text', { cache: 'no-store' }); location.reload(); } catch { /* tenta na próxima */ }
+  }
+
+  // Vídeos em arquivo: ordem embaralhada, começando num vídeo sorteado.
+  function tocarArquivos(f, v) {
+    const lista = [...f.arquivos].sort(() => Math.random() - 0.5);
+    const vid = el('video');
+    vid.muted = true;
+    vid.autoplay = true;
+    vid.playsInline = true;
+    let i = 0;
+    const tocar = () => { vid.src = lista[i++ % lista.length]; vid.play().catch(() => {}); };
+    vid.addEventListener('ended', tocar);
+    vid.addEventListener('playing', cuidarDoSom);
+    saida = {
+      ligar() { vid.muted = false; if (vid.paused) vid.play().catch(() => {}); },
+      continuar() { vid.play().catch(() => {}); },
+      desligar() { vid.muted = true; vid.play().catch(() => {}); },
+      parado: () => vid.paused,
+      tempo: () => vid.currentTime,
+    };
+    vid.addEventListener('error', () => setTimeout(tocar, 2000));
+    $('#video').append(vid);
+    tocar();
+  }
+
+  // YouTube pela API oficial do player: dá para embaralhar, começar num vídeo sorteado e pular vídeo com erro.
+  // Assim, com a loja aberta 15 h, cada volta de uma playlist mostra vídeos diferentes.
+  let apiYT = null;
+  function carregarApiYT() {
+    if (apiYT) return apiYT;
+    apiYT = new Promise((ok, falha) => {
+      if (window.YT && window.YT.Player) return ok(window.YT);
+      window.onYouTubeIframeAPIReady = () => ok(window.YT);
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = () => { apiYT = null; falha(new Error('YouTube fora do ar')); };
+      document.head.append(s);
+      setTimeout(() => { if (!(window.YT && window.YT.Player)) { apiYT = null; falha(new Error('YouTube demorou')); } }, 30000);
+    });
+    return apiYT;
+  }
+
+  async function tocarYoutube(f, v, chave) {
+    let YTapi;
+    try { YTapi = await carregarApiYT(); } catch {
+      // Sem YouTube agora: anúncios grandes no lugar; tenta de novo no próximo minuto.
+      document.documentElement.classList.add('sem-video');
+      videoAtual = '';
+      return;
+    }
+    if (chave !== videoAtual) return; // a fonte mudou enquanto carregava
+    const alvo = el('div');
+    $('#video').replaceChildren(alvo);
+    let embaralhado = false;
+    let errosSeguidos = 0;
+    player = new YTapi.Player(alvo, {
+      host: 'https://www.youtube-nocookie.com',
+      width: '100%',
+      height: '100%',
+      playerVars: { autoplay: 1, mute: 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, disablekb: 1 },
+      events: {
+        onReady: (e) => {
+          const p = e.target;
+          p.mute();
+          saida = {
+            ligar() { p.unMute(); p.setVolume(100); if (p.getPlayerState() === 2) p.playVideo(); },
+            continuar() { p.playVideo(); },
+            desligar() { p.mute(); p.playVideo(); },
+            tempo: () => p.getCurrentTime(),
+            parado: () => ![1, 3].includes(p.getPlayerState()), // 1 tocando, 3 carregando
+          };
+          const lista = f.youtube || (f.canal ? 'UU' + f.canal.slice(2) : null);
+          if (lista) p.loadPlaylist({ listType: 'playlist', list: lista });
+          else p.loadPlaylist([...(f.youtubeVideos || [])].sort(() => Math.random() - 0.5), 0);
+          p.setLoop(true);
+        },
+        onStateChange: (e) => {
+          if (e.data !== YTapi.PlayerState.PLAYING) return;
+          errosSeguidos = 0;
+          if (embaralhado) { cuidarDoSom(); return; }
+          embaralhado = true;
+          const p = e.target;
+          const n = (p.getPlaylist() || []).length;
+          p.setShuffle(true);
+          p.setLoop(true);
+          if (n > 1) p.playVideoAt(Math.floor(Math.random() * n));
+          else cuidarDoSom();
+        },
+        onError: (e) => {
+          // 100/101/150: vídeo apagado ou que não deixa tocar fora do YouTube. Pula para o próximo.
+          if (++errosSeguidos > 8) {
+            quebradas.add(chave);
+            videoAtual = '';
+            ligarVideo();
+            return;
+          }
+          setTimeout(() => { try { e.target.nextVideo(); } catch { /* player trocado */ } }, 1500);
+        },
+      },
+    });
+  }
+  addEventListener('online', ligarVideo);
+  addEventListener('offline', ligarVideo);
+
+  // ---------- relógio ----------
+  const fmtHora = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' });
+  const fmtData = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, weekday: 'short', day: '2-digit', month: '2-digit' });
+  const horaLocal = () => Number(new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+  function relogio() {
+    const agora = new Date();
+    $('#hora').textContent = fmtHora.format(agora);
+    $('#data').textContent = fmtData.format(agora).replace('.', '').replace(',', '');
+    const c = dados.clima;
+    $('#agora').textContent = fresco(c, 6) ? `${tempo(c.agora.simbolo)[0]} ${c.agora.temp}°` : '';
+  }
+
+  // ---------- clima ----------
+  function tempo(simbolo) {
+    if (!simbolo) return ['🌡️', ''];
+    const noite = simbolo.endsWith('_night');
+    const s = simbolo.replace(/_(day|night|polartwilight)$/, '');
+    if (s.includes('thunder')) return ['⛈️', 'Tempestade'];
+    if (s.includes('heavyrain')) return ['🌧️', 'Chuva forte'];
+    if (s.includes('lightrain')) return ['🌦️', 'Chuva fraca'];
+    if (s.includes('rain')) return ['🌧️', 'Chuva'];
+    if (s.includes('sleet') || s.includes('snow')) return ['🌨️', 'Frio com chuva'];
+    return ({
+      clearsky: [noite ? '🌙' : '☀️', 'Céu limpo'],
+      fair: [noite ? '🌙' : '🌤️', 'Poucas nuvens'],
+      partlycloudy: ['⛅', 'Parcialmente nublado'],
+      cloudy: ['☁️', 'Nublado'],
+      fog: ['🌫️', 'Neblina'],
+    })[s] || ['🌡️', ''];
+  }
+
+  // ---------- faixa de baixo ----------
+  // Formatado à mão: o navegador de alguns TV box não tem os dados de idioma e mostraria 5.59 em vez de 5,59.
+  const real = (v) => Number(v).toFixed(2).replace('.', ',');
+  let faixaAtual = '';
+  let trocaFaixa = 0;
+  function montarFaixa() {
+    const itens = [];
+    const q = dados.cotacao;
+    if (fresco(q, 26)) {
+      for (const [nome, m] of [['Dólar', q.dolar], ['Euro', q.euro]]) {
+        const sobe = m.variacao >= 0;
+        itens.push([`${nome} R$ ${real(m.valor)} `, '', `${sobe ? '▲' : '▼'} ${real(Math.abs(m.variacao))}%`, sobe ? 'sobe' : 'desce']);
+      }
+    }
+    const c = dados.clima;
+    if (fresco(c, 6)) {
+      const h = c.hoje, a = c.amanha;
+      if (h.max != null) itens.push([`${c.cidade} hoje: ${tempo(h.simbolo)[0]} máx ${h.max}° · mín ${h.min}°`]);
+      if (a.max != null) itens.push([`Amanhã: ${tempo(a.simbolo)[0]} ${a.max}° / ${a.min}°${c.chuvaAmanha ? ' · chuva' : ''}`]);
+    }
+    for (const r of (cfg && cfg.recados) || []) itens.push([r]);
+    if (fresco(c, 6)) itens.push([c.credito, 'credito']);
+
+    const chave = JSON.stringify(itens);
+    if (chave === faixaAtual) return;
+    faixaAtual = chave;
+    const faixa = $('#faixa');
+    faixa.replaceChildren();
+    clearInterval(trocaFaixa);
+    if (!itens.length) return;
+    if (LEVE) {
+      // Sem rolagem: mostra dois recados parados e troca a cada 10 segundos.
+      let i = 0;
+      const mostrar = () => {
+        const rolo = el('div', 'rolo');
+        itens.slice(i, i + 2).forEach(([texto, cls, extra, clsExtra], k) => {
+          const item = el('span', 'item ' + (cls || ''), texto);
+          if (extra) item.append(el('span', clsExtra, extra));
+          if (k) rolo.append(el('span', 'sep', '•'));
+          rolo.append(item);
+        });
+        faixa.replaceChildren(rolo);
+        i = i + 2 < itens.length ? i + 2 : 0;
+      };
+      mostrar();
+      trocaFaixa = setInterval(mostrar, 10000);
+      return;
+    }
+    const rolo = el('div', 'rolo');
+    for (let vez = 0; vez < 2; vez++) {
+      for (const [texto, cls, extra, clsExtra] of itens) {
+        const i = el('span', 'item ' + (cls || ''), texto);
+        if (extra) i.append(el('span', clsExtra, extra));
+        rolo.append(i, el('span', 'sep', '•'));
+      }
+    }
+    faixa.append(rolo);
+    requestAnimationFrame(() => { rolo.style.animationDuration = `${rolo.scrollWidth / 2 / ((cfg && cfg.velocidadeFaixa) || 60)}s`; });
+  }
+
+  // ---------- notícias (direita) ----------
+  function haQuanto(iso) {
+    const min = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (min < 60) return `há ${Math.max(1, min)} min`;
+    return `há ${Math.round(min / 60)} h`;
+  }
+  const EMOJI = { 'Região': '📍', 'Economia': '💰', 'Esporte': '⚽', 'Tecnologia': '💻', 'Brasil': '🇧🇷' };
+
+  function telaNoticia(n) {
+    const t = el('section', 'noticia');
+    const cor = n.cor || '#334155';
+    const foto = el('div', 'foto');
+    const semFoto = () => {
+      foto.className = 'foto sem';
+      foto.style.backgroundImage = '';
+      foto.style.background = `linear-gradient(160deg, ${cor}, #0f172a)`;
+      foto.textContent = n.emoji || EMOJI[n.assunto] || '📰';
+    };
+    if (n.foto) {
+      foto.style.backgroundImage = `url("${n.foto}")`;
+      const teste = new Image();
+      teste.onerror = semFoto;
+      teste.src = n.foto;
+    } else semFoto();
+    const corpo = el('div', 'corpo');
+    const linha = el('div', 'linha');
+    const tag = el('span', 'tag', n.assunto || 'Notícia');
+    tag.style.background = cor;
+    linha.append(tag);
+    if (n.fonte) linha.append(el('span', null, `${n.fonte} · ${haQuanto(n.quando)}`));
+    corpo.append(linha, el('h2', null, n.titulo));
+    if (n.resumo) corpo.append(el('p', null, n.resumo));
+    if (n.foto && n.creditoFoto) corpo.append(el('div', 'credito', n.creditoFoto));
+    t.append(foto, corpo);
+    return t;
+  }
+
+  let iNoticia = 0;
+  function proximaNoticia() {
+    const lista = ((dados.noticias && dados.noticias.itens) || []).filter((n) => Date.now() - Date.parse(n.quando) < 30 * 3600e3);
+    if (!lista.length) {
+      // Sem notícias (internet caiu há muito tempo): mostra um anúncio da loja no lugar.
+      const a = anunciosValidos()[0] || {};
+      return telaNoticia({ titulo: a.titulo || (cfg && cfg.nome) || '', resumo: a.texto || '', assunto: (cfg && cfg.nome) || '',
+        emoji: a.emoji, cor: cfg && cfg.cores.fundoEscuro });
+    }
+    return telaNoticia(lista[iNoticia++ % lista.length]);
+  }
+
+  // ---------- avisos (embaixo do vídeo): anúncios e previsão ----------
+  function telaAnuncio(a) {
+    const t = el('section', 'aviso' + (a.imagem ? ' imagem' : ''));
+    if (a.imagem) {
+      const img = el('img');
+      img.src = a.imagem;
+      img.alt = a.titulo || '';
+      t.append(img);
+      return t;
+    }
+    // "icone": "relogio" (relógio de ponteiro com a hora certa), "celular" (celular com o QR da loja na tela)
+    // ou uma imagem (ex.: "logo.jpg"), no lugar do emoji.
+    if (a.icone === 'relogio') t.append(relogioAnalogico());
+    else if (a.icone === 'celular') t.append(celularComQr());
+    else if (a.icone) {
+      const caixa = el('div', 'icone');
+      const img = el('img');
+      img.src = a.icone;
+      img.alt = '';
+      caixa.append(img);
+      t.append(caixa);
+    } else if (a.emoji) t.append(el('div', 'emoji', a.emoji));
+    const textos = el('div');
+    if (a.titulo) textos.append(el('h2', null, a.titulo));
+    if (a.texto) textos.append(el('p', null, a.texto));
+    t.append(textos);
+    return t;
+  }
+
+  // Relógio de ponteiro, desenhado (SVG), com a hora certa de Brasília e o ponteiro dos segundos andando.
+  function relogioAnalogico() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 200 200');
+    let marcas = '';
+    for (let i = 0; i < 60; i++) {
+      const grossa = i % 5 === 0;
+      marcas += `<line x1="100" y1="${grossa ? 18 : 20}" x2="100" y2="${grossa ? 34 : 26}" stroke="${grossa ? '#1e293b' : '#94a3b8'}" stroke-width="${grossa ? 4 : 1.5}" stroke-linecap="round" transform="rotate(${i * 6} 100 100)"/>`;
+    }
+    svg.innerHTML = `
+      <defs>
+        <radialGradient id="mostrador" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8f0"/></radialGradient>
+        <linearGradient id="aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="url(#aro)"/>
+      <circle cx="100" cy="100" r="88" fill="url(#mostrador)"/>
+      ${marcas}
+      <line class="h" x1="100" y1="112" x2="100" y2="58" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+      <line class="m" x1="100" y1="116" x2="100" y2="36" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+      <line class="s" x1="100" y1="124" x2="100" y2="30" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="6" fill="#dc2626"/><circle cx="100" cy="100" r="2.5" fill="#fff"/>`;
+    const caixa = el('div', 'icone relogio');
+    caixa.append(svg);
+    const partes = new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
+    let ligado = false;
+    const acertar = () => {
+      // Quando a tela sai do rodízio, o relógio para de rodar (não acumula timers o dia todo).
+      if (ligado && !caixa.isConnected) { clearInterval(timer); return; }
+      ligado = true;
+      const [h, m, s] = partes.format(new Date()).split(':').map(Number);
+      svg.querySelector('.h').setAttribute('transform', `rotate(${(h % 12) * 30 + m * 0.5} 100 100)`);
+      svg.querySelector('.m').setAttribute('transform', `rotate(${m * 6 + s * 0.1} 100 100)`);
+      svg.querySelector('.s').setAttribute('transform', `rotate(${s * 6} 100 100)`);
+    };
+    const timer = setInterval(acertar, 1000);
+    acertar();
+    return caixa;
+  }
+
+  // Celular moderno (desenhado, cor bordô) com o QR da loja na tela.
+  function celularComQr() {
+    const cel = el('div', 'celular');
+    const tela = el('div', 'tela-cel');
+    tela.append(el('div', 'ilha'));
+    if (cfg && cfg.qr && cfg.qr.imagem) {
+      const img = el('img');
+      img.src = cfg.qr.imagem;
+      img.alt = 'QR code';
+      tela.append(img);
+    }
+    tela.append(el('div', 'legenda-cel', (cfg && cfg.nome) || ''));
+    cel.append(el('span', 'botao-cel'), tela);
+    return cel;
+  }
+
+  function telaPrevisao(c) {
+    const t = el('section', 'aviso previsao');
+    t.append(el('div', 'titulo', `Previsão ${c.cidade}`));
+    for (const [nome, d] of [['Hoje', c.hoje], ['Amanhã', c.amanha]]) {
+      if (d.max == null) continue;
+      const [emoji, desc] = tempo(d.simbolo);
+      const caixa = el('div', 'dia');
+      caixa.append(el('div', 'ico', emoji));
+      const info = el('div');
+      const temp = el('div', 'temp', `${d.max}° `);
+      temp.append(el('small', null, `${d.min}°`));
+      info.append(el('h3', null, nome), temp, el('div', 'desc', d.chuvaMm >= 1 ? `${desc || 'Chuva'} · ${real(d.chuvaMm).replace(/,0+$/, '')} mm` : desc));
+      caixa.append(info);
+      t.append(caixa);
+    }
+    return t;
+  }
+
+  function anunciosValidos() {
+    const h = horaLocal();
+    const chuva = fresco(dados.clima, 6) && dados.clima.chuvaAmanha;
+    return ((cfg && cfg.anuncios) || []).filter((a) => {
+      if (a.quando === 'chuva-amanha' && !chuva) return false;
+      if (a.horas && !(h >= a.horas[0] && h < a.horas[1])) return false;
+      return true;
+    });
+  }
+
+  let passoAviso = 0, iAnuncio = 0;
+  function proximoAviso() {
+    passoAviso++;
+    const anuncios = anunciosValidos();
+    // A previsão entra a cada 4 avisos; o resto são os anúncios da loja, em rodízio.
+    if ((passoAviso % 4 === 0 || !anuncios.length) && fresco(dados.clima, 6)) return telaPrevisao(dados.clima);
+    if (anuncios.length) return telaAnuncio(anuncios[iAnuncio++ % anuncios.length]);
+    return telaAnuncio({ titulo: (cfg && cfg.nome) || '' });
+  }
+
+  // ---------- rodízio (serve para notícias e avisos) ----------
+  function rodizio(caixa, barra, proxima, segundos) {
+    const girar = () => {
+      const nova = proxima();
+      caixa.insertBefore(nova, barra);
+      void nova.offsetWidth; // força o navegador a desenhar a tela invisível antes do fade
+      nova.classList.add('ativa');
+      // Tira as telas antigas depois do fade (não acumula elementos com a TV ligada o dia todo).
+      setTimeout(() => { for (const t of [...caixa.children]) if (t !== nova && t !== barra) t.remove(); }, 1100);
+      const seg = segundos();
+      barra.style.transition = 'none';
+      barra.style.transform = 'scaleX(0)';
+      void barra.offsetWidth;
+      barra.style.transition = `transform ${seg}s linear`;
+      barra.style.transform = 'scaleX(1)';
+      setTimeout(girar, seg * 1000);
+    };
+    girar();
+  }
+
+  // ---------- liga ----------
+  carregar().then(() => {
+    relogio();
+    setInterval(relogio, 1000);
+    // Com a internet fora, tenta de novo a cada 30 s em vez de 5 min.
+    let voltas = 0;
+    setInterval(() => { if (++voltas % 10 === 0 || falhasRede) carregar().catch(() => {}); }, 30 * 1000);
+    setInterval(vigiar, 5 * 1000);
+    setInterval(() => quebradas.clear(), 3600e3);
+    manterTelaLigada();
+    // Começa do zero de tempos em tempos, para não acumular sujeira: de hora em hora no navegador de smart TV (o mais
+    // fraco) e uma vez de madrugada nos outros. "recarregarMinutos" no config muda o tempo da smart TV.
+    const minutos = (cfg && cfg.recarregarMinutos) || 60;
+    setInterval(() => {
+      const ligada = Date.now() - inicio;
+      if (LEVE ? ligada > minutos * 60000 : horaLocal() === 4 && ligada > 2 * 3600e3) recarregar();
+    }, 60 * 1000);
+    buscarDireto();
+    setInterval(buscarDireto, 20 * 60 * 1000);
+    setInterval(ligarVideo, 60 * 1000);
+    const seg = () => (cfg && cfg.segundosPorTela) || 18;
+    rodizio($('#noticias'), $('#barraNoticias'), proximaNoticia, seg);
+    // Avisos trocam num ritmo um pouco diferente, para não mudar tudo ao mesmo tempo.
+    rodizio($('#avisos'), $('#barraAvisos'), proximoAviso, () => Math.round(seg() * 0.8));
+  });
+})();
+</script>
+</body>
+</html>
