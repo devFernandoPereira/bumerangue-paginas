@@ -73,18 +73,17 @@
   /* Produto da planilha do lojista: foto à esquerda, nome e preço à direita. */
   .aviso.produto { padding: 0; gap: 0; background: var(--fundo2); }
   .aviso.produto .foto { flex: none; width: 40%; height: 100%; object-fit: cover; background: #fff; }
-  .aviso.produto .info { flex: 1; min-width: 0; padding: 14px 36px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
-  .aviso.produto .etiqueta { align-self: flex-start; padding: 4px 18px; border-radius: 30px; background: #facc15; color: #111;
-    font-size: 24px; font-weight: 800; }
-  .aviso.produto h2 { font-size: 46px; }
-  .aviso.produto .preco { font-size: 66px; font-weight: 900; line-height: 1.05; color: #4ade80; }
-  .aviso.produto .parc { font-size: 26px; opacity: .9; }
-  .aviso.produto .det { font-size: 22px; opacity: .7; }
+  .aviso.produto .info { flex: 1; min-width: 0; padding: 10px 32px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+  .aviso.produto .etiqueta { align-self: flex-start; margin-bottom: 4px; padding: 2px 16px; border-radius: 30px; background: #facc15;
+    color: #111; font-size: 20px; font-weight: 800; }
+  .aviso.produto h2 { font-size: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aviso.produto .preco { font-size: 60px; font-weight: 900; line-height: 1.05; color: #4ade80; }
+  .aviso.produto .parc { font-size: 24px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sem-video .aviso.produto { gap: 0; }
   .sem-video .aviso.produto .foto { width: 100%; height: 55%; }
   .sem-video .aviso.produto .info { align-items: center; }
   .sem-video .aviso.produto .etiqueta { align-self: center; font-size: 36px; }
-  .sem-video .aviso.produto h2 { font-size: 72px; }
+  .sem-video .aviso.produto h2 { font-size: 72px; white-space: normal; }
   .sem-video .aviso.produto .preco { font-size: 110px; }
   .sem-video .aviso.produto .parc { font-size: 40px; }
   .aviso.imagem { padding: 0; background: #000; }
@@ -728,8 +727,8 @@
     if (p.etiqueta) info.append(el('div', 'etiqueta', p.etiqueta));
     info.append(el('h2', null, p.nome));
     if (p.preco) info.append(el('div', 'preco', p.preco));
-    if (p.parcelado) info.append(el('div', 'parc', p.parcelado));
-    if (p.detalhe) info.append(el('div', 'det', p.detalhe));
+    const linha = [p.parcelado, p.detalhe].filter(Boolean).join(' · ');
+    if (linha) info.append(el('div', 'parc', linha));
     t.append(info);
     return t;
   }
