@@ -84,7 +84,8 @@
   .dia .temp { font-size: 50px; font-weight: 800; line-height: 1.1; }
   .dia .temp small { font-size: 32px; opacity: .75; }
   .dia .desc { font-size: 22px; opacity: .9; }
-  #barraAvisos, #barraNoticias { position: absolute; left: 0; bottom: 0; height: 6px; width: 0; background: rgb(255 255 255 / .55); z-index: 2; }
+  #barraAvisos, #barraNoticias { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; transform: scaleX(0); transform-origin: 0 0;
+    background: rgb(255 255 255 / .55); z-index: 2; }
 
   /* ---------- direita: topo (logo, hora, clima) + notícia ---------- */
   #direita { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
@@ -127,6 +128,17 @@
   #avisoSom { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 9; padding: 18px 36px; border-radius: 99px; background: #111; color: #fff; font-size: 34px; font-weight: 700; white-space: nowrap; }
   #avisoSom[hidden] { display: none; }
   .espera-som #video iframe { pointer-events: none; }
+
+  /* ---------- modo leve (navegador de smart TV) ----------
+     Numa LG, depois de um tempo, só o vídeo continuava na tela e o resto ficava preto. Aqui nada fica animando sem
+     parar e nada recorta o vídeo: a página só é redesenhada quando troca de tela. */
+  .leve .cartao { border-radius: 0; box-shadow: none; }
+  .leve #video { overflow: visible; }
+  .leve .aviso, .leve .noticia { transition: none; }
+  .leve .aviso .icone, .leve .celular { box-shadow: none; }
+  .leve .aviso .icone.relogio { filter: none; }
+  .leve #barraAvisos, .leve #barraNoticias { display: none; }
+  .leve #faixa .rolo { animation: none; will-change: auto; margin: 0 auto; align-items: center; }
 </style>
 </head>
 <body>
@@ -166,6 +178,11 @@
     get(k) { try { return JSON.parse(localStorage.getItem('tv:' + k)); } catch { return null; } },
     set(k, v) { try { localStorage.setItem('tv:' + k, JSON.stringify(v)); } catch { /* sem espaço ou bloqueado */ } },
   };
+
+  // Modo leve: liga sozinho em smart TV (LG, Samsung...). Para testar no PC: ?leve=1. Para desligar na TV: ?leve=0.
+  const pedido = new URLSearchParams(location.search).get('leve');
+  const LEVE = pedido ? pedido === '1' : /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
+  document.documentElement.classList.toggle('leve', LEVE);
 
   let cfg = null;
   let dados = {};
@@ -209,6 +226,17 @@
   const diretos = { fontes: {} };
   const maisNovo = (...partes) => partes.filter((p) => p && p.em).sort((a, b) => Date.parse(b.em) - Date.parse(a.em))[0] || null;
 
+  // A previsão só traz as horas que faltam. Guarda a máxima, a mínima e o desenho que já apareceram hoje, para a
+  // "máxima de hoje" não cair no fim da tarde.
+  const local = (em) => new Date(Date.parse(em) - 3 * 3600e3).toISOString();
+  function diaInteiro(novo, velho) {
+    if (!novo || !velho || !velho.hoje || velho.hoje.max == null || novo.hoje.max == null) return novo;
+    if (local(novo.em).slice(0, 10) !== local(velho.em).slice(0, 10)) return novo;
+    const hoje = { ...novo.hoje, max: Math.max(novo.hoje.max, velho.hoje.max), min: Math.min(novo.hoje.min, velho.hoje.min) };
+    if (Number(local(novo.em).slice(11, 13)) > 12) hoje.simbolo = velho.hoje.simbolo;
+    return { ...novo, hoje };
+  }
+
   function juntar() {
     const velho = guarda.get('dados') || {};
     let noticias = maisNovo(base.noticias, velho.noticias);
@@ -221,7 +249,7 @@
       }));
       if (itens.length) noticias = { em: diretos.em, itens };
     }
-    dados = { ...base, noticias, cotacao: maisNovo(base.cotacao, diretos.cotacao, velho.cotacao), clima: maisNovo(base.clima, diretos.clima, velho.clima) };
+    dados = { ...base, noticias, cotacao: maisNovo(base.cotacao, diretos.cotacao, velho.cotacao), clima: diaInteiro(maisNovo(base.clima, diretos.clima, velho.clima), velho.clima) };
     guarda.set('dados', dados);
   }
 
@@ -500,6 +528,7 @@
   // Formatado à mão: o navegador de alguns TV box não tem os dados de idioma e mostraria 5.59 em vez de 5,59.
   const real = (v) => Number(v).toFixed(2).replace('.', ',');
   let faixaAtual = '';
+  let trocaFaixa = 0;
   function montarFaixa() {
     const itens = [];
     const q = dados.cotacao;
@@ -523,7 +552,26 @@
     faixaAtual = chave;
     const faixa = $('#faixa');
     faixa.replaceChildren();
+    clearInterval(trocaFaixa);
     if (!itens.length) return;
+    if (LEVE) {
+      // Sem rolagem: mostra dois recados parados e troca a cada 10 segundos.
+      let i = 0;
+      const mostrar = () => {
+        const rolo = el('div', 'rolo');
+        itens.slice(i, i + 2).forEach(([texto, cls, extra, clsExtra], k) => {
+          const item = el('span', 'item ' + (cls || ''), texto);
+          if (extra) item.append(el('span', clsExtra, extra));
+          if (k) rolo.append(el('span', 'sep', '•'));
+          rolo.append(item);
+        });
+        faixa.replaceChildren(rolo);
+        i = i + 2 < itens.length ? i + 2 : 0;
+      };
+      mostrar();
+      trocaFaixa = setInterval(mostrar, 10000);
+      return;
+    }
     const rolo = el('div', 'rolo');
     for (let vez = 0; vez < 2; vez++) {
       for (const [texto, cls, extra, clsExtra] of itens) {
@@ -719,10 +767,10 @@
       setTimeout(() => { for (const t of [...caixa.children]) if (t !== nova && t !== barra) t.remove(); }, 1100);
       const seg = segundos();
       barra.style.transition = 'none';
-      barra.style.width = '0';
+      barra.style.transform = 'scaleX(0)';
       void barra.offsetWidth;
-      barra.style.transition = `width ${seg}s linear`;
-      barra.style.width = '100%';
+      barra.style.transition = `transform ${seg}s linear`;
+      barra.style.transform = 'scaleX(1)';
       setTimeout(girar, seg * 1000);
     };
     girar();
