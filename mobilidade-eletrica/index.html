@@ -35,6 +35,15 @@
   .precos ul { list-style: none; margin: 0; padding: 0; }
   .precos li { display: flex; justify-content: space-between; padding: 6px 0; font-size: 17px; }
   .precos li + li { border-top: 1px solid rgb(255 255 255 / .2); }
+  .vitrine { display: grid; gap: 14px; margin-top: 28px; text-align: left; }
+  .vitrine h2 { margin: 0; font-size: 18px; font-weight: 650; text-align: center; }
+  .produto { overflow: hidden; border-radius: 18px; background: #fff; color: #111; box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+  .produto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; }
+  .produto > div { padding: 12px 16px 14px; }
+  .produto h3 { margin: 0; font-size: 18px; }
+  .produto .valor { margin-top: 2px; font-size: 24px; font-weight: 800; color: var(--fundo); }
+  .produto .detalhe { font-size: 14px; color: #555; }
+  .rodape { margin-top: 28px; font-size: 11px; opacity: .6; line-height: 1.4; }
   address { margin-top: 24px; font-style: normal; font-size: 14px; opacity: .85; line-height: 1.5; }
   .copiado { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 18px;
     border-radius: 999px; background: #111; color: #fff; font-size: 15px; opacity: 0; transition: opacity .2s;
@@ -51,8 +60,10 @@
   <nav>
     
   </nav>
-  <section class="precos"><h2>Preços</h2><ul><li><span>Patinete Elétrico 500W</span><strong>R$ 2.990</strong></li><li><span>Bike Elétrica Dobrável</span><strong>R$ 5.490</strong></li><li><span>Scooter Urbana 1000W</span><strong>R$ 7.990</strong></li><li><span>Scooter Confort 2000W</span><strong>R$ 11.490</strong></li><li><span>Moto Retrô 3000W</span><strong>R$ 18.900</strong></li><li><span>Moto Trilha E-Cross</span><strong>R$ 21.900</strong></li></ul></section>
+  <section class="vitrine"><h2>Nossos produtos</h2><article class="produto"><img src="produtos/patinete.jpg" alt="Patinete Elétrico 500W" loading="lazy"><div><h3>Patinete Elétrico 500W</h3><div class="valor">R$ 2.990</div><div class="detalhe">ou 10x de R$ 299 · até 35 km</div></div></article><article class="produto"><img src="produtos/bike.jpg" alt="Bike Elétrica Dobrável" loading="lazy"><div><h3>Bike Elétrica Dobrável</h3><div class="valor">R$ 5.490</div><div class="detalhe">ou 12x de R$ 479 · até 50 km</div></div></article><article class="produto"><img src="produtos/scooter-urbana.jpg" alt="Scooter Urbana 1000W" loading="lazy"><div><h3>Scooter Urbana 1000W</h3><div class="valor">R$ 7.990</div><div class="detalhe">ou 12x de R$ 699 · sem CNH</div></div></article><article class="produto"><img src="produtos/scooter-confort.jpg" alt="Scooter Confort 2000W" loading="lazy"><div><h3>Scooter Confort 2000W</h3><div class="valor">R$ 11.490</div><div class="detalhe">ou 12x de R$ 999 · até 80 km</div></div></article><article class="produto"><img src="produtos/moto-retro.jpg" alt="Moto Retrô 3000W" loading="lazy"><div><h3>Moto Retrô 3000W</h3><div class="valor">R$ 18.900</div><div class="detalhe">ou 18x de R$ 1.090 · até 100 km</div></div></article><article class="produto"><img src="produtos/moto-trilha.jpg" alt="Moto Trilha E-Cross" loading="lazy"><div><h3>Moto Trilha E-Cross</h3><div class="valor">R$ 21.900</div><div class="detalhe">ou 18x de R$ 1.290</div></div></article></section>
   
+  
+  <p class="rodape">Loja de exemplo: preços fictícios e fotos ilustrativas (Wikimedia Commons): Corvettec6r e 2022mmbcu (CC BY 4.0 / CC BY-SA 4.0), Retired electrician, Wikideas1 e Syced (CC0).</p>
 </main>
 <div class="copiado" id="aviso" role="status" aria-live="polite"></div>
 <script>
