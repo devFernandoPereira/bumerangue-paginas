@@ -152,3 +152,87 @@ export function lerClima(j, cfg) {
     credito: 'Dados de clima: MET Norway',
   };
 }
+
+// ---------- planilha de produtos (Google Planilhas "Publicar na Web") ----------
+// O lojista cuida sozinho: cada linha é um produto. Colunas (a ordem não importa, acento e maiúscula também não):
+//   Produto | Preço | Parcelado | Detalhe | Etiqueta | Foto | Mostrar
+// "Mostrar" com NÃO, VENDIDO, ESGOTADO, RESERVADO ou OCULTO tira o produto da vitrine e da TV.
+// "Foto": link de foto do Google Drive (compartilhada como "qualquer pessoa com o link") ou de imagem https.
+
+/** Link da planilha (publicado na Web, ou o link normal de compartilhar) → endereço do CSV. */
+export function urlPlanilha(link) {
+  const s = String(link || '').trim();
+  let m = s.match(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/([\w-]+)\/pub(?:html)?(?:\?(.*))?/);
+  if (m) {
+    const gid = (m[2] || '').match(/(?:^|&)gid=(\d+)/);
+    return `https://docs.google.com/spreadsheets/d/e/${m[1]}/pub?output=csv${gid ? `&gid=${gid[1]}` : ''}`;
+  }
+  m = s.match(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/([\w-]+)/);
+  if (m) {
+    const gid = s.match(/[#&?]gid=(\d+)/);
+    return `https://docs.google.com/spreadsheets/d/${m[1]}/export?format=csv${gid ? `&gid=${gid[1]}` : ''}`;
+  }
+  return null;
+}
+
+/** CSV (como o Google exporta: vírgula, aspas duplas, quebra de linha dentro de aspas) → linhas de células. */
+export function lerCsv(texto) {
+  const linhas = [];
+  let linha = [], cel = '', aspas = false;
+  const t = String(texto).replace(/^\uFEFF/, '');
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (aspas) {
+      if (c === '"' && t[i + 1] === '"') { cel += '"'; i++; }
+      else if (c === '"') aspas = false;
+      else cel += c;
+    } else if (c === '"') aspas = true;
+    else if (c === ',') { linha.push(cel); cel = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && t[i + 1] === '\n') i++;
+      linha.push(cel); linhas.push(linha); linha = []; cel = '';
+    } else cel += c;
+  }
+  if (cel || linha.length) { linha.push(cel); linhas.push(linha); }
+  return linhas;
+}
+
+/** Link de foto → endereço de imagem que abre no navegador (Drive vira miniatura grande). Inválido → ''. */
+export function urlFoto(link) {
+  const s = String(link || '').trim();
+  const drive = s.match(/^https:\/\/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?(?:[^#]*&)?id=)([\w-]{20,})/);
+  if (drive) return `https://drive.google.com/thumbnail?id=${drive[1]}&sz=w1000`;
+  return /^https:\/\/[^\s"'<>\\]+$/.test(s) ? s : '';
+}
+
+const COLUNAS = {
+  nome: ['produto', 'nome', 'modelo', 'item'],
+  preco: ['preco', 'valor', 'preco a vista'],
+  parcelado: ['parcelado', 'parcelamento', 'parcelas'],
+  detalhe: ['detalhe', 'detalhes', 'descricao', 'obs', 'observacao'],
+  etiqueta: ['etiqueta', 'destaque', 'selo'],
+  foto: ['foto', 'imagem', 'link da foto'],
+  mostrar: ['mostrar', 'status', 'situacao', 'mostrar?'],
+};
+const ESCONDE = /^(nao|n|vendid|esgotad|reservad|ocult|sem estoque)/;
+
+/** CSV da planilha → [{ nome, preco, parcelado, detalhe, etiqueta, foto }], na ordem da planilha (no máximo 60). */
+export function lerPlanilha(csv) {
+  const linhas = lerCsv(csv).filter((l) => l.some((c) => c.trim()));
+  if (!linhas.length) return [];
+  const chave = (s) => semAcento(s).replace(/[^a-z ?]/g, ' ').replace(/\s+/g, ' ').trim();
+  const cab = linhas[0].map(chave);
+  const col = {};
+  for (const [campo, nomes] of Object.entries(COLUNAS)) col[campo] = cab.findIndex((c) => nomes.includes(c));
+  if (col.nome < 0) return [];
+  const pega = (l, campo) => (col[campo] >= 0 ? String(l[col[campo]] || '').trim().slice(0, 120) : '');
+  const itens = [];
+  for (const l of linhas.slice(1)) {
+    const nome = pega(l, 'nome');
+    if (!nome || ESCONDE.test(semAcento(pega(l, 'mostrar')))) continue;
+    itens.push({ nome, preco: pega(l, 'preco'), parcelado: pega(l, 'parcelado'), detalhe: pega(l, 'detalhe'),
+      etiqueta: pega(l, 'etiqueta'), foto: urlFoto(pega(l, 'foto')) });
+    if (itens.length >= 60) break;
+  }
+  return itens;
+}

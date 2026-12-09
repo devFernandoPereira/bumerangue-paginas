@@ -70,6 +70,23 @@
   .sem-video .tela-cel .legenda-cel { font-size: 16px; }
   .aviso h2 { margin: 0; font-size: 50px; line-height: 1.05; font-weight: 800; text-wrap: balance; }
   .aviso p { margin: 10px 0 0; font-size: 30px; line-height: 1.25; opacity: .95; text-wrap: balance; }
+  /* Produto da planilha do lojista: foto à esquerda, nome e preço à direita. */
+  .aviso.produto { padding: 0; gap: 0; background: var(--fundo2); }
+  .aviso.produto .foto { flex: none; width: 40%; height: 100%; object-fit: cover; background: #fff; }
+  .aviso.produto .info { flex: 1; min-width: 0; padding: 14px 36px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .aviso.produto .etiqueta { align-self: flex-start; padding: 4px 18px; border-radius: 30px; background: #facc15; color: #111;
+    font-size: 24px; font-weight: 800; }
+  .aviso.produto h2 { font-size: 46px; }
+  .aviso.produto .preco { font-size: 66px; font-weight: 900; line-height: 1.05; color: #4ade80; }
+  .aviso.produto .parc { font-size: 26px; opacity: .9; }
+  .aviso.produto .det { font-size: 22px; opacity: .7; }
+  .sem-video .aviso.produto { gap: 0; }
+  .sem-video .aviso.produto .foto { width: 100%; height: 55%; }
+  .sem-video .aviso.produto .info { align-items: center; }
+  .sem-video .aviso.produto .etiqueta { align-self: center; font-size: 36px; }
+  .sem-video .aviso.produto h2 { font-size: 72px; }
+  .sem-video .aviso.produto .preco { font-size: 110px; }
+  .sem-video .aviso.produto .parc { font-size: 40px; }
   .aviso.imagem { padding: 0; background: #000; }
   .aviso.imagem img { width: 100%; height: 100%; object-fit: contain; }
   .sem-video .aviso:not(.previsao) { flex-direction: column; justify-content: center; text-align: center; gap: 24px; }
@@ -186,6 +203,7 @@
 
   let cfg = null;
   let dados = {};
+  let produtos = guarda.get('produtos') || []; // da planilha do lojista (se o config tiver "planilha")
   let versao = null;
 
   // ---------- encaixa 1920×1080 em qualquer tela ----------
@@ -278,6 +296,18 @@
     ].map((p) => p.catch(() => {})));
     juntar();
     montarFaixa();
+  }
+
+  // Planilha do lojista: ele mesmo põe, muda e tira produtos (vendeu = some da TV). Se falhar, fica a última lida.
+  async function buscarProdutos() {
+    if (!cfg || !cfg.planilha) { produtos = []; return; }
+    try {
+      comuns = comuns || await import('../../_tv/dados-comuns.mjs');
+      const url = comuns.urlPlanilha(cfg.planilha);
+      if (!url) return;
+      produtos = comuns.lerPlanilha(await ler(url, 'text', { cache: 'no-store' }));
+      guarda.set('produtos', produtos);
+    } catch { /* sem internet ou planilha fora do ar */ }
   }
 
   const fresco = (parte, horas) => parte && parte.em && Date.now() - Date.parse(parte.em) < horas * 3600e3;
@@ -685,7 +715,27 @@
   }
 
   // ---------- avisos (embaixo do vídeo): anúncios e previsão ----------
+  function telaProduto(p) {
+    const t = el('section', 'aviso produto');
+    if (p.foto) {
+      const img = el('img', 'foto');
+      img.alt = '';
+      img.onerror = () => img.remove(); // foto do Drive não compartilhada: mostra só o texto
+      img.src = p.foto;
+      t.append(img);
+    }
+    const info = el('div', 'info');
+    if (p.etiqueta) info.append(el('div', 'etiqueta', p.etiqueta));
+    info.append(el('h2', null, p.nome));
+    if (p.preco) info.append(el('div', 'preco', p.preco));
+    if (p.parcelado) info.append(el('div', 'parc', p.parcelado));
+    if (p.detalhe) info.append(el('div', 'det', p.detalhe));
+    t.append(info);
+    return t;
+  }
+
   function telaAnuncio(a) {
+    if (a.produto) return telaProduto(a.produto);
     const t = el('section', 'aviso' + (a.imagem ? ' imagem' : ''));
     if (a.imagem) {
       const img = el('img');
@@ -790,11 +840,20 @@
   function anunciosValidos() {
     const h = horaLocal();
     const chuva = fresco(dados.clima, 6) && dados.clima.chuvaAmanha;
-    return ((cfg && cfg.anuncios) || []).filter((a) => {
+    const lista = ((cfg && cfg.anuncios) || []).filter((a) => {
       if (a.quando === 'chuva-amanha' && !chuva) return false;
       if (a.horas && !(h >= a.horas[0] && h < a.horas[1])) return false;
       return true;
     });
+    if (!(cfg && cfg.planilha) || !produtos.length) return lista;
+    // Com planilha, os produtos dela substituem as artes fixas (anúncios com "imagem"); os de texto entram a cada 2.
+    const textos = lista.filter((a) => !a.imagem);
+    const saida = [];
+    produtos.forEach((p, i) => {
+      saida.push({ produto: p });
+      if (i % 2 === 1 && textos.length) saida.push(textos[((i - 1) / 2) % textos.length]);
+    });
+    return saida;
   }
 
   let passoAviso = 0, iAnuncio = 0;
@@ -846,6 +905,8 @@
     }, 60 * 1000);
     buscarDireto();
     setInterval(buscarDireto, 20 * 60 * 1000);
+    buscarProdutos();
+    setInterval(buscarProdutos, 5 * 60 * 1000);
     setInterval(ligarVideo, 60 * 1000);
     const seg = () => (cfg && cfg.segundosPorTela) || 18;
     rodizio($('#noticias'), $('#barraNoticias'), proximaNoticia, seg);
