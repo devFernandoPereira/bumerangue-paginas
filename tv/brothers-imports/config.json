@@ -14,7 +14,7 @@
   },
   "qr": {
     "imagem": "../../brothers-imports/qr.svg",
-    "texto": "Instagram, Facebook e contato"
+    "texto": "WhatsApp, Instagram e Facebook"
   },
   "video": {
     "minutosPorFonte": 15,
@@ -92,7 +92,7 @@
   },
   "recados": [
     "Siga @brothers_imports_2.0 no Instagram",
-    "Aponte a câmera para o QR e fale com a gente"
+    "Chame no WhatsApp: (11) 99718-1036"
   ],
   "anuncios": [
     {
@@ -102,7 +102,7 @@
     },
     {
       "titulo": "Salve nosso contato",
-      "texto": "Aponte a câmera para o QR ao lado: Instagram, Facebook e contato.",
+      "texto": "Aponte a câmera para o QR ao lado: WhatsApp, Instagram e Facebook.",
       "icone": "celular"
     },
     {
