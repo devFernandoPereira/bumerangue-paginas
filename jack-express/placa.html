@@ -15,12 +15,20 @@
   .qr img { width: 100%; height: 100%; display: block; }
   .chamada { font-size: 15pt; font-weight: 700; }
   .redes { margin-top: auto; font-size: 10pt; opacity: .9; }
+  .wifi { display: flex; align-items: center; gap: 3mm; margin-top: auto; padding: 2mm 3mm; border-radius: 3mm; background: #fff; color: #111; text-align: left; }
+  .wifi img { width: 22mm; height: 22mm; display: block; }
+  .wifi b { display: block; font-size: 10pt; }
+  .wifi span { display: block; font-size: 9pt; line-height: 1.3; overflow-wrap: anywhere; }
+  .wifi + .redes { margin-top: 2mm; }
+  .tem-wifi .logo { width: 36mm; }
+  .tem-wifi .logo + .qr { width: 50mm; height: 50mm; margin: 3mm 0; }
   @media print { body { background: none; } .placa { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style></head>
-<body><div class="placa">
+<body><div class="placa tem-wifi">
   <div class="logo"><img src="logo.jpg" alt="Jack Express"></div>
   <div class="qr"><img src="qr.svg" alt="QR code"></div>
   <div class="chamada">Aponte a câmera do celular</div>
   <p>WhatsApp · Instagram · Como chegar</p>
+  <div class="wifi"><img src="qr-wifi.svg" alt="QR do Wi-Fi"><div><b>Wi-Fi grátis: aponte a câmera</b><span>Rede: Clientes</span><span>Senha: sem senha</span><span>Ao conectar, faça o cadastro rápido e navegue por 1h30.</span></div></div>
   <div class="redes">@lavanderia_jackexpress</div>
 </div></body></html>
