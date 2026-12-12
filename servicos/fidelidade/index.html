@@ -9,7 +9,7 @@
 <meta property="og:title" content="Cadastro e fidelidade · Bumerangue">
 <meta property="og:description" content="Cartão fidelidade sem papel: o cliente marca pontos pelo QR e ganha prêmio.">
 <meta property="og:image" content="https://bumerangue.net.br/img/tv-exemplo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root { --tinta: #0b0c10; --tinta2: #15171d; --linha: #262932; --papel: #f6f4ef; --branco: #fff; --laranja: #ff5a1f; --laranja2: #ff7a3d;
     --cinza: #6b6c72; --cinza-claro: #a4a6ad; --raio: 22px; }
@@ -160,6 +160,50 @@
   .passo p { margin: 0; color: var(--cinza); font-size: 15.5px; }
   .passo:not(:last-child)::after { content: ""; position: absolute; top: 52px; right: -14px; width: 12px; height: 2px; background: var(--laranja); }
 
+  /* ---------- como funciona: painel de aeroporto ---------- */
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .etiq { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .painel { margin-bottom: 14px; padding: 8px 8px 10px; border-radius: var(--raio); background: var(--tinta); color: #f2efe6; }
+  .painel-topo { display: flex; align-items: baseline; gap: 16px; padding: 18px 18px 16px; }
+  .painel-topo h3 { margin: 0; font-size: 38px; color: var(--laranja); }
+  .painel-topo h3 small { display: inline-block; margin-right: 10px; font-size: .7em; font-style: normal; }
+  .painel-topo p { margin: 0; color: var(--cinza-claro); font-size: 16px; }
+  .colunas, .voo { display: grid; grid-template-columns: 136px minmax(0, 1.3fr) minmax(0, 1fr) 128px; gap: 18px; align-items: center; padding: 0 18px; }
+  .colunas { padding-bottom: 10px; color: #6f7179; }
+  .voo { min-height: 62px; border-top: 1px solid var(--linha); border-radius: 10px; text-decoration: none; transition: background .1s ease, color .1s ease; }
+  .voo:hover, .voo:focus-visible { background: var(--laranja); color: #120500; outline: none; }
+  .placas { display: flex; gap: 3px; }
+  .placas span { display: grid; place-items: center; width: 26px; height: 36px; border-radius: 3px; font-size: 19px; color: #f2efe6;
+    background: linear-gradient(#17191f 0 49%, #000 49% 51%, #22252c 51%); }
+  .destino { font-size: 20px; color: var(--laranja); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .quem { font-size: 15px; color: #c3c5cb; }
+  .voo:hover .destino, .voo:focus-visible .destino, .voo:hover .quem, .voo:focus-visible .quem, .voo:hover .portao { color: #120500; }
+  .portao { justify-self: end; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #f2efe6; }
+  .portao svg { width: 18px; height: 18px; transition: transform .15s ease; }
+  .voo:hover .portao svg { transform: translateX(4px); }
+  .voo-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+  .voo-topo .placas span { width: 30px; height: 42px; font-size: 22px; }
+  .ficha { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0; margin: 34px 0 0; border-top: 1px solid rgb(255 255 255 / .14); }
+  .ficha div { padding: 14px 26px 0 0; margin-right: 26px; border-right: 1px solid rgb(255 255 255 / .14); }
+  .ficha div:last-child { border-right: 0; }
+  .ficha dt { color: var(--cinza-claro); font-size: 11px; }
+  .ficha dd { margin: 4px 0 0; font-size: 17px; font-weight: 700; color: #fff; }
+  .ficha dd.mono { color: var(--laranja); }
+  table.specs th.etiq { font-family: "JetBrains Mono", ui-monospace, monospace; font-variation-settings: normal; letter-spacing: .06em; font-size: 12.5px; }
+  .bloco.laranja { background: var(--laranja); color: #120500; }
+  .linha[style*="--n"] { grid-template-columns: repeat(var(--n), 1fr); }
+  .sub-como { margin: 72px 0 34px; font-size: clamp(30px, 4vw, 46px); }
+  .sub-como em { color: var(--laranja); }
+  .linha { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+  .linha::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 8px; border-radius: 4px; background: var(--laranja); }
+  .linha li { position: relative; padding-top: 52px; counter-increment: p; }
+  .linha li::before { content: ""; position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--papel);
+    border: 6px solid var(--tinta); }
+  .linha li::after { content: "0" counter(p); position: absolute; left: 46px; top: 5px; font: 700 13px "JetBrains Mono", monospace; letter-spacing: .06em;
+    background: var(--papel); padding: 0 6px; }
+  .linha h3 { margin: 0 0 6px; font-size: 28px; }
+  .linha p { margin: 0; color: var(--cinza); font-size: 16.5px; }
+
   /* ---------- chamada final ---------- */
   .fim { margin-top: 112px; background: var(--tinta); color: #fff; position: relative; overflow: hidden; }
   .fim::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-18deg, transparent 0 46px, rgb(255 255 255 / .025) 46px 48px),
@@ -229,6 +273,17 @@
     .passos { grid-template-columns: 1fr 1fr; }
     .passo::after { display: none; }
     .duas { grid-template-columns: 1fr; }
+    .colunas { display: none; }
+    .voo { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "p d s" "p q s"; row-gap: 0; padding-top: 12px; padding-bottom: 12px; }
+    .voo .placas { grid-area: p; } .voo .destino { grid-area: d; white-space: normal; } .voo .portao { grid-area: s; }
+    .voo .quem { grid-area: q; font: 500 14px Archivo, sans-serif; text-transform: none; letter-spacing: 0; color: var(--cinza-claro); }
+    .voo .portao span { display: none; }
+    .linha, .linha[style*="--n"] { grid-template-columns: 1fr; gap: 26px; }
+    .ficha { grid-template-columns: 1fr 1fr; }
+    .ficha div { border-right: 0; margin-right: 0; padding-right: 12px; }
+    .linha::before { left: 13px; right: auto; top: 0; bottom: 0; width: 8px; height: auto; }
+    .linha li { margin-top: 22px; padding: 0 0 0 58px; }
+    .linha li::after { left: 58px; top: -22px; padding: 0; }
   }
   @media (max-width: 560px) {
     .nav .btn span { display: none; }
@@ -239,6 +294,10 @@
     .passos { grid-template-columns: 1fr; }
     .fato b { font-size: 46px; white-space: nowrap; }
     .simbolo { width: 230px; height: 230px; }
+    .painel-topo { flex-direction: column; gap: 4px; padding: 14px 12px 12px; }
+    .voo, .colunas { padding-left: 10px; padding-right: 10px; gap: 12px; }
+    .placas span { width: 20px; height: 30px; font-size: 15px; }
+    .destino { font-size: 17px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -248,7 +307,7 @@
   }
   @media print {
     .nav, .faixa, .rastro { display: none; }
-    .heroi, .fim, .peca.escura, .peca.laranja, .bloco.escuro { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .heroi, .fim, .peca.escura, .peca.laranja, .bloco.escuro, .painel { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .js .surge { opacity: 1; transform: none; }
   }
 </style>
@@ -265,14 +324,20 @@
 <section class="heroi servico">
   <div class="caixa">
     <div>
-      <a class="voltar" href="/#servicos"><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Todos os serviços</a>
-      <div class="rotulo" style="margin-top:28px">Serviço 06 / 09 · Para conhecer seus clientes</div>
+      <a class="voltar" href="/#como"><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Painel de serviços</a>
+      <div class="voo-topo"><span class="placas mono" aria-hidden="true"><span>B</span><span>M</span><span>0</span><span>6</span></span><span class="rotulo">↙ Chegadas · Para conhecer seus clientes</span></div>
       <h1 class="largo">Cadastro e fidelidade</h1>
       <p class="sub">Cartão fidelidade sem papel: o cliente marca pontos pelo QR e ganha prêmio.</p>
       <div class="acoes">
         <a class="btn btn-laranja" data-whats href="#contato">Quero uma demonstração<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         
       </div>
+      <dl class="ficha">
+        <div><dt class="etiq">Voo</dt><dd class="mono">BM06</dd></div>
+        <div><dt class="etiq">Sentido</dt><dd>Chegada</dd></div>
+        <div><dt class="etiq">Para quem</dt><dd>Quem ainda não tem lista</dd></div>
+        <div><dt class="etiq">Paradas</dt><dd>4 etapas</dd></div>
+      </dl>
     </div>
     <div class="palco unico" aria-hidden="true"><div class="simbolo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div></div>
   </div>
@@ -281,26 +346,27 @@
 <main class="caixa">
   <section class="secao">
     <div class="rotulo">Como funciona</div>
-    <h2 class="largo">Passo a <em>passo.</em></h2>
-    <div class="passos" style="margin-top:32px">
-      <div class="passo surge"><h3>O cliente lê o QR</h3><p>No balcão ou na máquina, e se cadastra com nome e WhatsApp.</p></div>
-      <div class="passo surge"><h3>Ganha pontos</h3><p>A cada visita ou compra, do jeito que você definir.</p></div>
-      <div class="passo surge"><h3>Ganha o prêmio</h3><p>Completou, recebe o prêmio no WhatsApp.</p></div>
-      <div class="passo surge"><h3>Você vê tudo</h3><p>Lista dos clientes, quem vem mais e quem sumiu.</p></div>
+    <h2 class="largo">O <em>itinerário.</em></h2>
+    <p class="intro">Do primeiro contato até estar funcionando na sua loja.</p>
+    <ol class="linha surge" style="--n:4">
+      <li><h3 class="largo">O cliente lê o QR</h3><p>No balcão ou na máquina, e se cadastra com nome e WhatsApp.</p></li>
+      <li><h3 class="largo">Ganha pontos</h3><p>A cada visita ou compra, do jeito que você definir.</p></li>
+      <li><h3 class="largo">Ganha o prêmio</h3><p>Completou, recebe o prêmio no WhatsApp.</p></li>
+      <li><h3 class="largo">Você vê tudo</h3><p>Lista dos clientes, quem vem mais e quem sumiu.</p></li>
+    </ol>
+  </section>
+
+  <section class="secao">
+    <div class="duas">
+      <div class="bloco surge"><h3 class="largo">O que está <em>incluído</em></h3><ul class="lista"><li>Cadastro pelo QR, sem baixar aplicativo</li><li>Regra de pontos do seu jeito (ex.: 10 lavagens = 1 grátis)</li><li>Aviso do prêmio pelo WhatsApp</li><li>Painel com a lista de clientes</li><li>Lista para exportar quando quiser</li></ul></div>
+      <div class="bloco escuro surge"><div class="etiq" style="color:var(--cinza-claro)">Painel do voo BM06</div><h3 class="largo" style="margin-top:8px">Especificações</h3><table class="specs"><tr><th class="etiq">Para o cliente</th><td>Só o celular e a câmera</td></tr><tr><th class="etiq">Para a loja</th><td>Painel no celular</td></tr><tr><th class="etiq">Dados</th><td>São da loja: exporta quando quiser</td></tr><tr><th class="etiq">LGPD</th><td>Aceite e aviso de privacidade</td></tr></table></div>
     </div>
   </section>
 
   <section class="secao">
     <div class="duas">
-      <div class="bloco surge"><h3 class="largo">O que está incluído</h3><ul class="lista"><li>Cadastro pelo QR, sem baixar aplicativo</li><li>Regra de pontos do seu jeito (ex.: 10 lavagens = 1 grátis)</li><li>Aviso do prêmio pelo WhatsApp</li><li>Painel com a lista de clientes</li><li>Lista para exportar quando quiser</li></ul></div>
-      <div class="bloco escuro surge"><h3 class="largo">Especificações</h3><table class="specs"><tr><th>Para o cliente</th><td>Só o celular e a câmera</td></tr><tr><th>Para a loja</th><td>Painel no celular</td></tr><tr><th>Dados</th><td>São da loja: exporta quando quiser</td></tr><tr><th>LGPD</th><td>Aceite e aviso de privacidade</td></tr></table></div>
-    </div>
-  </section>
-
-  <section class="secao">
-    <div class="duas">
-      <div class="bloco surge"><h3 class="largo">O que a loja precisa ter</h3><ul class="lista"><li>Definir a regra de pontos e o prêmio</li><li>Um lugar para o QR no balcão</li></ul></div>
-      <div class="bloco surge"><h3 class="largo">Bom para</h3><p style="margin:0;font-size:18px">Quem não tem lista de clientes (caderno, balcão, autoatendimento).</p></div>
+      <div class="bloco surge"><h3 class="largo">O que levar na <em>bagagem</em></h3><p style="margin:-6px 0 16px;color:var(--cinza)">O que a loja precisa ter:</p><ul class="lista"><li>Definir a regra de pontos e o prêmio</li><li>Um lugar para o QR no balcão</li></ul></div>
+      <div class="bloco laranja surge"><h3 class="largo">Bom para</h3><p style="margin:0;font-size:20px">Quem não tem lista de clientes (caderno, balcão, autoatendimento).</p></div>
     </div>
   </section>
 
@@ -313,7 +379,67 @@
 
   <section class="secao">
     <div class="rotulo">Outros serviços</div>
-    <div class="chips" style="margin-top:18px"><a href="/servicos/pagina-qr/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Página da loja + QR</a><a href="/servicos/google-site/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Google e site</a><a href="/servicos/tv/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5v5l4-2.5z"/></svg>Bumerangue TV</a><a href="/servicos/vitrine/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Vitrine que você mesmo atualiza</a><a href="/servicos/wifi/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>Wi-Fi com cadastro</a><a href="/servicos/whatsapp/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7l-4.2 1.2 1.2-4A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 2 2.2 4.2 4.8 4.9"/></svg>Bumerangue: cliente de volta pelo WhatsApp</a><a href="/servicos/agenda/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/></svg>Agenda online</a><a href="/servicos/sob-medida/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v3a2 2 0 1 0 4 0V3h4v6h-3a2 2 0 1 0 0 4h3v8h-6v-3a2 2 0 1 0-4 0v3H3v-6h3a2 2 0 1 0 0-4H3V3h6z"/></svg>Sistemas e aplicativos</a></div>
+    <h2 class="largo" style="margin-bottom:28px">Outros <em>destinos.</em></h2>
+    <div class="painel surge">
+      <div class="painel-topo"><h3 class="largo"><small>↗</small>Partidas</h3><p>Levam a sua loja até o cliente</p></div>
+      
+      <a class="voo mono" href="/servicos/pagina-qr/" aria-label="Página da loja + QR: ver detalhes">
+          <span class="placas" aria-hidden="true"><span>B</span><span>M</span><span>0</span><span>1</span></span>
+          <span class="destino" data-texto="PÁGINA + QR">PÁGINA + QR</span>
+          <span class="quem">Qualquer comércio</span>
+          <span class="portao"><span>Detalhes</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      <a class="voo mono" href="/servicos/google-site/" aria-label="Google e site: ver detalhes">
+          <span class="placas" aria-hidden="true"><span>B</span><span>M</span><span>0</span><span>2</span></span>
+          <span class="destino" data-texto="GOOGLE E SITE">GOOGLE E SITE</span>
+          <span class="quem">Quem não aparece no Google</span>
+          <span class="portao"><span>Detalhes</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      <a class="voo mono" href="/servicos/tv/" aria-label="Bumerangue TV: ver detalhes">
+          <span class="placas" aria-hidden="true"><span>B</span><span>M</span><span>0</span><span>3</span></span>
+          <span class="destino" data-texto="BUMERANGUE TV">BUMERANGUE TV</span>
+          <span class="quem">Onde o cliente espera</span>
+          <span class="portao"><span>Detalhes</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      <a class="voo mono" href="/servicos/vitrine/" aria-label="Vitrine que você mesmo atualiza: ver detalhes">
+          <span class="placas" aria-hidden="true"><span>B</span><span>M</span><span>0</span><span>4</span></span>
+          <span class="destino" data-texto="VITRINE">VITRINE</span>
+          <span class="quem">Quem troca muito de produto</span>
+          <span class="portao"><span>Detalhes</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+    </div>
+    <div class="painel surge">
+      <div class="painel-topo"><h3 class="largo"><small>↙</small>Chegadas</h3><p>Trazem o cliente de volta</p></div>
+      
+      <a class="voo mono" href="/servicos/wifi/" aria-label="Wi-Fi com cadastro: ver detalhes">
+          <span class="placas" aria-hidden="true"><span>B</span><span>M</span><span>0</span><span>5</span></span>
+          <span class="destino" data-texto="WI-FI COM CADASTRO">WI-FI COM CADASTRO</span>
+          <span class="quem">Loja com Wi-Fi para clientes</span>
+          <span class="portao"><span>Detalhes</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      <a class="voo mono" href="/servicos/whatsapp/" aria-label="Bumerangue: cliente de volta pelo WhatsApp: ver detalhes">
+          <span class="placas" aria-hidden="true"><span>B</span><span>M</span><span>0</span><span>7</span></span>
+          <span class="destino" data-texto="VOLTA PELO WHATSAPP">VOLTA PELO WHATSAPP</span>
+          <span class="quem">Quem já tem clientes</span>
+          <span class="portao"><span>Detalhes</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      <a class="voo mono" href="/servicos/agenda/" aria-label="Agenda online: ver detalhes">
+          <span class="placas" aria-hidden="true"><span>B</span><span>M</span><span>0</span><span>8</span></span>
+          <span class="destino" data-texto="AGENDA ONLINE">AGENDA ONLINE</span>
+          <span class="quem">Salão, barbearia, estética</span>
+          <span class="portao"><span>Detalhes</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+    </div>
+    <div class="painel surge">
+      <div class="painel-topo"><h3 class="largo"><small>→</small>Fretamento</h3><p>Feito só para a sua empresa</p></div>
+      
+      <a class="voo mono" href="/servicos/sob-medida/" aria-label="Sistemas e aplicativos: ver detalhes">
+          <span class="placas" aria-hidden="true"><span>B</span><span>M</span><span>0</span><span>9</span></span>
+          <span class="destino" data-texto="SISTEMAS SOB MEDIDA">SISTEMAS SOB MEDIDA</span>
+          <span class="quem">Empresa que cresceu</span>
+          <span class="portao"><span>Detalhes</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+    </div>
   </section>
 </main>
 
@@ -333,11 +459,33 @@
   if (WHATS) document.querySelectorAll('[data-whats]').forEach(function (a) { a.href = 'https://wa.me/' + WHATS + '?text=Oi!%20Vi%20o%20site%20da%20Bumerangue%20e%20quero%20saber%20mais.'; a.target = '_blank'; a.rel = 'noopener'; });
   
   document.documentElement.classList.add('js');
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  // Letreiro de aeroporto: as letras giram e param uma a uma, da esquerda para a direita.
+  function girarLetras(el, atraso) {
+    var fim = el.getAttribute('data-texto'); if (!fim) return;
+    var n = fim.length, dur = 380 + n * 22, t0 = 0;
+    setTimeout(function () {
+      function passo(t) {
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / dur), prontas = Math.floor(p * n), s = '';
+        for (var i = 0; i < n; i++) s += (i < prontas || fim[i] === ' ') ? fim[i] : LETRAS[Math.random() * 36 | 0];
+        el.textContent = s;
+        if (p < 1) requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    }, atraso);
+  }
+  function mostrar(el) {
+    el.classList.add('visto');
+    if (calmo) return;
+    el.querySelectorAll('[data-texto]').forEach(function (g, i) { girarLetras(g, i * 70); });
+  }
   var vistos = document.querySelectorAll('.surge');
   if ('IntersectionObserver' in window) {
-    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); o.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { mostrar(e.target); o.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     vistos.forEach(function (v) { o.observe(v); });
-  } else vistos.forEach(function (v) { v.classList.add('visto'); });
+  } else vistos.forEach(mostrar);
   
   (function () {
     var caixas = document.querySelectorAll('.ao-vivo');
