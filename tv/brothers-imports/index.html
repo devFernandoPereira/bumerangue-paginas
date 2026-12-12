@@ -32,6 +32,19 @@
   #esquerda { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
   #video { position: relative; width: 1184px; height: 666px; flex: none; background: #000; }
   #video iframe, #video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* Vídeo da loja gravado em pé (celular): no meio, com o logo e as redes nas laterais em vez de faixas pretas. */
+  #video.em-pe { background: radial-gradient(circle at 50% 40%, var(--fundo), var(--fundo2)); }
+  #video.em-pe video { left: 50%; width: var(--larg-pe); transform: translateX(-50%); background: #000; }
+  .lateral { position: absolute; top: 0; bottom: 0; width: calc((100% - var(--larg-pe)) / 2); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; }
+  .lateral.esq { left: 0; }
+  .lateral.dir { right: 0; align-items: flex-start; text-align: left; padding-left: 36px; }
+  .lateral img { width: min(300px, 100%); aspect-ratio: 1; object-fit: contain; border-radius: 50%; background: #fff;
+    box-shadow: 0 12px 36px rgb(0 0 0 / .4); }
+  .lateral .nome { font-size: 34px; font-weight: 800; line-height: 1.1; }
+  .lateral .rede { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; white-space: nowrap; }
+  .lateral .rede svg { flex: none; width: 44px; height: 44px; }
+  .lateral .chamada { font-size: 24px; opacity: .85; }
   #baixo { flex: 1; min-height: 0; display: flex; gap: 20px; }
   #qr { flex: none; width: 236px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 12px; background: #fff; color: var(--fundo2); text-align: center; }
@@ -383,6 +396,7 @@
     saida = null;
     if (player) { try { player.destroy(); } catch { /* já foi */ } player = null; }
     $('#video').replaceChildren();
+    $('#video').classList.remove('em-pe');
   }
 
   function ligarVideo() {
@@ -403,9 +417,13 @@
     const min = v.minutosPorFonte || 20;
     // Para testar uma fonte específica: .../tv/<id>/?fonte=2 (começa em 1).
     const forcada = Number(new URLSearchParams(location.search).get('fonte'));
-    const f = forcada >= 1 && forcada <= fontes.length
-      ? fontes[forcada - 1]
-      : fontes[Math.floor(Date.now() / (min * 60000)) % fontes.length];
+    // Cada fonte pode ter "minutos" próprios (ex.: os vídeos da loja, 3 min entre uma playlist e outra).
+    const duracao = (x) => (x.minutos > 0 ? x.minutos : min) * 60000;
+    const volta = fontes.reduce((t, x) => t + duracao(x), 0);
+    let pos = Date.now() % volta;
+    let f = fontes[0];
+    for (const x of fontes) { if (pos < duracao(x)) { f = x; break; } pos -= duracao(x); }
+    if (forcada >= 1 && forcada <= fontes.length) f = fontes[forcada - 1];
     const chave = JSON.stringify(f);
     if (chave === videoAtual) return;
     videoAtual = chave;
@@ -529,6 +547,29 @@
     try { await ler(location.href, 'text', { cache: 'no-store' }); location.reload(); } catch { /* tenta na próxima */ }
   }
 
+  // Vídeo em pé: encolhe para a altura do quadro e põe logo e redes sociais nas laterais.
+  function emPe(w, h) {
+    const caixa = $('#video');
+    for (const l of caixa.querySelectorAll('.lateral')) l.remove();
+    const pe = w > 0 && h > w;
+    caixa.classList.toggle('em-pe', pe);
+    if (!pe) return;
+    caixa.style.setProperty('--larg-pe', `${Math.round((caixa.clientHeight || 666) * w / h)}px`);
+    const esq = el('div', 'lateral esq');
+    if (cfg.logo) { const img = el('img'); img.src = cfg.logo; img.alt = ''; esq.append(img); } else esq.append(el('div', 'nome', cfg.nome));
+    const dir = el('div', 'lateral dir');
+    const redes = (Array.isArray(cfg.redes) ? cfg.redes : []).filter((r) => r && ICONES_REDE[r.tipo] && r.texto);
+    for (const r of redes) {
+      const item = el('div', 'rede');
+      item.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES_REDE[r.tipo]}</svg>`;
+      item.append(el('span', null, String(r.texto).slice(0, 40)));
+      dir.append(item);
+    }
+    if (!redes.length) dir.append(el('div', 'nome', cfg.nome));
+    dir.append(el('div', 'chamada', 'Vídeos da loja'));
+    caixa.append(esq, dir);
+  }
+
   // Vídeos em arquivo: ordem embaralhada, começando num vídeo sorteado.
   function tocarArquivos(f, v) {
     const lista = [...f.arquivos].sort(() => Math.random() - 0.5);
@@ -548,6 +589,7 @@
       tempo: () => vid.currentTime,
     };
     vid.addEventListener('error', () => setTimeout(tocar, 2000));
+    vid.addEventListener('loadedmetadata', () => emPe(vid.videoWidth, vid.videoHeight));
     $('#video').append(vid);
     tocar();
   }

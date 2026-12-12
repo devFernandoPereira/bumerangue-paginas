@@ -32,27 +32,82 @@
   ],
   "video": {
     "minutosPorFonte": 15,
+    "minutosVideosLoja": 3,
     "som": true,
     "fontes": [
       {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
+      },
+      {
         "nome": "Apple Brasil: iPhone",
         "youtube": "PL7sElNSV28ILysI7CAmeATahuygbTKizX"
+      },
+      {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
       },
       {
         "nome": "Apple Brasil: Criado com iPhone",
         "youtube": "PL7sElNSV28IKu19h-6l5mmV_kU2sC_B2j"
       },
       {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
+      },
+      {
         "nome": "Apple Brasil: Suporte da Apple (dicas)",
         "youtube": "PL7sElNSV28IIBVakqw6tFFL9tqXWrwd-l"
+      },
+      {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
       },
       {
         "nome": "Apple Brasil: AirPods",
         "youtube": "PL7sElNSV28IJOhwOCGg-8ar9rbqnck8Yj"
       },
       {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
+      },
+      {
         "nome": "Apple Brasil: Apple Watch",
         "youtube": "PL7sElNSV28ILqfDWcH1ih0gsCz4nF_UhH"
+      },
+      {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
       },
       {
         "nome": "Apple (canal oficial)",
