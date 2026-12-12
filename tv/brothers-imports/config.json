@@ -16,6 +16,20 @@
     "imagem": "../../brothers-imports/qr.svg",
     "texto": "WhatsApp, Instagram e Facebook"
   },
+  "redes": [
+    {
+      "tipo": "instagram",
+      "texto": "@brothers_imports_2.0"
+    },
+    {
+      "tipo": "whatsapp",
+      "texto": "(11) 99718-1036"
+    },
+    {
+      "tipo": "facebook",
+      "texto": "Brothers Imports"
+    }
+  ],
   "video": {
     "minutosPorFonte": 15,
     "som": true,
@@ -50,45 +64,79 @@
   "velocidadeFaixa": 60,
   "noticias": {
     "maxHoras": 24,
-    "maxPorFonte": 12,
+    "maxPorFonte": 15,
     "bloquearPolitica": true,
     "fontes": [
       {
-        "url": "https://g1.globo.com/rss/g1/tecnologia/",
-        "nome": "g1 Tecnologia",
-        "assunto": "Tecnologia",
+        "url": "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=iphone+when:2d",
+        "nome": "Google Notícias",
+        "assunto": "iPhone",
         "cor": "#0369a1",
-        "emoji": "💻"
+        "emoji": "📱",
+        "maxHoras": 48
       },
       {
-        "url": "https://g1.globo.com/rss/g1/sp/sorocaba-jundiai/",
-        "nome": "g1 Sorocaba e Jundiaí",
-        "assunto": "Região",
-        "cor": "#0f766e",
-        "emoji": "📍"
+        "url": "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%22moto+el%C3%A9trica%22+OR+%22motos+el%C3%A9tricas%22+OR+%22scooter+el%C3%A9trica%22+when:7d",
+        "nome": "Google Notícias",
+        "assunto": "Motos elétricas",
+        "cor": "#15803d",
+        "emoji": "⚡",
+        "maxHoras": 168
       },
       {
-        "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
-        "direto": true,
-        "nome": "Agência Brasil",
-        "assunto": "Brasil",
-        "cor": "#b45309",
-        "emoji": "🇧🇷",
-        "fotos": true,
-        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
-      },
-      {
-        "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
-        "direto": true,
-        "nome": "Agência Brasil",
-        "assunto": "Economia",
-        "cor": "#7c3aed",
-        "emoji": "💰",
-        "fotos": true,
-        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+        "url": "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=apple+OR+airpods+OR+%22apple+watch%22+OR+ipad+when:2d",
+        "nome": "Google Notícias",
+        "assunto": "Apple",
+        "cor": "#475569",
+        "emoji": "🍎",
+        "maxHoras": 48
       }
     ],
-    "palavrasBloqueadas": []
+    "palavrasBloqueadas": [
+      "fiscaliz",
+      "apreen",
+      "apreend",
+      "removeu",
+      "remove",
+      "pego",
+      "pega",
+      "paragua",
+      "recuperacao judicial",
+      "falencia",
+      "fale",
+      "investiga",
+      "multa",
+      "proib",
+      "irregular",
+      "clandestin",
+      "zoa",
+      "problema",
+      "defeito",
+      "recall",
+      "processo",
+      "processa",
+      "sem cnh",
+      "ilegal",
+      "contraband",
+      "explod",
+      "pegou fogo",
+      "bateria estufa",
+      "amazon",
+      "mercado livre",
+      "shopee",
+      "magalu",
+      "casas bahia",
+      "oferta",
+      "cupom",
+      "desconto",
+      "promoc",
+      "barato",
+      "vs",
+      "versus",
+      "loja",
+      "inaugura",
+      "rifa"
+    ]
   },
   "recados": [
     "Siga @brothers_imports_2.0 no Instagram",

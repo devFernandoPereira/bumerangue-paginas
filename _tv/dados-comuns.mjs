@@ -69,24 +69,35 @@ function fotoDe(bloco) {
 /** Notícias boas de uma fonte (a foto vem com o endereço original). */
 export function lerNoticias(xml, f, n) {
   const ruins = [...RUINS, ...(n.palavrasBloqueadas ?? [])];
-  const limite = Date.now() - (n.maxHoras ?? 24) * 3600_000;
+  const horas = f.maxHoras ?? n.maxHoras ?? 24;
+  const limite = Date.now() - horas * 3600_000;
+  // Busca do Google Notícias: o título vem "Manchete - Site" e a descrição só repete o título.
+  const google = /^https:\/\/news\.google\.com\//.test(f.url ?? '');
   const itens = [];
   for (const bloco of xml.split(/<item[\s>]/).slice(1)) {
-    const titulo = textoDe(bloco, 'title')
+    let titulo = textoDe(bloco, 'title')
       .replace(/\s+-\s+globoesporte\.com$/i, '')
       .replace(/[;:]\s*(VÍDEOS?|FOTOS?|AO VIVO)$/i, '')
       .trim();
-    const resumo = resumoDe(bloco);
+    let fonte = f.nome;
+    let resumo = resumoDe(bloco);
+    if (google) {
+      const site = textoDe(bloco, 'source') || titulo.slice(titulo.lastIndexOf(' - ') + 3);
+      if (site && titulo.endsWith(` - ${site}`)) titulo = titulo.slice(0, -(site.length + 3)).trim();
+      if (site) fonte = site.slice(0, 40);
+      resumo = '';
+    }
     const quando = Date.parse(textoDe(bloco, 'pubDate'));
     if (!titulo || titulo.length > 140 || !Number.isFinite(quando) || quando < limite) continue;
     const tudo = `${titulo} ${resumo}`;
     if (bloqueada(tudo, ruins) || (n.bloquearPolitica && bloqueada(tudo, POLITICA))) continue;
-    const item = { titulo, resumo, fonte: f.nome, assunto: f.assunto, cor: f.cor, emoji: f.emoji, quando: new Date(quando).toISOString() };
+    const item = { titulo, resumo, fonte, assunto: f.assunto, cor: f.cor, emoji: f.emoji, quando: new Date(quando).toISOString() };
     const foto = f.fotos ? fotoDe(bloco) : null;
     if (foto && /^https:\/\/[^"\\\s]+$/.test(foto)) {
       item.foto = foto;
       item.creditoFoto = f.creditoFoto ?? `Foto: ${f.nome}`;
     }
+    if (f.maxHoras) item.horas = horas;
     itens.push(item);
     if (itens.length >= (n.maxPorFonte ?? 12)) break;
   }
