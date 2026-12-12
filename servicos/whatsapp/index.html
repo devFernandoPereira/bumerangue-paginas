@@ -100,6 +100,68 @@
   .fato b { display: block; font-size: 64px; color: var(--laranja); }
   .fato span { display: block; max-width: 220px; margin-top: 6px; font-size: 16px; color: var(--cinza); }
 
+  /* ---------- resultado real ---------- */
+  .caso { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+  .caso-num { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cnum { padding: 26px; border-radius: var(--raio); background: #fff; }
+  .cnum b { display: block; font-size: clamp(38px, 4.4vw, 56px); line-height: 1; color: var(--tinta); }
+  .cnum span { display: block; margin-top: 10px; font-size: 15.5px; color: var(--cinza); }
+  .cnum.destaque { grid-column: span 2; background: var(--laranja); color: #120500; }
+  .cnum.destaque b { color: #120500; font-size: clamp(52px, 7vw, 92px); }
+  .cnum.destaque span { color: #120500; font-weight: 600; }
+  .caso-lado { display: flex; flex-direction: column; gap: 16px; }
+  .caso-lado .bloco p { margin: 0 0 12px; color: #c9cbd1; }
+  table.semanas { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.semanas th, table.semanas td { padding: 9px 6px; text-align: right; border-bottom: 1px solid var(--linha); }
+  table.semanas th:first-child, table.semanas td:first-child { text-align: left; }
+  table.semanas th { color: var(--laranja); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+  table.semanas tr:last-child td { border-bottom: 0; font-weight: 700; color: #fff; }
+  .calc { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 16px; align-items: end; margin-top: 16px; padding: 30px; border-radius: var(--raio); background: #fff; }
+  .calc label { display: block; font-size: 14px; font-weight: 600; color: var(--cinza); }
+  .calc input { display: block; width: 100%; margin-top: 8px; padding: 14px 16px; font: inherit; font-size: 22px; font-weight: 700; border: 1.5px solid var(--tinta); border-radius: 12px; background: var(--papel); }
+  .calc output { display: block; font-size: clamp(34px, 4vw, 50px); font-weight: 800; color: var(--laranja); line-height: 1; }
+  .calc small { display: block; margin-top: 8px; font-size: 13px; color: var(--cinza); }
+  .prova { margin: 22px 0 0; font-size: 15px; color: #c9cbd1; }
+  .prova b { color: #fff; }
+  .prova a { color: var(--laranja); }
+
+  /* ---------- nichos ---------- */
+  .nichos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .nicho { display: flex; flex-direction: column; padding: 12px 12px 22px; border-radius: var(--raio); background: #fff;
+    transition: background .25s, color .25s, transform .25s, box-shadow .25s; }
+  .nicho .foto { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: calc(var(--raio) - 6px);
+    filter: saturate(.9); transition: filter .25s, transform .35s; }
+  .nicho h3, .nicho p, .nicho .chips { margin-left: 12px; margin-right: 12px; }
+  .nicho h3 { margin-top: 16px; margin-bottom: 8px; font-size: 21px; }
+  .nicho p { margin-top: 0; margin-bottom: 16px; font-size: 15px; color: var(--cinza); transition: color .25s; }
+  .nicho:not(.outro):hover { background: var(--laranja); color: #120500; transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgb(255 90 31 / .7); }
+  .nicho:not(.outro):hover p { color: #2a1206; }
+  .nicho:not(.outro):hover .foto { filter: saturate(1.15) contrast(1.05); }
+  .nicho:not(.outro):hover .chips a { background: rgb(255 255 255 / .9); }
+  .nicho:not(.outro):hover .chips a:hover { background: var(--tinta); color: #fff; }
+  .nicho.outro { padding: 24px; }
+  .nicho.outro h3, .nicho.outro p, .nicho.outro .chips { margin-left: 0; margin-right: 0; }
+  .nicho .mais { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #120500; color: var(--laranja); font-size: 40px; line-height: 1; }
+  .nicho .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .nicho .chips a { padding: 5px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; background: var(--papel); color: var(--tinta); text-decoration: none; }
+  .nicho .chips a:hover { background: var(--laranja); color: #120500; }
+  .nicho.outro { background: var(--laranja); color: #120500; }
+  .nicho.outro p { color: #120500; }
+  /* ---------- cuidamos de tudo ---------- */
+  .tudo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tudo .bloco h3 { font-size: 28px; }
+  .tudo ul { margin: 0; padding: 0; list-style: none; }
+  .tudo li { position: relative; padding: 11px 0 11px 32px; border-bottom: 1px solid rgb(0 0 0 / .08); font-size: 16.5px; }
+  .tudo .escuro li { border-color: var(--linha); color: #d9dbe0; }
+  .tudo li:last-child { border-bottom: 0; }
+  .tudo li::before { position: absolute; left: 0; top: 10px; font-weight: 800; }
+  .tudo .sem li::before { content: "✕"; color: #c2410c; }
+  .tudo .com li::before { content: "✓"; color: var(--laranja); }
+  .ganhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .ganho { padding: 26px; border-radius: var(--raio); border: 1.5px solid var(--tinta); }
+  .ganho b { display: block; font-size: 30px; color: var(--laranja); }
+  .ganho span { display: block; margin-top: 8px; font-size: 15.5px; color: var(--cinza); }
+
   /* ---------- serviços ---------- */
   .secao { padding: 96px 0 0; }
   .secao .rotulo { color: var(--laranja); }
@@ -267,6 +329,9 @@
   .js .surge.visto { opacity: 1; transform: none; }
 
   @media (max-width: 960px) {
+    .caso, .calc { grid-template-columns: 1fr; }
+    .nichos { grid-template-columns: 1fr 1fr; }
+    .tudo, .ganhos { grid-template-columns: 1fr; }
     .nav nav { display: none; }
     .heroi .caixa { grid-template-columns: 1fr; padding-top: 48px; }
     .palco { min-height: 360px; margin-top: 10px; }
@@ -288,6 +353,7 @@
     .linha li::after { left: 58px; top: -22px; padding: 0; }
   }
   @media (max-width: 560px) {
+    .nichos { grid-template-columns: 1fr; }
     .nav .btn span { display: none; }
     .palco { min-height: 300px; }
     .palco .cel { width: 150px; bottom: -20px; }
@@ -318,7 +384,7 @@
 <header class="nav">
   <div class="caixa">
     <a class="marca" href="/"><img class="marca-ic" src="/img/logo.png" alt="" width="40" height="40">Bumerangue</a>
-    <nav><a href="/#servicos">Serviços</a><a href="/#como">Como funciona</a><a href="/#contato">Contato</a></nav>
+    <nav><a href="/#resultados">Resultados</a><a href="/#nichos">Para quem</a><a href="/#servicos">Serviços</a><a href="/#como">Como funciona</a><a href="/#contato">Contato</a></nav>
     <a class="btn btn-laranja" data-whats href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Falar no WhatsApp</span></a>
   </div>
 </header>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bumerangue · Tecnologia para o comércio local</title>
-<meta name="description" content="Página com QR, TV da loja, vitrine, Wi-Fi com cadastro, fidelidade, agenda, WhatsApp que traz o cliente de volta e sistemas sob medida.">
+<title>Bumerangue · Trazemos seus clientes de volta</title>
+<meta name="description" content="Cliente que sumiu é dinheiro parado. O Bumerangue chama seus clientes no WhatsApp e eles voltam a comprar. Um cliente nosso: 43 clientes de volta e R$ 3.920 em vendas no 1º mês.">
 <meta name="theme-color" content="#0b0c10">
-<meta property="og:title" content="Bumerangue · Tecnologia para o comércio local">
-<meta property="og:description" content="Página com QR, TV da loja, vitrine, Wi-Fi com cadastro, fidelidade, agenda, WhatsApp que traz o cliente de volta e sistemas sob medida.">
+<meta property="og:title" content="Bumerangue · Trazemos seus clientes de volta">
+<meta property="og:description" content="Cliente que sumiu é dinheiro parado. O Bumerangue chama seus clientes no WhatsApp e eles voltam a comprar. Um cliente nosso: 43 clientes de volta e R$ 3.920 em vendas no 1º mês.">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:image" content="https://bumerangue.net.br/img/tv-exemplo.jpg">
@@ -99,6 +99,68 @@
   .fato { padding: 22px 22px 0 0; }
   .fato b { display: block; font-size: 64px; color: var(--laranja); }
   .fato span { display: block; max-width: 220px; margin-top: 6px; font-size: 16px; color: var(--cinza); }
+
+  /* ---------- resultado real ---------- */
+  .caso { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+  .caso-num { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cnum { padding: 26px; border-radius: var(--raio); background: #fff; }
+  .cnum b { display: block; font-size: clamp(38px, 4.4vw, 56px); line-height: 1; color: var(--tinta); }
+  .cnum span { display: block; margin-top: 10px; font-size: 15.5px; color: var(--cinza); }
+  .cnum.destaque { grid-column: span 2; background: var(--laranja); color: #120500; }
+  .cnum.destaque b { color: #120500; font-size: clamp(52px, 7vw, 92px); }
+  .cnum.destaque span { color: #120500; font-weight: 600; }
+  .caso-lado { display: flex; flex-direction: column; gap: 16px; }
+  .caso-lado .bloco p { margin: 0 0 12px; color: #c9cbd1; }
+  table.semanas { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.semanas th, table.semanas td { padding: 9px 6px; text-align: right; border-bottom: 1px solid var(--linha); }
+  table.semanas th:first-child, table.semanas td:first-child { text-align: left; }
+  table.semanas th { color: var(--laranja); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+  table.semanas tr:last-child td { border-bottom: 0; font-weight: 700; color: #fff; }
+  .calc { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 16px; align-items: end; margin-top: 16px; padding: 30px; border-radius: var(--raio); background: #fff; }
+  .calc label { display: block; font-size: 14px; font-weight: 600; color: var(--cinza); }
+  .calc input { display: block; width: 100%; margin-top: 8px; padding: 14px 16px; font: inherit; font-size: 22px; font-weight: 700; border: 1.5px solid var(--tinta); border-radius: 12px; background: var(--papel); }
+  .calc output { display: block; font-size: clamp(34px, 4vw, 50px); font-weight: 800; color: var(--laranja); line-height: 1; }
+  .calc small { display: block; margin-top: 8px; font-size: 13px; color: var(--cinza); }
+  .prova { margin: 22px 0 0; font-size: 15px; color: #c9cbd1; }
+  .prova b { color: #fff; }
+  .prova a { color: var(--laranja); }
+
+  /* ---------- nichos ---------- */
+  .nichos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .nicho { display: flex; flex-direction: column; padding: 12px 12px 22px; border-radius: var(--raio); background: #fff;
+    transition: background .25s, color .25s, transform .25s, box-shadow .25s; }
+  .nicho .foto { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: calc(var(--raio) - 6px);
+    filter: saturate(.9); transition: filter .25s, transform .35s; }
+  .nicho h3, .nicho p, .nicho .chips { margin-left: 12px; margin-right: 12px; }
+  .nicho h3 { margin-top: 16px; margin-bottom: 8px; font-size: 21px; }
+  .nicho p { margin-top: 0; margin-bottom: 16px; font-size: 15px; color: var(--cinza); transition: color .25s; }
+  .nicho:not(.outro):hover { background: var(--laranja); color: #120500; transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgb(255 90 31 / .7); }
+  .nicho:not(.outro):hover p { color: #2a1206; }
+  .nicho:not(.outro):hover .foto { filter: saturate(1.15) contrast(1.05); }
+  .nicho:not(.outro):hover .chips a { background: rgb(255 255 255 / .9); }
+  .nicho:not(.outro):hover .chips a:hover { background: var(--tinta); color: #fff; }
+  .nicho.outro { padding: 24px; }
+  .nicho.outro h3, .nicho.outro p, .nicho.outro .chips { margin-left: 0; margin-right: 0; }
+  .nicho .mais { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #120500; color: var(--laranja); font-size: 40px; line-height: 1; }
+  .nicho .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .nicho .chips a { padding: 5px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; background: var(--papel); color: var(--tinta); text-decoration: none; }
+  .nicho .chips a:hover { background: var(--laranja); color: #120500; }
+  .nicho.outro { background: var(--laranja); color: #120500; }
+  .nicho.outro p { color: #120500; }
+  /* ---------- cuidamos de tudo ---------- */
+  .tudo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tudo .bloco h3 { font-size: 28px; }
+  .tudo ul { margin: 0; padding: 0; list-style: none; }
+  .tudo li { position: relative; padding: 11px 0 11px 32px; border-bottom: 1px solid rgb(0 0 0 / .08); font-size: 16.5px; }
+  .tudo .escuro li { border-color: var(--linha); color: #d9dbe0; }
+  .tudo li:last-child { border-bottom: 0; }
+  .tudo li::before { position: absolute; left: 0; top: 10px; font-weight: 800; }
+  .tudo .sem li::before { content: "✕"; color: #c2410c; }
+  .tudo .com li::before { content: "✓"; color: var(--laranja); }
+  .ganhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .ganho { padding: 26px; border-radius: var(--raio); border: 1.5px solid var(--tinta); }
+  .ganho b { display: block; font-size: 30px; color: var(--laranja); }
+  .ganho span { display: block; margin-top: 8px; font-size: 15.5px; color: var(--cinza); }
 
   /* ---------- serviços ---------- */
   .secao { padding: 96px 0 0; }
@@ -267,6 +329,9 @@
   .js .surge.visto { opacity: 1; transform: none; }
 
   @media (max-width: 960px) {
+    .caso, .calc { grid-template-columns: 1fr; }
+    .nichos { grid-template-columns: 1fr 1fr; }
+    .tudo, .ganhos { grid-template-columns: 1fr; }
     .nav nav { display: none; }
     .heroi .caixa { grid-template-columns: 1fr; padding-top: 48px; }
     .palco { min-height: 360px; margin-top: 10px; }
@@ -288,6 +353,7 @@
     .linha li::after { left: 58px; top: -22px; padding: 0; }
   }
   @media (max-width: 560px) {
+    .nichos { grid-template-columns: 1fr; }
     .nav .btn span { display: none; }
     .palco { min-height: 300px; }
     .palco .cel { width: 150px; bottom: -20px; }
@@ -318,7 +384,7 @@
 <header class="nav">
   <div class="caixa">
     <a class="marca" href="/"><img class="marca-ic" src="/img/logo.png" alt="" width="40" height="40">Bumerangue</a>
-    <nav><a href="/#servicos">Serviços</a><a href="/#como">Como funciona</a><a href="/#contato">Contato</a></nav>
+    <nav><a href="/#resultados">Resultados</a><a href="/#nichos">Para quem</a><a href="/#servicos">Serviços</a><a href="/#como">Como funciona</a><a href="/#contato">Contato</a></nav>
     <a class="btn btn-laranja" data-whats href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Falar no WhatsApp</span></a>
   </div>
 </header>
@@ -326,13 +392,14 @@
 <section class="heroi">
   <div class="caixa">
     <div>
-      <div class="rotulo">Tecnologia para o comércio local</div>
-      <h1 class="largo">Vai rápido.<em>Volta sempre.</em></h1>
-      <p class="sub">Página com QR, TV na loja, Wi-Fi que cadastra e WhatsApp que traz o cliente de volta. A gente monta, instala e cuida, com a cara da sua loja.</p>
+      <div class="rotulo">Seus clientes somem. A gente traz de volta.</div>
+      <h1 class="largo">Cliente que sumiu<em>é dinheiro parado.</em></h1>
+      <p class="sub">Todo comércio tem gente que comprou uma vez e não voltou mais. O Bumerangue chama essas pessoas no WhatsApp, na hora certa e com a cara da sua loja, e elas voltam a comprar.</p>
       <div class="acoes">
-        <a class="btn btn-laranja" data-whats href="#contato">Quero uma demonstração<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-vazado" href="#servicos">Ver os serviços</a>
+        <a class="btn btn-laranja" data-whats href="#contato">Quero meus clientes de volta<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-vazado" href="#resultados">Ver resultado real</a>
       </div>
+      <p class="prova">Um dos nossos clientes, no 1º mês: <b>43 clientes voltaram</b> e <b>R$ 3.920 em vendas</b>, com R$ 212 de custo. <a href="#resultados">Ver os números →</a></p>
       <ul class="garantias"><li>Sem aplicativo para baixar</li><li>Instalado e funcionando</li><li>Suporte de perto</li></ul>
     </div>
     <div class="palco" aria-hidden="true">
@@ -345,6 +412,93 @@
 <div class="faixa" aria-hidden="true"><div class="rolo"><span class="largo">Página + QR<i>↗</i>Bumerangue TV<i>↗</i>Vitrine<i>↗</i>Wi-Fi com cadastro<i>↗</i>Fidelidade<i>↗</i>Cliente de volta no WhatsApp<i>↗</i>Agenda online<i>↗</i>Google e site<i>↗</i>Sob medida<i>↗</i></span><span class="largo">Página + QR<i>↗</i>Bumerangue TV<i>↗</i>Vitrine<i>↗</i>Wi-Fi com cadastro<i>↗</i>Fidelidade<i>↗</i>Cliente de volta no WhatsApp<i>↗</i>Agenda online<i>↗</i>Google e site<i>↗</i>Sob medida<i>↗</i></span></div></div>
 
 <main class="caixa">
+  <section class="secao" id="resultados">
+    <div class="rotulo">Resultado real · cliente Bumerangue</div>
+    <h2 class="largo">43 clientes voltaram. <em>No primeiro mês.</em></h2>
+    <p class="intro">Uma hamburgueria cliente nossa tinha uma lista de gente que já tinha pedido e sumiu. Ligamos o robô de WhatsApp do Bumerangue: ele chama cada um com uma mensagem da loja, e quem volta a pedir aparece no relatório.</p>
+    <div class="caso">
+      <div class="caso-num surge">
+        <div class="cnum destaque"><b class="largo">R$ 3.920</b><span>em vendas de clientes que tinham sumido, de 19/11 a 10/12</span></div>
+        <div class="cnum"><b class="largo">43</b><span>clientes voltaram a comprar</span></div>
+        <div class="cnum"><b class="largo">18×</b><span>o custo de envio voltou em vendas (R$ 212 → R$ 3.920)</span></div>
+        <div class="cnum"><b class="largo">649</b><span>mensagens enviadas</span></div>
+        <div class="cnum"><b class="largo">1 em 15</b><span>clientes chamados voltou a comprar</span></div>
+      </div>
+      <div class="caso-lado">
+        <div class="bloco escuro surge">
+          <h3 class="largo">Semana a <em>semana</em></h3>
+          <table class="semanas">
+            <tr><th>Semana</th><th>Msgs</th><th>Voltaram</th><th>Vendas</th><th>Custo</th></tr>
+            <tr><td>19 a 22/11</td><td>156</td><td>22</td><td>R$ 1.927</td><td>R$ 54</td></tr>
+            <tr><td>25 a 29/11</td><td>190</td><td>12</td><td>R$ 1.209</td><td>R$ 61</td></tr>
+            <tr><td>02 a 06/12</td><td>211</td><td>8</td><td>R$ 600</td><td>R$ 67</td></tr>
+            <tr><td>09 e 10/12*</td><td>92</td><td>1</td><td>R$ 186</td><td>R$ 30</td></tr>
+            <tr><td>Total</td><td>649</td><td>43</td><td>R$ 3.920</td><td>R$ 212</td></tr>
+          </table>
+          <p style="margin:14px 0 0;font-size:13px">* semana parcial. Vendas = pedidos de clientes que voltaram depois da mensagem.</p>
+        </div>
+      </div>
+    </div>
+    <form class="calc surge" oninput="var c=+this.c.value||0,t=+this.t.value||0;this.r.value='R$ '+Math.round(c/15*t).toLocaleString('pt-BR')">
+      <label>Clientes que sumiram da sua loja<input name="c" type="number" min="0" value="300" inputmode="numeric"></label>
+      <label>Quanto cada um gasta por compra (R$)<input name="t" type="number" min="0" value="45" inputmode="numeric"></label>
+      <div><output name="r">R$ 900</output><small>é o que voltaria para o caixa se 1 em cada 15 voltasse, como nesse cliente. Estimativa: cada loja é diferente.</small></div>
+    </form>
+  </section>
+
+  <section class="secao" id="nichos">
+    <div class="rotulo">Para quem é</div>
+    <h2 class="largo">Todo comércio tem cliente <em>que pode voltar.</em></h2>
+    <p class="intro">Do salão ao mercado, a gente monta o que faz sentido para o seu ramo. Veja alguns exemplos:</p>
+    <div class="nichos">
+      <div class="nicho surge"><img class="foto" src="/img/nichos/hamburgueria.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Hamburgueria, lanchonete, pizzaria e delivery</h3><p>Quem pediu uma vez recebe um cupom e pede de novo. Cardápio e promoção do dia na TV.</p><div class="chips"><a href="/servicos/whatsapp/">Volta pelo WhatsApp</a><a href="/servicos/tv/">Bumerangue TV</a><a href="/servicos/pagina-qr/">Página + QR</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/padaria.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Padaria, café e doceria</h3><p>Fidelidade no lugar do cartão de papel e a fornada da hora na TV do balcão.</p><div class="chips"><a href="/servicos/fidelidade/">Fidelidade</a><a href="/servicos/tv/">Bumerangue TV</a><a href="/servicos/wifi/">Wi-Fi com cadastro</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/salao.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Salão, barbearia e estética</h3><p>Agenda que confirma sozinha e lembrete quando o cliente passa da hora de voltar.</p><div class="chips"><a href="/servicos/agenda/">Agenda online</a><a href="/servicos/whatsapp/">Volta pelo WhatsApp</a><a href="/servicos/fidelidade/">Fidelidade</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/pet.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Pet shop e veterinária</h3><p>Aviso de banho, vacina e ração acabando, na hora certa, pelo WhatsApp.</p><div class="chips"><a href="/servicos/agenda/">Agenda online</a><a href="/servicos/whatsapp/">Volta pelo WhatsApp</a><a href="/servicos/vitrine/">Vitrine</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/roupa.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Roupa, calçado e acessórios</h3><p>Coleção nova na vitrine online e aviso para quem já comprou com você.</p><div class="chips"><a href="/servicos/vitrine/">Vitrine</a><a href="/servicos/whatsapp/">Volta pelo WhatsApp</a><a href="/servicos/pagina-qr/">Página + QR</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/celular.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Celular, eletrônicos e assistência</h3><p>Produtos e preços na TV e na vitrine, atualizados por planilha, sem trabalho.</p><div class="chips"><a href="/servicos/tv/">Bumerangue TV</a><a href="/servicos/vitrine/">Vitrine</a><a href="/servicos/google-site/">Google e site</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/mercado.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Mercado, hortifruti e açougue</h3><p>Ofertas da semana na TV e lista de clientes pelo Wi-Fi para mandar as promoções.</p><div class="chips"><a href="/servicos/tv/">Bumerangue TV</a><a href="/servicos/wifi/">Wi-Fi com cadastro</a><a href="/servicos/whatsapp/">Volta pelo WhatsApp</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/lavanderia.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Lavanderia e serviços</h3><p>Aviso de roupa pronta, cliente que sumiu chamado de volta e página com tudo da loja.</p><div class="chips"><a href="/servicos/whatsapp/">Volta pelo WhatsApp</a><a href="/servicos/pagina-qr/">Página + QR</a><a href="/servicos/tv/">Bumerangue TV</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/oficina.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Oficina, autopeças e lava-rápido</h3><p>Lembrete de revisão e troca de óleo: o cliente volta antes de ir no concorrente.</p><div class="chips"><a href="/servicos/whatsapp/">Volta pelo WhatsApp</a><a href="/servicos/agenda/">Agenda online</a><a href="/servicos/google-site/">Google e site</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/academia.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Academia, estúdio e escola</h3><p>Aluno que parou de vir é chamado de volta antes de cancelar. Agenda de aulas online.</p><div class="chips"><a href="/servicos/whatsapp/">Volta pelo WhatsApp</a><a href="/servicos/agenda/">Agenda online</a><a href="/servicos/wifi/">Wi-Fi com cadastro</a></div></div>
+      <div class="nicho surge"><img class="foto" src="/img/nichos/clinica.jpg" alt="" width="480" height="300" loading="lazy"><h3 class="largo">Clínica, consultório e ótica</h3><p>Lembrete de consulta e de retorno, agenda online e informação na sala de espera.</p><div class="chips"><a href="/servicos/agenda/">Agenda online</a><a href="/servicos/tv/">Bumerangue TV</a><a href="/servicos/google-site/">Google e site</a></div></div>
+      <div class="nicho outro surge"><span class="mais largo" aria-hidden="true">+</span><h3 class="largo">Seu ramo não está aqui?</h3><p>Se você vende para alguém que pode voltar, a gente atende. Conta como funciona a sua loja.</p><div class="chips"><a data-whats href="#contato">Falar no WhatsApp →</a></div></div>
+    </div>
+  </section>
+
+  <section class="secao" id="tudo">
+    <div class="rotulo">A gente cuida de tudo</div>
+    <h2 class="largo">Seu tempo é pra loja. <em>A tecnologia é com a gente.</em></h2>
+    <p class="intro">Você não precisa aprender aplicativo nem procurar cinco fornecedores. Um contato só monta, instala, atualiza e resolve.</p>
+    <div class="tudo">
+      <div class="bloco sem surge">
+        <h3 class="largo">Sem a Bumerangue</h3>
+        <ul>
+          <li>Mandar mensagem um por um, quando sobra tempo (e nunca sobra)</li>
+          <li>Cliente some e ninguém percebe</li>
+          <li>Um fornecedor para o site, outro para a TV, outro para o Wi-Fi</li>
+          <li>Aprender sistema, configurar, atualizar preço na mão</li>
+          <li>Deu problema? Se vira.</li>
+        </ul>
+      </div>
+      <div class="bloco escuro com surge">
+        <h3 class="largo">Com a <em>Bumerangue</em></h3>
+        <ul>
+          <li>O cliente que sumiu é chamado sozinho, na hora certa</li>
+          <li>Você vê no relatório quem voltou e quanto vendeu</li>
+          <li>Página, TV, Wi-Fi, agenda e WhatsApp com um contato só</li>
+          <li>A gente monta, instala e atualiza para você</li>
+          <li>Suporte de perto, aqui da região</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ganhos">
+      <div class="ganho surge"><b class="largo">Mais tempo</b><span>para atender, comprar e cuidar da loja, em vez de mexer em tecnologia.</span></div>
+      <div class="ganho surge"><b class="largo">Mais lucro</b><span>vender de novo para quem já te conhece custa muito menos que achar cliente novo.</span></div>
+      <div class="ganho surge"><b class="largo">Zero dor de cabeça</b><span>entregue funcionando, e se precisar mudar algo, é só mandar mensagem.</span></div>
+    </div>
+  </section>
+
   <div class="fatos">
     <div class="fato surge"><b class="largo">0</b><span>aplicativos para o cliente baixar</span></div>
     <div class="fato surge"><b class="largo">1</b><span>toque para salvar o contato da loja</span></div>
