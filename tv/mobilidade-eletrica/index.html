@@ -220,6 +220,7 @@
   const LEVE = pedido ? pedido === '1' : /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
   document.documentElement.classList.toggle('leve', LEVE);
 
+  const VITRINE = new URLSearchParams(location.search).get('vitrine') === '1';
   let cfg = null;
   let dados = {};
   let produtos = guarda.get('produtos') || []; // da planilha do lojista (se o config tiver "planilha")
@@ -242,6 +243,8 @@
   let falhasRede = 0; // buscas seguidas que falharam
   async function carregar() {
     try { cfg = await json('config.json'); guarda.set('cfg', cfg); } catch { cfg = cfg || guarda.get('cfg'); }
+    // ?vitrine=1: a TV aparece dentro do site da Bumerangue como demonstração: sempre muda e sem aviso de som.
+    if (VITRINE && cfg && cfg.video) cfg.video.som = false;
     try {
       const d = await json('dados.json');
       if (versao && d.versao && d.versao !== versao) { location.reload(); return; }
