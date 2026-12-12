@@ -490,9 +490,37 @@
     }
   }
 
-  // Pede para a tela não apagar (nem toda TV obedece; o desligamento automático é no menu dela).
+  // Não deixa a tela apagar nem entrar a proteção de tela. Primeiro pede ao navegador (wake lock) e pede de novo
+  // sempre que ele soltar; se o navegador não tiver isso (várias smart TVs), toca um vídeo invisível de 2 px, mudo,
+  // gerado aqui mesmo: com mídia tocando, a TV não acha que ficou parada. O desligamento automático por tempo
+  // (ex.: "desligar em 4 horas") é no menu da TV: a página não alcança.
+  let trava = null;
+  let videoAcordado = null;
   async function manterTelaLigada() {
-    try { if (document.visibilityState === 'visible') await navigator.wakeLock.request('screen'); } catch { /* sem suporte */ }
+    if (document.visibilityState !== 'visible') return;
+    if (trava && !trava.released) return;
+    try {
+      trava = await navigator.wakeLock.request('screen');
+      trava.addEventListener('release', () => { trava = null; });
+      return;
+    } catch { /* sem suporte ou recusado: usa o vídeo */ }
+    try {
+      if (!videoAcordado) {
+        const tela = document.createElement('canvas');
+        tela.width = tela.height = 2;
+        const pincel = tela.getContext('2d');
+        let cor = 0;
+        setInterval(() => { pincel.fillStyle = (cor ^= 1) ? '#010101' : '#000'; pincel.fillRect(0, 0, 2, 2); }, 10000);
+        videoAcordado = document.createElement('video');
+        videoAcordado.muted = true;
+        videoAcordado.playsInline = true;
+        videoAcordado.setAttribute('aria-hidden', 'true');
+        videoAcordado.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+        videoAcordado.srcObject = tela.captureStream(1);
+        document.body.append(videoAcordado);
+      }
+      if (videoAcordado.paused) await videoAcordado.play();
+    } catch { /* nada a fazer: fica o vídeo principal segurando a tela */ }
   }
   document.addEventListener('visibilitychange', manterTelaLigada);
 
@@ -607,12 +635,13 @@
   const fmtHora = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' });
   const fmtData = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, weekday: 'short', day: '2-digit', month: '2-digit' });
   const horaLocal = () => Number(new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+  const trocarTexto = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   function relogio() {
     const agora = new Date();
-    $('#hora').textContent = fmtHora.format(agora);
-    $('#data').textContent = fmtData.format(agora).replace('.', '').replace(',', '');
     const c = dados.clima;
-    $('#agora').textContent = fresco(c, 6) ? `${tempo(c.agora.simbolo)[0]} ${c.agora.temp}°` : '';
+    trocarTexto($('#hora'), fmtHora.format(agora));
+    trocarTexto($('#data'), fmtData.format(agora).replace('.', '').replace(',', ''));
+    trocarTexto($('#agora'), fresco(c, 6) ? `${tempo(c.agora.simbolo)[0]} ${c.agora.temp}°` : '');
   }
 
   // ---------- clima ----------
@@ -936,6 +965,7 @@
     setInterval(vigiar, 5 * 1000);
     setInterval(() => quebradas.clear(), 3600e3);
     manterTelaLigada();
+    setInterval(manterTelaLigada, 60 * 1000);
     // Começa do zero de tempos em tempos, para não acumular sujeira: de hora em hora no navegador de smart TV (o mais
     // fraco) e uma vez de madrugada nos outros. "recarregarMinutos" no config muda o tempo da smart TV.
     const minutos = (cfg && cfg.recarregarMinutos) || 60;
