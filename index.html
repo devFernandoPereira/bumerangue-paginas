@@ -69,6 +69,10 @@
   @keyframes correr { to { stroke-dashoffset: -40; } }
   .tv { position: absolute; right: 0; top: 0; width: 90%; padding: 10px; border-radius: 16px; background: #1a1c22;
     box-shadow: 0 40px 80px rgb(0 0 0 / .55), inset 0 0 0 1px rgb(255 255 255 / .08); transform: perspective(1400px) rotateY(-9deg) rotateX(2deg); }
+  .palco .tv.grande { right: -17%; top: -70px; width: 116%; }
+  .palco:has(.tv.grande) { min-height: 540px; }
+  .palco:has(.tv.grande) .cel { bottom: -40px; width: 170px; }
+  .palco:has(.tv.grande) .zapcel { bottom: -60px; width: 200px; }
   .tv img { display: block; width: 100%; border-radius: 8px; aspect-ratio: 16 / 9; object-fit: cover; }
   .ao-vivo { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 16 / 9; background: #000; }
   .ao-vivo iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none;
@@ -86,6 +90,37 @@
   .cel img { display: block; width: 100%; border-radius: 27px; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
   .cel::before { content: ""; position: absolute; top: 15px; left: 50%; width: 30%; height: 16px; transform: translateX(-50%); border-radius: 10px; background: #0f1014; z-index: 1; }
   .palco .cel { position: absolute; left: -10px; bottom: -60px; width: 180px; transform: rotate(-6deg); z-index: 1; }
+
+  /* ---------- celular do herói: mensagem de volta no WhatsApp ---------- */
+  .zapcel { position: absolute; right: -16px; bottom: -84px; width: 214px; padding: 8px; border-radius: 36px; background: #0f1014; transform: rotate(5deg); z-index: 2;
+    box-shadow: 0 30px 60px rgb(0 0 0 / .55), inset 0 0 0 1.5px rgb(255 255 255 / .14); }
+  .zapcel::before { content: ""; position: absolute; top: 15px; left: 50%; width: 30%; height: 16px; transform: translateX(-50%); border-radius: 10px; background: #0f1014; z-index: 2; }
+  .zt { display: flex; flex-direction: column; aspect-ratio: 9 / 19.5; overflow: hidden; border-radius: 28px; background: #efeae2; color: #111b21;
+    font: 500 11.5px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .zt-topo { display: flex; align-items: center; gap: 8px; padding: 34px 12px 9px; background: #008069; color: #fff; }
+  .zt-topo .av { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--laranja); font-size: 15px; }
+  .zt-topo b { display: block; font-size: 12.5px; } .zt-topo span { font-size: 10px; opacity: .85; }
+  .zt-corpo { flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 10px 9px; }
+  .zt-dia { align-self: center; padding: 3px 9px; border-radius: 7px; background: #fff; color: #54656f; font-size: 9.5px; box-shadow: 0 1px .5px rgb(0 0 0 / .12); }
+  .zt-de { align-self: flex-start; max-width: 94%; padding: 7px 8px 5px; border-radius: 2px 10px 10px 10px; background: #fff; box-shadow: 0 1px .5px rgb(0 0 0 / .12); }
+  .zt-cupom { margin: 6px 0 2px; padding: 8px 6px; border: 1.5px dashed var(--laranja); border-radius: 10px; background: #fff4ec; text-align: center; }
+  .zt-cupom i { display: block; font-style: normal; font-size: 8.5px; font-weight: 800; letter-spacing: .12em; color: #b23b06; }
+  .zt-cupom b { display: block; margin: 2px 0; font-size: 26px; line-height: 1; font-weight: 900; color: var(--laranja); }
+  .zt-cupom span { font-size: 9.5px; color: #54656f; } .zt-cupom code { font: 800 10px/1 ui-monospace, monospace; color: #111b21; }
+  .zt small { display: block; margin-top: 2px; text-align: right; font-size: 8.5px; color: #667781; }
+  .zt-bts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .zt-bts span { padding: 6px 4px; border-radius: 8px; background: #fff; color: #027eb5; text-align: center; font-weight: 700; font-size: 10.5px; box-shadow: 0 1px .5px rgb(0 0 0 / .12); }
+  .zt-eu { align-self: flex-end; max-width: 80%; padding: 6px 8px 4px; border-radius: 10px 2px 10px 10px; background: #d9fdd3; box-shadow: 0 1px .5px rgb(0 0 0 / .12); }
+  .zt-eu small em { font-style: normal; color: #53bdeb; }
+  .zt-barra { display: flex; gap: 6px; padding: 6px 7px 12px; }
+  .zt-barra span { flex: 1; padding: 7px 10px; border-radius: 99px; background: #fff; color: #8696a0; font-size: 10.5px; }
+  .zt-barra i { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #00a884; color: #fff; font-style: normal; font-size: 12px; }
+  .ganhou { position: absolute; bottom: 70px; left: -104px; padding: 9px 13px; border-radius: 14px; background: var(--laranja); color: #120500; font-weight: 800; font-size: 13px; line-height: 1.2;
+    white-space: nowrap; transform: rotate(-6deg); box-shadow: 0 14px 30px -10px rgb(255 90 31 / .8); z-index: 3; }
+  .ganhou small { display: block; font-size: 10.5px; font-weight: 600; opacity: .8; }
+  .zt-de, .zt-bts, .zt-eu, .ganhou { opacity: 0; translate: 0 10px; animation: zchega .5s cubic-bezier(.2,.8,.2,1) forwards; }
+  .zt-de { animation-delay: .7s; } .zt-bts { animation-delay: 1.3s; } .zt-eu { animation-delay: 2.5s; } .ganhou { animation-delay: 3.2s; }
+  @keyframes zchega { to { opacity: 1; translate: 0 0; } }
 
   /* ---------- faixa que corre ---------- */
   .faixa { overflow: hidden; background: var(--laranja); color: #120500; transform: rotate(-1.2deg); margin: -14px -10px 0; position: relative; z-index: 2; }
@@ -329,6 +364,7 @@
   .js .surge.visto { opacity: 1; transform: none; }
 
   @media (max-width: 960px) {
+    .palco .tv.grande { right: -2%; top: 10px; width: 100%; }
     .caso, .calc { grid-template-columns: 1fr; }
     .nichos { grid-template-columns: 1fr 1fr; }
     .tudo, .ganhos { grid-template-columns: 1fr; }
@@ -353,6 +389,11 @@
     .linha li::after { left: 58px; top: -22px; padding: 0; }
   }
   @media (max-width: 560px) {
+    .palco:has(.zapcel) { min-height: 480px; }
+    .zapcel { right: 4px; bottom: 0; width: 168px; transform: rotate(4deg); }
+    .zt { font-size: 9.5px; }
+    .zt-cupom b { font-size: 20px; }
+    .ganhou { bottom: 40px; left: -64px; font-size: 11px; }
     .nichos { grid-template-columns: 1fr; }
     .nav .btn span { display: none; }
     .palco { min-height: 300px; }
@@ -368,6 +409,7 @@
     .destino { font-size: 17px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .zt-de, .zt-bts, .zt-eu, .ganhou { opacity: 1; translate: none; animation: none; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js .surge { opacity: 1; transform: none; }
     .js .conversa .de, .js .conversa .bts, .js .conversa .eu { opacity: 1; transform: none; }
@@ -399,13 +441,28 @@
         <a class="btn btn-laranja" data-whats href="#contato">Quero meus clientes de volta<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-vazado" href="#resultados">Ver resultado real</a>
       </div>
-      <p class="prova">Um dos nossos clientes, no 1º mês: <b>43 clientes voltaram</b> e <b>R$ 3.920 em vendas</b>, com R$ 212 de custo. <a href="#resultados">Ver os números →</a></p>
+      <p class="prova">Um dos nossos clientes, no 1º mês: <b>43 clientes voltaram</b> e <b>R$ 3.920 em vendas</b>, com R$ 212 em mensagens. <a href="#resultados">Ver os números →</a></p>
       <ul class="garantias"><li>Sem aplicativo para baixar</li><li>Instalado e funcionando</li><li>Suporte de perto</li></ul>
     </div>
     <div class="palco" aria-hidden="true">
       <svg class="rastro" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet"><path id="trilha" d="M40 420 C 160 120, 520 20, 640 140 C 700 200, 600 300, 470 250"/><g class="bum"><path d="M-14 -4c6-6 18-6 22 2-5-2-9-1-12 2-2 2-3 6-3 10-4-4-10-8-7-14z" fill="#ff5a1f" stroke="none"/><animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="spline" keySplines=".55 0 .3 1;0 0 1 1"><mpath href="#trilha"/></animateMotion><animateTransform attributeName="transform" type="rotate" from="0" to="1080" dur="4.5s" repeatCount="indefinite" additive="sum"/></g></svg>
-      <div class="tv "><div class="ao-vivo"><img src="/img/tv-exemplo.jpg" alt="Exemplo da Bumerangue TV: vídeo, notícias, hora, clima e QR" loading="lazy"><iframe data-src="/tv/mobilidade-eletrica/?vitrine=1" title="Bumerangue TV de demonstração, ao vivo" tabindex="-1" loading="lazy"></iframe></div><span class="selo"><i></i>Ao vivo agora</span></div>
+      <div class="tv grande"><img src="/img/tv-exemplo.jpg" alt="Exemplo da Bumerangue TV: vídeo, notícias, hora, clima e QR" loading="lazy"><span class="selo"><i></i>Bumerangue TV</span></div>
       <div class="cel "><img src="/img/cel-pagina.jpg" alt="Página de uma loja de exemplo aberta no celular" loading="lazy"></div>
+      <div class="zapcel">
+        <div class="zt">
+          <div class="zt-topo"><span class="av">🍔</span><div><b>Burger da Praça</b><span>online</span></div></div>
+          <div class="zt-corpo">
+            <span class="zt-dia">HOJE</span>
+            <div class="zt-de">Oi, Ana! Faz 23 dias que você não pede com a gente. Sentimos sua falta 😊
+              <div class="zt-cupom"><i>🎟️ CUPOM SÓ PRA VOCÊ</i><b>15% OFF</b><span>código <code>VOLTEI15</code> · até domingo</span></div>
+              <small>18:02</small></div>
+            <div class="zt-bts"><span>Quero!</span><span>Ver cardápio</span></div>
+            <div class="zt-eu">Opa! Vou pedir hoje 🙌<small>18:05 <em>✓✓</em></small></div>
+          </div>
+          <div class="zt-barra"><span>Mensagem</span><i>🎤</i></div>
+        </div>
+        <div class="ganhou">💰 Cliente de volta<small>+R$ 68 no caixa</small></div>
+      </div>
     </div>
   </div>
 </section>
@@ -420,7 +477,7 @@
       <div class="caso-num surge">
         <div class="cnum destaque"><b class="largo">R$ 3.920</b><span>em vendas de clientes que tinham sumido, de 19/11 a 10/12</span></div>
         <div class="cnum"><b class="largo">43</b><span>clientes voltaram a comprar</span></div>
-        <div class="cnum"><b class="largo">18×</b><span>o custo de envio voltou em vendas (R$ 212 → R$ 3.920)</span></div>
+        <div class="cnum"><b class="largo">+5×</b><span>o investimento voltou em vendas, mesmo somando implantação e mensalidade</span></div>
         <div class="cnum"><b class="largo">649</b><span>mensagens enviadas</span></div>
         <div class="cnum"><b class="largo">1 em 15</b><span>clientes chamados voltou a comprar</span></div>
       </div>
@@ -428,14 +485,14 @@
         <div class="bloco escuro surge">
           <h3 class="largo">Semana a <em>semana</em></h3>
           <table class="semanas">
-            <tr><th>Semana</th><th>Msgs</th><th>Voltaram</th><th>Vendas</th><th>Custo</th></tr>
+            <tr><th>Semana</th><th>Msgs</th><th>Voltaram</th><th>Vendas</th><th>Msgs Meta</th></tr>
             <tr><td>19 a 22/11</td><td>156</td><td>22</td><td>R$ 1.927</td><td>R$ 54</td></tr>
             <tr><td>25 a 29/11</td><td>190</td><td>12</td><td>R$ 1.209</td><td>R$ 61</td></tr>
             <tr><td>02 a 06/12</td><td>211</td><td>8</td><td>R$ 600</td><td>R$ 67</td></tr>
             <tr><td>09 e 10/12*</td><td>92</td><td>1</td><td>R$ 186</td><td>R$ 30</td></tr>
             <tr><td>Total</td><td>649</td><td>43</td><td>R$ 3.920</td><td>R$ 212</td></tr>
           </table>
-          <p style="margin:14px 0 0;font-size:13px">* semana parcial. Vendas = pedidos de clientes que voltaram depois da mensagem.</p>
+          <p style="margin:14px 0 0;font-size:13px"><b style="color:#fff">Msgs Meta</b> = custo das mensagens pagas à Meta (WhatsApp oficial), sem contar o nosso serviço.<br>* semana parcial. Vendas = pedidos de clientes que voltaram depois da mensagem.</p>
         </div>
       </div>
     </div>
