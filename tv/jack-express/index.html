@@ -698,7 +698,8 @@
   function haQuanto(iso) {
     const min = Math.round((Date.now() - Date.parse(iso)) / 60000);
     if (min < 60) return `há ${Math.max(1, min)} min`;
-    return `há ${Math.round(min / 60)} h`;
+    if (min < 48 * 60) return `há ${Math.round(min / 60)} h`;
+    return `há ${Math.round(min / 1440)} dias`;
   }
   const EMOJI = { 'Região': '📍', 'Economia': '💰', 'Esporte': '⚽', 'Tecnologia': '💻', 'Brasil': '🇧🇷' };
 
@@ -712,11 +713,21 @@
       foto.style.background = `linear-gradient(160deg, ${cor}, #0f172a)`;
       foto.textContent = n.emoji || EMOJI[n.assunto] || '📰';
     };
-    if (n.foto) {
-      foto.style.backgroundImage = `url("${n.foto}")`;
+    // Notícia sem foto própria: usa uma foto livre do assunto (config.noticias.fotosAssunto), sempre a mesma para a mesma manchete.
+    let credito = n.foto ? n.creditoFoto : '';
+    let urlFoto = n.foto;
+    const doAssunto = !n.foto && cfg && cfg.noticias && cfg.noticias.fotosAssunto && cfg.noticias.fotosAssunto[n.assunto];
+    if (Array.isArray(doAssunto) && doAssunto.length) {
+      let h = 0;
+      for (const c of String(n.titulo)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      const f = doAssunto[h % doAssunto.length];
+      if (f && /^fotos-assunto\/[\w.-]+$/.test(f.arquivo || '')) { urlFoto = f.arquivo; credito = f.credito || ''; }
+    }
+    if (urlFoto) {
+      foto.style.backgroundImage = `url("${urlFoto}")`;
       const teste = new Image();
       teste.onerror = semFoto;
-      teste.src = n.foto;
+      teste.src = urlFoto;
     } else semFoto();
     const corpo = el('div', 'corpo');
     const linha = el('div', 'linha');
@@ -726,7 +737,7 @@
     if (n.fonte) linha.append(el('span', null, `${n.fonte} · ${haQuanto(n.quando)}`));
     corpo.append(linha, el('h2', null, n.titulo));
     if (n.resumo) corpo.append(el('p', null, n.resumo));
-    if (n.foto && n.creditoFoto) corpo.append(el('div', 'credito', n.creditoFoto));
+    if (credito) corpo.append(el('div', 'credito', credito));
     t.append(foto, corpo);
     return t;
   }

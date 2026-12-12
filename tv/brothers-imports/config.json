@@ -64,7 +64,7 @@
   "velocidadeFaixa": 60,
   "noticias": {
     "maxHoras": 24,
-    "maxPorFonte": 15,
+    "maxPorFonte": 20,
     "bloquearPolitica": true,
     "fontes": [
       {
@@ -84,12 +84,35 @@
         "maxHoras": 168
       },
       {
-        "url": "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=apple+OR+airpods+OR+%22apple+watch%22+OR+ipad+when:2d",
+        "url": "https://g1.globo.com/rss/g1/tecnologia/",
+        "nome": "g1 Tecnologia",
+        "assunto": "Tecnologia",
+        "cor": "#7c3aed",
+        "emoji": "💻"
+      },
+      {
+        "url": "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=smartphone+OR+celular+OR+samsung+OR+xiaomi+OR+gadget+when:1d",
+        "nome": "Google Notícias",
+        "assunto": "Tecnologia",
+        "cor": "#7c3aed",
+        "emoji": "💻",
+        "maxHoras": 30
+      },
+      {
+        "url": "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=apple+OR+airpods+OR+%22apple+watch%22+OR+ipad+OR+macbook+when:2d",
         "nome": "Google Notícias",
         "assunto": "Apple",
         "cor": "#475569",
         "emoji": "🍎",
         "maxHoras": 48
+      },
+      {
+        "url": "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%22bicicleta+el%C3%A9trica%22+OR+%22patinete+el%C3%A9trico%22+OR+%22mobilidade+el%C3%A9trica%22+when:7d",
+        "nome": "Google Notícias",
+        "assunto": "Motos elétricas",
+        "cor": "#15803d",
+        "emoji": "⚡",
+        "maxHoras": 168
       }
     ],
     "palavrasBloqueadas": [
@@ -135,8 +158,111 @@
       "versus",
       "loja",
       "inaugura",
-      "rifa"
-    ]
+      "rifa",
+      "prefeitura",
+      "camara",
+      "curso",
+      "enade",
+      "edital",
+      "inscric",
+      "vestibular",
+      "concurso",
+      "desvio",
+      "previdenc",
+      "transparencia",
+      "consultas",
+      "exames",
+      "servidor",
+      "municipal",
+      "estadual",
+      "sus "
+    ],
+    "fotosAssunto": {
+      "iPhone": [
+        {
+          "arquivo": "fotos-assunto/iphone-1.jpg",
+          "credito": "Foto ilustrativa: IPHONE 15 / Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/iphone-2.jpg",
+          "credito": "Foto ilustrativa: IPHONE 15 / Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/iphone-3.jpg",
+          "credito": "Foto ilustrativa: Ka Kit Pang / Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/iphone-4.jpg",
+          "credito": "Foto ilustrativa: Olgierd Rudak / Wikimedia Commons (CC0)"
+        }
+      ],
+      "Apple": [
+        {
+          "arquivo": "fotos-assunto/apple-1.jpg",
+          "credito": "Foto ilustrativa: Raysonho / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/apple-2.jpg",
+          "credito": "Foto ilustrativa: ubahnverleih / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/apple-3.jpg",
+          "credito": "Foto ilustrativa: thomersch / Wikimedia Commons (CC BY 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/iphone-1.jpg",
+          "credito": "Foto ilustrativa: IPHONE 15 / Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/iphone-2.jpg",
+          "credito": "Foto ilustrativa: IPHONE 15 / Wikimedia Commons (CC BY-SA 4.0)"
+        }
+      ],
+      "Tecnologia": [
+        {
+          "arquivo": "fotos-assunto/tec-1.jpg",
+          "credito": "Foto ilustrativa: Dennis Cortés / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/tec-2.jpg",
+          "credito": "Foto ilustrativa: Pixel.la / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/tec-3.jpg",
+          "credito": "Foto ilustrativa: autor desconhecido / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/apple-1.jpg",
+          "credito": "Foto ilustrativa: Raysonho / Wikimedia Commons (CC0)"
+        }
+      ],
+      "Motos elétricas": [
+        {
+          "arquivo": "fotos-assunto/moto-scooter-urbana.jpg",
+          "credito": "Foto ilustrativa: Corvettec6r / Wikimedia Commons (CC BY 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/moto-scooter-confort.jpg",
+          "credito": "Foto ilustrativa: 2022mmbcu / Wikimedia Commons (CC BY 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/moto-moto-trilha.jpg",
+          "credito": "Foto ilustrativa: 2022mmbcu / Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/moto-moto-retro.jpg",
+          "credito": "Foto ilustrativa: Retired electrician / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/moto-patinete.jpg",
+          "credito": "Foto ilustrativa: Wikideas1 / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/moto-bike.jpg",
+          "credito": "Foto ilustrativa: Syced / Wikimedia Commons (CC0)"
+        }
+      ]
+    }
   },
   "recados": [
     "Siga @brothers_imports_2.0 no Instagram",
