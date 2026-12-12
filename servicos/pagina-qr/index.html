@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Página da loja + QR · Bumerangue</title>
+<meta name="description" content="Um link e um QR com tudo da sua loja, para o balcão, a vitrine, o cartão e o Instagram.">
+<meta name="theme-color" content="#0f2a5c">
+<style>
+  :root { --azul: #0f2a5c; --azul2: #081936; --laranja: #ff8a1f; --tinta: #1b2333; --cinza: #5b6475; --fundo: #f4f6fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--fundo); line-height: 1.5; }
+  a { color: inherit; }
+  .topo { background: radial-gradient(circle at 85% 0%, #24539f 0, transparent 55%), linear-gradient(160deg, var(--azul), var(--azul2)); color: #fff;
+    padding: 48px 20px 56px; text-align: center; }
+  .topo.curto { padding: 28px 20px 44px; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; }
+  .marca svg { width: 40px; height: 40px; }
+  .topo .ico-grande { margin-top: 22px; font-size: 52px; line-height: 1; }
+  .topo h1 { max-width: 720px; margin: 18px auto 10px; font-size: clamp(28px, 6vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
+  .topo p { max-width: 580px; margin: 0 auto; font-size: 18px; opacity: .9; }
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; padding: 15px 26px; border-radius: 999px;
+    background: var(--laranja); color: #1b1200; font-size: 18px; font-weight: 750; text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+  .botao svg { width: 24px; height: 24px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 16px 40px; }
+  .voltar { display: inline-block; margin-top: 20px; font-weight: 700; color: #1d4ed8; text-decoration: none; }
+  .grupo { margin-top: 40px; }
+  .grupo > h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--laranja); }
+  .grupo > p { margin: 0 0 16px; color: var(--cinza); font-size: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 16px; }
+  .card { display: flex; flex-direction: column; padding: 22px; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); break-inside: avoid; }
+  .card .ico { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: #eef3ff; font-size: 28px; }
+  .card h3 { margin: 14px 0 4px; font-size: 21px; line-height: 1.2; }
+  .card .lead { margin: 0 0 12px; color: var(--cinza); }
+  ul.check { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  ul.check li { position: relative; padding-left: 26px; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: .35em; width: 16px; height: 16px; border-radius: 50%;
+    background: #ffe7d1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23d96500' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .card .para { margin-top: auto; padding-top: 14px; font-size: 14px; color: var(--cinza); }
+  .card .para b { color: var(--tinta); }
+  .card .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+  .card .links a { font-size: 15px; font-weight: 700; color: #1d4ed8; text-decoration: none; }
+  .destaque { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; background: linear-gradient(160deg, var(--azul), var(--azul2)); color: #fff; }
+  .destaque .lead, .destaque .para { color: rgb(255 255 255 / .8); }
+  .destaque .para b { color: #fff; }
+  .destaque .ico { background: rgb(255 255 255 / .12); }
+  .destaque ul.check li::before { background-color: rgb(255 138 31 / .25); }
+  .destaque .links a { color: #ffd2a8; }
+  .tela { align-self: center; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1222; box-shadow: 0 10px 30px rgb(0 0 0 / .4); }
+  .tela img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 16px; counter-reset: passo; }
+  .passo { padding: 20px; border-radius: 18px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); counter-increment: passo; }
+  .passo::before { content: counter(passo); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 800; }
+  .passo h3 { margin: 12px 0 4px; font-size: 18px; }
+  .passo p { margin: 0; color: var(--cinza); font-size: 15px; }
+  .bloco { padding: 22px; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); }
+  .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 16px; }
+  table.specs { width: 100%; border-collapse: collapse; }
+  table.specs th, table.specs td { padding: 10px 0; text-align: left; vertical-align: top; border-top: 1px solid #e6eaf2; }
+  table.specs tr:first-child th, table.specs tr:first-child td { border-top: 0; }
+  table.specs th { width: 36%; padding-right: 14px; color: var(--cinza); font-weight: 600; }
+  details { padding: 16px 20px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+  details p { margin: 10px 0 0; color: var(--cinza); }
+  .fim { margin-top: 48px; padding: 36px 20px; border-radius: 24px; text-align: center; background: linear-gradient(160deg, var(--azul), var(--azul2)); color: #fff; }
+  .fim h2 { margin: 0 0 6px; font-size: 28px; }
+  .fim p { margin: 0 auto; max-width: 520px; opacity: .85; }
+  footer { padding: 24px 16px 40px; text-align: center; font-size: 13px; color: var(--cinza); }
+  footer a { color: inherit; }
+  @media (max-width: 720px) { .destaque { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; }
+    .topo, .destaque, .fim { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .topo { padding: 28px 20px; }
+    .card, .passo, .bloco, details { box-shadow: none; border: 1px solid #dde3ee; }
+    .grupo { break-inside: avoid; }
+    .botao { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topo curto">
+  <a class="marca" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30C8 16 18 8 32 8c-6 4-9 9-9 14 0 3 1 6 3 8-6-3-12-3-18 0z" fill="#ff8a1f"/></svg>Bumerangue</a>
+  <div class="ico-grande" aria-hidden="true">🔗</div>
+  <h1>Página da loja + QR</h1>
+  <p>Um link e um QR com tudo da sua loja, para o balcão, a vitrine, o cartão e o Instagram.</p>
+  <a class="botao" data-whats href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Quero uma demonstração</a>
+</header>
+
+<main>
+  <a class="voltar" href="/">← Todos os serviços</a>
+
+  <section class="grupo">
+    <h2>Como funciona</h2>
+    <div class="passos">
+      <div class="passo"><h3>Você manda os dados</h3><p>Logo, WhatsApp, Instagram, endereço, horário e o que mais quiser na página.</p></div>
+      <div class="passo"><h3>Montamos com a sua cara</h3><p>Página com as cores e o logo da loja, e o QR com o logo no meio.</p></div>
+      <div class="passo"><h3>Entregamos pronto</h3><p>Link no ar e plaquinha pronta para imprimir e colocar no balcão.</p></div>
+      <div class="passo"><h3>Mudou? A gente muda</h3><p>Trocou o número ou o horário? Atualizamos a página e o QR impresso continua valendo.</p></div>
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="duas">
+      <div class="bloco">
+        <h2 style="margin:0 0 12px;font-size:20px">O que está incluído</h2>
+        <ul class="check"><li>WhatsApp com mensagem pronta (&quot;Oi! Vim pelo QR da loja…&quot;)</li><li>Instagram, Facebook e outros links da loja</li><li>&quot;Como chegar&quot; abrindo o Google Maps com a rota</li><li>&quot;Salvar contato&quot;: nome, telefone e endereço direto na agenda do cliente</li><li>Chave Pix com botão de copiar</li><li>Wi-Fi da loja: rede, senha e um QR que conecta o celular sem digitar</li><li>Botões extras: cardápio, catálogo, agendamento, vitrine de produtos</li><li>Plaquinha para imprimir com o QR e o logo</li></ul>
+      </div>
+      <div class="bloco">
+        <h2 style="margin:0 0 4px;font-size:20px">Especificações</h2>
+        <table class="specs"><tr><th>Endereço</th><td>bumerangue.net.br/nome-da-loja (ou domínio próprio)</td></tr><tr><th>Abre em</th><td>Qualquer celular, sem baixar aplicativo</td></tr><tr><th>QR</th><td>Em alta resolução: dá para imprimir de adesivo a banner</td></tr><tr><th>Página</th><td>Leve, feita para abrir rápido no 4G</td></tr><tr><th>Hospedagem</th><td>Incluída, com cadeado de segurança (HTTPS)</td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="duas">
+      <div class="bloco">
+        <h2 style="margin:0 0 12px;font-size:20px">O que a loja precisa ter</h2>
+        <ul class="check"><li>Logo (uma foto serve)</li><li>WhatsApp e redes da loja</li><li>Endereço e horário</li></ul>
+      </div>
+      <div class="bloco">
+        <h2 style="margin:0 0 12px;font-size:20px">Bom para</h2>
+        <p style="margin:0">Qualquer comércio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grupo">
+    <h2>Perguntas</h2>
+    <details><summary>Se eu trocar de número, preciso imprimir outro QR?</summary><p>Não. O QR leva à página; a gente atualiza a página e o QR impresso continua valendo.</p></details>
+    <details><summary>O cliente precisa baixar alguma coisa?</summary><p>Não. É só apontar a câmera do celular para o QR.</p></details>
+  </section>
+
+  <section class="fim" id="contato">
+    <h2>Vamos ver o que sua loja precisa?</h2>
+    <p>Chame no WhatsApp e peça uma demonstração. Os valores dependem do que a sua loja vai usar: montamos uma proposta sob medida.</p>
+    <a class="botao" data-whats href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Falar no WhatsApp</a>
+  </section>
+
+  <section class="grupo">
+    <h2>Outros serviços</h2>
+    <p><a href="/servicos/google-site/">🌐 Google e site</a> · <a href="/servicos/tv/">📺 Bumerangue TV</a> · <a href="/servicos/vitrine/">🛍️ Vitrine que você mesmo atualiza</a> · <a href="/servicos/wifi/">📶 Wi-Fi com cadastro</a> · <a href="/servicos/fidelidade/">⭐ Cadastro e fidelidade</a> · <a href="/servicos/whatsapp/">💬 Bumerangue: cliente de volta pelo WhatsApp</a> · <a href="/servicos/agenda/">📅 Agenda online</a> · <a href="/servicos/sob-medida/">🧩 Sistemas e aplicativos</a></p>
+  </section>
+</main>
+<footer>Bumerangue · tecnologia para o comércio local · <a href="/">bumerangue.net.br</a></footer>
+<script>
+  var WHATS = "";
+  if (WHATS) document.querySelectorAll('[data-whats]').forEach(function (a) { a.href = 'https://wa.me/' + WHATS + '?text=Oi!%20Vi%20o%20site%20da%20Bumerangue%20e%20quero%20saber%20mais.'; a.target = '_blank'; a.rel = 'noopener'; });
+</script>
+</body>
+</html>

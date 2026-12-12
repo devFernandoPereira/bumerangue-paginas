@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cadastro e fidelidade · Bumerangue</title>
+<meta name="description" content="Cartão fidelidade sem papel: o cliente marca pontos pelo QR e ganha prêmio.">
+<meta name="theme-color" content="#0f2a5c">
+<style>
+  :root { --azul: #0f2a5c; --azul2: #081936; --laranja: #ff8a1f; --tinta: #1b2333; --cinza: #5b6475; --fundo: #f4f6fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--fundo); line-height: 1.5; }
+  a { color: inherit; }
+  .topo { background: radial-gradient(circle at 85% 0%, #24539f 0, transparent 55%), linear-gradient(160deg, var(--azul), var(--azul2)); color: #fff;
+    padding: 48px 20px 56px; text-align: center; }
+  .topo.curto { padding: 28px 20px 44px; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; }
+  .marca svg { width: 40px; height: 40px; }
+  .topo .ico-grande { margin-top: 22px; font-size: 52px; line-height: 1; }
+  .topo h1 { max-width: 720px; margin: 18px auto 10px; font-size: clamp(28px, 6vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
+  .topo p { max-width: 580px; margin: 0 auto; font-size: 18px; opacity: .9; }
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; padding: 15px 26px; border-radius: 999px;
+    background: var(--laranja); color: #1b1200; font-size: 18px; font-weight: 750; text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+  .botao svg { width: 24px; height: 24px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 16px 40px; }
+  .voltar { display: inline-block; margin-top: 20px; font-weight: 700; color: #1d4ed8; text-decoration: none; }
+  .grupo { margin-top: 40px; }
+  .grupo > h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--laranja); }
+  .grupo > p { margin: 0 0 16px; color: var(--cinza); font-size: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 16px; }
+  .card { display: flex; flex-direction: column; padding: 22px; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); break-inside: avoid; }
+  .card .ico { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: #eef3ff; font-size: 28px; }
+  .card h3 { margin: 14px 0 4px; font-size: 21px; line-height: 1.2; }
+  .card .lead { margin: 0 0 12px; color: var(--cinza); }
+  ul.check { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  ul.check li { position: relative; padding-left: 26px; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: .35em; width: 16px; height: 16px; border-radius: 50%;
+    background: #ffe7d1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23d96500' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .card .para { margin-top: auto; padding-top: 14px; font-size: 14px; color: var(--cinza); }
+  .card .para b { color: var(--tinta); }
+  .card .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+  .card .links a { font-size: 15px; font-weight: 700; color: #1d4ed8; text-decoration: none; }
+  .destaque { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; background: linear-gradient(160deg, var(--azul), var(--azul2)); color: #fff; }
+  .destaque .lead, .destaque .para { color: rgb(255 255 255 / .8); }
+  .destaque .para b { color: #fff; }
+  .destaque .ico { background: rgb(255 255 255 / .12); }
+  .destaque ul.check li::before { background-color: rgb(255 138 31 / .25); }
+  .destaque .links a { color: #ffd2a8; }
+  .tela { align-self: center; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1222; box-shadow: 0 10px 30px rgb(0 0 0 / .4); }
+  .tela img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 16px; counter-reset: passo; }
+  .passo { padding: 20px; border-radius: 18px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); counter-increment: passo; }
+  .passo::before { content: counter(passo); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 800; }
+  .passo h3 { margin: 12px 0 4px; font-size: 18px; }
+  .passo p { margin: 0; color: var(--cinza); font-size: 15px; }
+  .bloco { padding: 22px; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); }
+  .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 16px; }
+  table.specs { width: 100%; border-collapse: collapse; }
+  table.specs th, table.specs td { padding: 10px 0; text-align: left; vertical-align: top; border-top: 1px solid #e6eaf2; }
+  table.specs tr:first-child th, table.specs tr:first-child td { border-top: 0; }
+  table.specs th { width: 36%; padding-right: 14px; color: var(--cinza); font-weight: 600; }
+  details { padding: 16px 20px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+  details p { margin: 10px 0 0; color: var(--cinza); }
+  .fim { margin-top: 48px; padding: 36px 20px; border-radius: 24px; text-align: center; background: linear-gradient(160deg, var(--azul), var(--azul2)); color: #fff; }
+  .fim h2 { margin: 0 0 6px; font-size: 28px; }
+  .fim p { margin: 0 auto; max-width: 520px; opacity: .85; }
+  footer { padding: 24px 16px 40px; text-align: center; font-size: 13px; color: var(--cinza); }
+  footer a { color: inherit; }
+  @media (max-width: 720px) { .destaque { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; }
+    .topo, .destaque, .fim { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .topo { padding: 28px 20px; }
+    .card, .passo, .bloco, details { box-shadow: none; border: 1px solid #dde3ee; }
+    .grupo { break-inside: avoid; }
+    .botao { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topo curto">
+  <a class="marca" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30C8 16 18 8 32 8c-6 4-9 9-9 14 0 3 1 6 3 8-6-3-12-3-18 0z" fill="#ff8a1f"/></svg>Bumerangue</a>
+  <div class="ico-grande" aria-hidden="true">⭐</div>
+  <h1>Cadastro e fidelidade</h1>
+  <p>Cartão fidelidade sem papel: o cliente marca pontos pelo QR e ganha prêmio.</p>
+  <a class="botao" data-whats href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Quero uma demonstração</a>
+</header>
+
+<main>
+  <a class="voltar" href="/">← Todos os serviços</a>
+
+  <section class="grupo">
+    <h2>Como funciona</h2>
+    <div class="passos">
+      <div class="passo"><h3>O cliente lê o QR</h3><p>No balcão ou na máquina, e se cadastra com nome e WhatsApp.</p></div>
+      <div class="passo"><h3>Ganha pontos</h3><p>A cada visita ou compra, do jeito que você definir.</p></div>
+      <div class="passo"><h3>Ganha o prêmio</h3><p>Completou, recebe o prêmio no WhatsApp.</p></div>
+      <div class="passo"><h3>Você vê tudo</h3><p>Lista dos clientes, quem vem mais e quem sumiu.</p></div>
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="duas">
+      <div class="bloco">
+        <h2 style="margin:0 0 12px;font-size:20px">O que está incluído</h2>
+        <ul class="check"><li>Cadastro pelo QR, sem baixar aplicativo</li><li>Regra de pontos do seu jeito (ex.: 10 lavagens = 1 grátis)</li><li>Aviso do prêmio pelo WhatsApp</li><li>Painel com a lista de clientes</li><li>Lista para exportar quando quiser</li></ul>
+      </div>
+      <div class="bloco">
+        <h2 style="margin:0 0 4px;font-size:20px">Especificações</h2>
+        <table class="specs"><tr><th>Para o cliente</th><td>Só o celular e a câmera</td></tr><tr><th>Para a loja</th><td>Painel no celular</td></tr><tr><th>Dados</th><td>São da loja: exporta quando quiser</td></tr><tr><th>LGPD</th><td>Aceite e aviso de privacidade</td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="duas">
+      <div class="bloco">
+        <h2 style="margin:0 0 12px;font-size:20px">O que a loja precisa ter</h2>
+        <ul class="check"><li>Definir a regra de pontos e o prêmio</li><li>Um lugar para o QR no balcão</li></ul>
+      </div>
+      <div class="bloco">
+        <h2 style="margin:0 0 12px;font-size:20px">Bom para</h2>
+        <p style="margin:0">Quem não tem lista de clientes (caderno, balcão, autoatendimento).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grupo">
+    <h2>Perguntas</h2>
+    <details><summary>E o cliente sem celular?</summary><p>Dá para cadastrar no balcão pelo número dele.</p></details>
+    <details><summary>Funciona junto com o Bumerangue?</summary><p>Sim: a lista que nasce aqui é a que o Bumerangue usa para trazer o cliente de volta.</p></details>
+  </section>
+
+  <section class="fim" id="contato">
+    <h2>Vamos ver o que sua loja precisa?</h2>
+    <p>Chame no WhatsApp e peça uma demonstração. Os valores dependem do que a sua loja vai usar: montamos uma proposta sob medida.</p>
+    <a class="botao" data-whats href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Falar no WhatsApp</a>
+  </section>
+
+  <section class="grupo">
+    <h2>Outros serviços</h2>
+    <p><a href="/servicos/pagina-qr/">🔗 Página da loja + QR</a> · <a href="/servicos/google-site/">🌐 Google e site</a> · <a href="/servicos/tv/">📺 Bumerangue TV</a> · <a href="/servicos/vitrine/">🛍️ Vitrine que você mesmo atualiza</a> · <a href="/servicos/wifi/">📶 Wi-Fi com cadastro</a> · <a href="/servicos/whatsapp/">💬 Bumerangue: cliente de volta pelo WhatsApp</a> · <a href="/servicos/agenda/">📅 Agenda online</a> · <a href="/servicos/sob-medida/">🧩 Sistemas e aplicativos</a></p>
+  </section>
+</main>
+<footer>Bumerangue · tecnologia para o comércio local · <a href="/">bumerangue.net.br</a></footer>
+<script>
+  var WHATS = "";
+  if (WHATS) document.querySelectorAll('[data-whats]').forEach(function (a) { a.href = 'https://wa.me/' + WHATS + '?text=Oi!%20Vi%20o%20site%20da%20Bumerangue%20e%20quero%20saber%20mais.'; a.target = '_blank'; a.rel = 'noopener'; });
+</script>
+</body>
+</html>
