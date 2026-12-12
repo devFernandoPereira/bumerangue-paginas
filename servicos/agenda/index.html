@@ -5,148 +5,314 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agenda online · Bumerangue</title>
 <meta name="description" content="O cliente marca o horário pelo link, a qualquer hora, sem ligar.">
-<meta name="theme-color" content="#0f2a5c">
+<meta name="theme-color" content="#0b0c10">
+<meta property="og:title" content="Agenda online · Bumerangue">
+<meta property="og:description" content="O cliente marca o horário pelo link, a qualquer hora, sem ligar.">
+<meta property="og:image" content="https://bumerangue.net.br/img/tv-exemplo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
 <style>
-  :root { --azul: #0f2a5c; --azul2: #081936; --laranja: #ff8a1f; --tinta: #1b2333; --cinza: #5b6475; --fundo: #f4f6fa; }
+  :root { --tinta: #0b0c10; --tinta2: #15171d; --linha: #262932; --papel: #f6f4ef; --branco: #fff; --laranja: #ff5a1f; --laranja2: #ff7a3d;
+    --cinza: #6b6c72; --cinza-claro: #a4a6ad; --raio: 22px; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--fundo); line-height: 1.5; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Archivo, system-ui, sans-serif; font-variation-settings: "wdth" 100; color: var(--tinta); background: var(--papel);
+    line-height: 1.5; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  .topo { background: radial-gradient(circle at 85% 0%, #24539f 0, transparent 55%), linear-gradient(160deg, var(--azul), var(--azul2)); color: #fff;
-    padding: 48px 20px 56px; text-align: center; }
-  .topo.curto { padding: 28px 20px 44px; }
-  .marca { display: inline-flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; }
-  .marca svg { width: 40px; height: 40px; }
-  .topo .ico-grande { margin-top: 22px; font-size: 52px; line-height: 1; }
-  .topo h1 { max-width: 720px; margin: 18px auto 10px; font-size: clamp(28px, 6vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
-  .topo p { max-width: 580px; margin: 0 auto; font-size: 18px; opacity: .9; }
-  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; padding: 15px 26px; border-radius: 999px;
-    background: var(--laranja); color: #1b1200; font-size: 18px; font-weight: 750; text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
-  .botao svg { width: 24px; height: 24px; }
-  main { max-width: 1040px; margin: 0 auto; padding: 8px 16px 40px; }
-  .voltar { display: inline-block; margin-top: 20px; font-weight: 700; color: #1d4ed8; text-decoration: none; }
-  .grupo { margin-top: 40px; }
-  .grupo > h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--laranja); }
-  .grupo > p { margin: 0 0 16px; color: var(--cinza); font-size: 16px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 16px; }
-  .card { display: flex; flex-direction: column; padding: 22px; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); break-inside: avoid; }
-  .card .ico { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: #eef3ff; font-size: 28px; }
-  .card h3 { margin: 14px 0 4px; font-size: 21px; line-height: 1.2; }
-  .card .lead { margin: 0 0 12px; color: var(--cinza); }
-  ul.check { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
-  ul.check li { position: relative; padding-left: 26px; }
-  ul.check li::before { content: ""; position: absolute; left: 0; top: .35em; width: 16px; height: 16px; border-radius: 50%;
-    background: #ffe7d1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23d96500' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
-  .card .para { margin-top: auto; padding-top: 14px; font-size: 14px; color: var(--cinza); }
-  .card .para b { color: var(--tinta); }
-  .card .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
-  .card .links a { font-size: 15px; font-weight: 700; color: #1d4ed8; text-decoration: none; }
-  .destaque { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; background: linear-gradient(160deg, var(--azul), var(--azul2)); color: #fff; }
-  .destaque .lead, .destaque .para { color: rgb(255 255 255 / .8); }
-  .destaque .para b { color: #fff; }
-  .destaque .ico { background: rgb(255 255 255 / .12); }
-  .destaque ul.check li::before { background-color: rgb(255 138 31 / .25); }
-  .destaque .links a { color: #ffd2a8; }
-  .tela { align-self: center; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1222; box-shadow: 0 10px 30px rgb(0 0 0 / .4); }
-  .tela img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 16px; counter-reset: passo; }
-  .passo { padding: 20px; border-radius: 18px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); counter-increment: passo; }
-  .passo::before { content: counter(passo); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 800; }
-  .passo h3 { margin: 12px 0 4px; font-size: 18px; }
-  .passo p { margin: 0; color: var(--cinza); font-size: 15px; }
-  .bloco { padding: 22px; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); }
-  .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 16px; }
-  table.specs { width: 100%; border-collapse: collapse; }
-  table.specs th, table.specs td { padding: 10px 0; text-align: left; vertical-align: top; border-top: 1px solid #e6eaf2; }
-  table.specs tr:first-child th, table.specs tr:first-child td { border-top: 0; }
-  table.specs th { width: 36%; padding-right: 14px; color: var(--cinza); font-weight: 600; }
-  details { padding: 16px 20px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px rgb(15 42 92 / .07); }
-  details + details { margin-top: 10px; }
-  summary { cursor: pointer; font-weight: 700; font-size: 17px; }
-  details p { margin: 10px 0 0; color: var(--cinza); }
-  .fim { margin-top: 48px; padding: 36px 20px; border-radius: 24px; text-align: center; background: linear-gradient(160deg, var(--azul), var(--azul2)); color: #fff; }
-  .fim h2 { margin: 0 0 6px; font-size: 28px; }
-  .fim p { margin: 0 auto; max-width: 520px; opacity: .85; }
-  footer { padding: 24px 16px 40px; text-align: center; font-size: 13px; color: var(--cinza); }
-  footer a { color: inherit; }
-  @media (max-width: 720px) { .destaque { grid-template-columns: 1fr; } }
+  img { max-width: 100%; }
+  .largo { font-style: italic; font-weight: 850; font-variation-settings: "wdth" 118; letter-spacing: -.025em; line-height: .98; text-transform: none; }
+  .rotulo { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-variation-settings: "wdth" 115; }
+  .caixa { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- topo ---------- */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgb(11 12 16 / .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgb(255 255 255 / .06); color: #fff; }
+  .nav .caixa { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; font-style: italic; font-size: 22px;
+    font-variation-settings: "wdth" 120; letter-spacing: -.02em; }
+  .marca-ic { width: 40px; height: 27px; }
+  .nav nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; color: #d7d8dc; }
+  .nav nav a { text-decoration: none; }
+  .nav nav a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; border: 0; font: inherit; font-weight: 750;
+    font-size: 16px; text-decoration: none; cursor: pointer; transition: transform .15s ease, background .15s ease; white-space: nowrap; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn .seta { transition: transform .2s ease; }
+  .btn:hover .seta { transform: translateX(4px); }
+  .btn:active { transform: scale(.97); }
+  .btn-laranja { background: var(--laranja); color: #120500; }
+  .btn-laranja:hover { background: var(--laranja2); }
+  .btn-vazado { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .28); }
+  .btn-vazado:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+  .nav .btn { padding: 10px 18px; font-size: 15px; }
+
+  .heroi { position: relative; overflow: hidden; background: var(--tinta); color: #fff; }
+  .heroi::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(-18deg, transparent 0 46px, rgb(255 255 255 / .022) 46px 48px),
+      radial-gradient(ellipse at 78% 38%, rgb(255 90 31 / .22), transparent 58%); }
+  .heroi .caixa { position: relative; display: grid; grid-template-columns: 1.02fr 1fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+  .heroi .rotulo { color: var(--laranja); }
+  .heroi h1 { margin: 18px 0 22px; font-size: clamp(44px, 6.6vw, 86px); }
+  .heroi h1 em { display: block; color: var(--laranja); font-style: italic; }
+  .heroi p.sub { max-width: 520px; margin: 0; font-size: 19px; color: #c9cbd1; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .garantias { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: #b5b7be; }
+  .garantias li { display: flex; align-items: center; gap: 8px; }
+  .garantias li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--laranja); box-shadow: 0 0 0 4px rgb(255 90 31 / .18); }
+
+  .palco { position: relative; min-height: 440px; }
+  .rastro { position: absolute; inset: -40px -60px -20px -40px; width: calc(100% + 100px); height: calc(100% + 60px); pointer-events: none; overflow: visible; }
+  .rastro path { fill: none; stroke: var(--laranja); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 14; opacity: .55;
+    animation: correr 1.6s linear infinite; }
+  .rastro .bum path { stroke: none; animation: none; opacity: 1; }
+  @keyframes correr { to { stroke-dashoffset: -40; } }
+  .tv { position: absolute; right: 0; top: 0; width: 90%; padding: 10px; border-radius: 16px; background: #1a1c22;
+    box-shadow: 0 40px 80px rgb(0 0 0 / .55), inset 0 0 0 1px rgb(255 255 255 / .08); transform: perspective(1400px) rotateY(-9deg) rotateX(2deg); }
+  .tv img { display: block; width: 100%; border-radius: 8px; aspect-ratio: 16 / 9; object-fit: cover; }
+  .tv::after { content: ""; position: absolute; left: 50%; bottom: -26px; width: 26%; height: 16px; transform: translateX(-50%);
+    border-radius: 0 0 10px 10px; background: linear-gradient(#24272f, #15171c); }
+  .cel { position: relative; width: 210px; padding: 8px; border-radius: 34px; background: #0f1014;
+    box-shadow: 0 30px 60px rgb(0 0 0 / .5), inset 0 0 0 1.5px rgb(255 255 255 / .14); }
+  .cel img { display: block; width: 100%; border-radius: 27px; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
+  .cel::before { content: ""; position: absolute; top: 15px; left: 50%; width: 30%; height: 16px; transform: translateX(-50%); border-radius: 10px; background: #0f1014; z-index: 1; }
+  .palco .cel { position: absolute; left: -10px; bottom: -60px; width: 180px; transform: rotate(-6deg); z-index: 1; }
+
+  /* ---------- faixa que corre ---------- */
+  .faixa { overflow: hidden; background: var(--laranja); color: #120500; transform: rotate(-1.2deg); margin: -14px -10px 0; position: relative; z-index: 2; }
+  .faixa .rolo { display: flex; width: max-content; animation: rolar 22s linear infinite; }
+  .faixa span { padding: 16px 0; font-size: 22px; white-space: nowrap; }
+  .faixa i { display: inline-block; margin: 0 22px; font-style: normal; }
+  @keyframes rolar { to { transform: translateX(-50%); } }
+
+  /* ---------- números ---------- */
+  .fatos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 72px auto 0; border-top: 1.5px solid var(--tinta); }
+  .fato { padding: 22px 22px 0 0; }
+  .fato b { display: block; font-size: 64px; color: var(--laranja); }
+  .fato span { display: block; max-width: 220px; margin-top: 6px; font-size: 16px; color: var(--cinza); }
+
+  /* ---------- serviços ---------- */
+  .secao { padding: 96px 0 0; }
+  .secao .rotulo { color: var(--laranja); }
+  .secao h2 { margin: 14px 0 12px; font-size: clamp(36px, 5vw, 64px); }
+  .secao p.intro { max-width: 600px; margin: 0 0 40px; font-size: 18px; color: var(--cinza); }
+  .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .peca { position: relative; display: flex; flex-direction: column; min-height: 260px; padding: 26px; border-radius: var(--raio); background: #fff;
+    text-decoration: none; overflow: hidden; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; box-shadow: 0 1px 0 rgb(0 0 0 / .04); }
+  .peca:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(11 12 16 / .1); }
+  .peca .topo-peca { display: flex; align-items: center; justify-content: space-between; color: var(--cinza); }
+  .peca .ic { width: 30px; height: 30px; color: var(--laranja); }
+  .peca .n { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-variation-settings: "wdth" 112; text-align: right; }
+  .peca h3 { margin: 22px 0 8px; font-size: 30px; }
+  .peca p { margin: 0; max-width: 460px; color: var(--cinza); font-size: 16px; }
+  .peca .ir { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; font-weight: 750; font-size: 15px; }
+  .peca .ir .seta { width: 18px; height: 18px; transition: transform .2s ease; }
+  .peca:hover .ir .seta { transform: translateX(5px); }
+  .peca.escura { background: var(--tinta); color: #fff; }
+  .peca.escura p, .peca.escura .topo-peca { color: var(--cinza-claro); }
+  .peca.laranja { background: var(--laranja); color: #120500; }
+  .peca.laranja p, .peca.laranja .topo-peca { color: rgb(18 5 0 / .72); }
+  .peca.laranja .ic { color: #120500; }
+  .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; }
+  .peca.com-img { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .peca.com-img > div { display: flex; flex-direction: column; }
+  .peca .mini-tv { align-self: center; padding: 7px; border-radius: 12px; background: #1a1c22; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+  .peca .mini-tv img { display: block; width: 100%; border-radius: 6px; }
+  .peca .recorte { position: absolute; right: -14px; bottom: -80px; width: 38%; max-width: 180px; transform: rotate(-7deg); transition: transform .3s ease; }
+  .peca:hover .recorte { transform: rotate(-3deg) translateY(-8px); }
+  .peca .recorte img { display: block; width: 100%; border-radius: 22px; border: 6px solid #0f1014; }
+  .peca.tem-recorte > *:not(.recorte):not(.topo-peca) { max-width: 58%; }
+  .peca.tem-recorte .topo-peca { position: relative; z-index: 1; }
+  .conversa { display: grid; gap: 8px; align-self: center; width: 100%; max-width: 330px; padding: 14px; border-radius: 18px; background: #efeae2; color: #111; font-size: 14px; }
+  .conversa .de { justify-self: start; max-width: 92%; padding: 10px 12px; border-radius: 4px 14px 14px 14px; background: #fff; box-shadow: 0 1px 1px rgb(0 0 0 / .08); }
+  .conversa .de small { display: block; margin-top: 4px; text-align: right; color: #8a8f98; font-size: 11px; }
+  .conversa .cupom { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 6px; background: #fff1e8; color: #b23b06; font-weight: 800; letter-spacing: .04em; }
+  .conversa .bts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .conversa .bts span { padding: 8px; border-radius: 10px; background: #fff; color: #0a7cff; text-align: center; font-weight: 600; box-shadow: 0 1px 1px rgb(0 0 0 / .08); }
+  .conversa .eu { justify-self: end; padding: 8px 12px; border-radius: 14px 4px 14px 14px; background: #d9fdd3; }
+
+  /* ---------- passos ---------- */
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: p; }
+  .passo { position: relative; padding: 26px 22px 24px; border-radius: var(--raio); background: #fff; counter-increment: p; }
+  .passo::before { content: "0" counter(p); display: block; font-style: italic; font-weight: 900; font-size: 56px; line-height: 1;
+    font-variation-settings: "wdth" 125; color: transparent; -webkit-text-stroke: 1.5px var(--laranja); }
+  .passo h3 { margin: 18px 0 6px; font-size: 22px; }
+  .passo p { margin: 0; color: var(--cinza); font-size: 15.5px; }
+  .passo:not(:last-child)::after { content: ""; position: absolute; top: 52px; right: -14px; width: 12px; height: 2px; background: var(--laranja); }
+
+  /* ---------- chamada final ---------- */
+  .fim { margin-top: 112px; background: var(--tinta); color: #fff; position: relative; overflow: hidden; }
+  .fim::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-18deg, transparent 0 46px, rgb(255 255 255 / .025) 46px 48px),
+    radial-gradient(ellipse at 15% 100%, rgb(255 90 31 / .28), transparent 55%); }
+  .fim .caixa { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; padding-top: 88px; padding-bottom: 88px; }
+  .fim h2 { margin: 0; font-size: clamp(40px, 6vw, 80px); max-width: 760px; }
+  .fim h2 em { color: var(--laranja); }
+  .fim p { margin: 16px 0 0; max-width: 560px; color: #c9cbd1; font-size: 18px; }
+  footer { background: var(--tinta); color: #8d8f96; border-top: 1px solid var(--linha); }
+  footer .caixa { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 26px; padding-bottom: 34px; font-size: 14px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* ---------- página de serviço ---------- */
+  .heroi.servico .caixa { padding-top: 56px; padding-bottom: 80px; }
+  .voltar { display: inline-flex; align-items: center; gap: 8px; color: #b5b7be; text-decoration: none; font-size: 15px; }
+  .voltar:hover { color: #fff; }
+  .voltar svg { width: 16px; height: 16px; transform: rotate(180deg); }
+  .heroi.servico h1 { font-size: clamp(42px, 6vw, 76px); }
+  .palco.unico { display: grid; place-items: center; min-height: 380px; }
+  .palco.unico .tv { position: relative; width: 100%; right: auto; top: auto; }
+  .palco.unico .cel { position: relative; left: auto; bottom: auto; width: 240px; transform: rotate(-4deg); }
+  .simbolo { position: relative; display: grid; place-items: center; width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 90 31 / .2), transparent 70%); }
+  .simbolo::before, .simbolo::after { content: ""; position: absolute; inset: 18px; border-radius: 50%; border: 1.5px dashed rgb(255 90 31 / .45); animation: girar 16s linear infinite; }
+  .simbolo::after { inset: 58px; border-style: solid; border-color: rgb(255 255 255 / .1); animation-duration: 0s; }
+  .simbolo .ic { width: 120px; height: 120px; color: var(--laranja); stroke-width: 1.2; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bloco { padding: 30px; border-radius: var(--raio); background: #fff; }
+  .bloco h3 { margin: 0 0 18px; font-size: 26px; }
+  .bloco.escuro { background: var(--tinta); color: #fff; }
+  ul.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  ul.lista li { position: relative; padding-left: 30px; font-size: 16.5px; }
+  ul.lista li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--laranja)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.5 2.5L13 6.3' fill='none' stroke='%23120500' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
+  table.specs { width: 100%; border-collapse: collapse; font-size: 16px; }
+  table.specs th, table.specs td { padding: 13px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--linha); }
+  table.specs tr:first-child th, table.specs tr:first-child td { border-top: 0; padding-top: 0; }
+  table.specs th { width: 38%; padding-right: 16px; color: var(--laranja); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    font-variation-settings: "wdth" 115; padding-top: 16px; }
+  table.specs tr:first-child th { padding-top: 3px; }
+  .perguntas details { border-top: 1.5px solid var(--tinta); }
+  .perguntas details:last-child { border-bottom: 1.5px solid var(--tinta); }
+  .perguntas summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; cursor: pointer; list-style: none;
+    font-size: 21px; font-weight: 750; }
+  .perguntas summary::-webkit-details-marker { display: none; }
+  .perguntas summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--tinta); color: #fff; font-size: 22px; font-weight: 500; transition: transform .2s ease; }
+  .perguntas details[open] summary::after { transform: rotate(45deg); background: var(--laranja); color: #120500; }
+  .perguntas details p { margin: 0 0 22px; max-width: 760px; color: var(--cinza); font-size: 17px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; text-decoration: none; font-weight: 650; }
+  .chips a .ic { width: 18px; height: 18px; color: var(--laranja); }
+  .chips a:hover { background: var(--tinta); color: #fff; }
+
+  /* ---------- aparecer ao rolar ---------- */
+  .js .surge { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .js .surge.visto { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .nav nav { display: none; }
+    .heroi .caixa { grid-template-columns: 1fr; padding-top: 48px; }
+    .palco { min-height: 360px; margin-top: 10px; }
+    .fatos { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+    .s4, .s5, .s6, .s7, .s8 { grid-column: span 12; }
+    .passos { grid-template-columns: 1fr 1fr; }
+    .passo::after { display: none; }
+    .duas { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .nav .btn span { display: none; }
+    .palco { min-height: 300px; }
+    .palco .cel { width: 150px; bottom: -20px; }
+    .peca.com-img { grid-template-columns: 1fr; }
+    .peca.tem-recorte > *:not(.recorte):not(.topo-peca) { max-width: 62%; }
+    .passos { grid-template-columns: 1fr; }
+    .fato b { font-size: 46px; white-space: nowrap; }
+    .simbolo { width: 230px; height: 230px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .surge { opacity: 1; transform: none; }
+  }
   @media print {
-    body { background: #fff; }
-    .topo, .destaque, .fim { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .topo { padding: 28px 20px; }
-    .card, .passo, .bloco, details { box-shadow: none; border: 1px solid #dde3ee; }
-    .grupo { break-inside: avoid; }
-    .botao { box-shadow: none; }
+    .nav, .faixa, .rastro { display: none; }
+    .heroi, .fim, .peca.escura, .peca.laranja, .bloco.escuro { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .js .surge { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
-<header class="topo curto">
-  <a class="marca" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30C8 16 18 8 32 8c-6 4-9 9-9 14 0 3 1 6 3 8-6-3-12-3-18 0z" fill="#ff8a1f"/></svg>Bumerangue</a>
-  <div class="ico-grande" aria-hidden="true">📅</div>
-  <h1>Agenda online</h1>
-  <p>O cliente marca o horário pelo link, a qualquer hora, sem ligar.</p>
-  <a class="botao" data-whats href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Quero uma demonstração</a>
+<header class="nav">
+  <div class="caixa">
+    <a class="marca" href="/"><svg class="marca-ic" viewBox="0 0 48 32" aria-hidden="true"><path d="M30 4c8 0 14 5 14 11-4-3-8-4-12-3-5 1-8 6-9 13-2-9-1-21 7-21z" fill="#ff5a1f"/><path d="M2 12h10M5 18h9M8 24h7" stroke="#ff5a1f" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>Bumerangue</a>
+    <nav><a href="/#servicos">Serviços</a><a href="/#como">Como funciona</a><a href="/#contato">Contato</a></nav>
+    <a class="btn btn-laranja" data-whats href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Falar no WhatsApp</span></a>
+  </div>
 </header>
 
-<main>
-  <a class="voltar" href="/">← Todos os serviços</a>
+<section class="heroi servico">
+  <div class="caixa">
+    <div>
+      <a class="voltar" href="/#servicos"><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Todos os serviços</a>
+      <div class="rotulo" style="margin-top:28px">Serviço 08 / 09 · Para o cliente voltar</div>
+      <h1 class="largo">Agenda online</h1>
+      <p class="sub">O cliente marca o horário pelo link, a qualquer hora, sem ligar.</p>
+      <div class="acoes">
+        <a class="btn btn-laranja" data-whats href="#contato">Quero uma demonstração<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        
+      </div>
+    </div>
+    <div class="palco unico" aria-hidden="true"><div class="simbolo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/></svg></div></div>
+  </div>
+</section>
 
-  <section class="grupo">
-    <h2>Como funciona</h2>
-    <div class="passos">
-      <div class="passo"><h3>Link na bio e no QR</h3><p>O cliente abre a agenda pelo Instagram, WhatsApp ou balcão.</p></div>
-      <div class="passo"><h3>Escolhe e marca</h3><p>Serviço, profissional e horário livre.</p></div>
-      <div class="passo"><h3>Recebe o lembrete</h3><p>No WhatsApp, antes do horário.</p></div>
-      <div class="passo"><h3>Você vê o dia</h3><p>A agenda de todo mundo no celular.</p></div>
+<main class="caixa">
+  <section class="secao">
+    <div class="rotulo">Como funciona</div>
+    <h2 class="largo">Passo a passo.</h2>
+    <div class="passos" style="margin-top:32px">
+      <div class="passo surge"><h3>Link na bio e no QR</h3><p>O cliente abre a agenda pelo Instagram, WhatsApp ou balcão.</p></div>
+      <div class="passo surge"><h3>Escolhe e marca</h3><p>Serviço, profissional e horário livre.</p></div>
+      <div class="passo surge"><h3>Recebe o lembrete</h3><p>No WhatsApp, antes do horário.</p></div>
+      <div class="passo surge"><h3>Você vê o dia</h3><p>A agenda de todo mundo no celular.</p></div>
     </div>
   </section>
 
-  <section class="grupo">
+  <section class="secao">
     <div class="duas">
-      <div class="bloco">
-        <h2 style="margin:0 0 12px;font-size:20px">O que está incluído</h2>
-        <ul class="check"><li>Página de agendamento com a cara da loja</li><li>Serviços, preços, duração e profissionais</li><li>Só mostra horários livres</li><li>Lembrete no WhatsApp</li><li>Agenda no celular do dono e dos profissionais</li></ul>
-      </div>
-      <div class="bloco">
-        <h2 style="margin:0 0 4px;font-size:20px">Especificações</h2>
-        <table class="specs"><tr><th>Para o cliente</th><td>Link no celular, sem aplicativo</td></tr><tr><th>Para a loja</th><td>Agenda no celular</td></tr><tr><th>Lembrete</th><td>WhatsApp</td></tr></table>
-      </div>
+      <div class="bloco surge"><h3 class="largo">O que está incluído</h3><ul class="lista"><li>Página de agendamento com a cara da loja</li><li>Serviços, preços, duração e profissionais</li><li>Só mostra horários livres</li><li>Lembrete no WhatsApp</li><li>Agenda no celular do dono e dos profissionais</li></ul></div>
+      <div class="bloco escuro surge"><h3 class="largo">Especificações</h3><table class="specs"><tr><th>Para o cliente</th><td>Link no celular, sem aplicativo</td></tr><tr><th>Para a loja</th><td>Agenda no celular</td></tr><tr><th>Lembrete</th><td>WhatsApp</td></tr></table></div>
     </div>
   </section>
 
-  <section class="grupo">
+  <section class="secao">
     <div class="duas">
-      <div class="bloco">
-        <h2 style="margin:0 0 12px;font-size:20px">O que a loja precisa ter</h2>
-        <ul class="check"><li>Lista de serviços com duração</li><li>Horários de cada profissional</li></ul>
-      </div>
-      <div class="bloco">
-        <h2 style="margin:0 0 12px;font-size:20px">Bom para</h2>
-        <p style="margin:0">Barbearia, salão, estética, pet shop, lava-rápido.</p>
-      </div>
+      <div class="bloco surge"><h3 class="largo">O que a loja precisa ter</h3><ul class="lista"><li>Lista de serviços com duração</li><li>Horários de cada profissional</li></ul></div>
+      <div class="bloco surge"><h3 class="largo">Bom para</h3><p style="margin:0;font-size:18px">Barbearia, salão, estética, pet shop, lava-rápido.</p></div>
     </div>
   </section>
 
-  <section class="grupo">
-    <h2>Perguntas</h2>
+  <section class="secao perguntas">
+    <div class="rotulo">Perguntas</div>
+    <h2 class="largo" style="margin-bottom:28px">O que todo mundo pergunta.</h2>
     <details><summary>E quem prefere ligar?</summary><p>Você marca na mesma agenda; o horário fica ocupado para todo mundo.</p></details>
   </section>
 
-  <section class="fim" id="contato">
-    <h2>Vamos ver o que sua loja precisa?</h2>
-    <p>Chame no WhatsApp e peça uma demonstração. Os valores dependem do que a sua loja vai usar: montamos uma proposta sob medida.</p>
-    <a class="botao" data-whats href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Falar no WhatsApp</a>
-  </section>
-
-  <section class="grupo">
-    <h2>Outros serviços</h2>
-    <p><a href="/servicos/pagina-qr/">🔗 Página da loja + QR</a> · <a href="/servicos/google-site/">🌐 Google e site</a> · <a href="/servicos/tv/">📺 Bumerangue TV</a> · <a href="/servicos/vitrine/">🛍️ Vitrine que você mesmo atualiza</a> · <a href="/servicos/wifi/">📶 Wi-Fi com cadastro</a> · <a href="/servicos/fidelidade/">⭐ Cadastro e fidelidade</a> · <a href="/servicos/whatsapp/">💬 Bumerangue: cliente de volta pelo WhatsApp</a> · <a href="/servicos/sob-medida/">🧩 Sistemas e aplicativos</a></p>
+  <section class="secao">
+    <div class="rotulo">Outros serviços</div>
+    <div class="chips" style="margin-top:18px"><a href="/servicos/pagina-qr/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Página da loja + QR</a><a href="/servicos/google-site/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Google e site</a><a href="/servicos/tv/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5v5l4-2.5z"/></svg>Bumerangue TV</a><a href="/servicos/vitrine/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Vitrine que você mesmo atualiza</a><a href="/servicos/wifi/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>Wi-Fi com cadastro</a><a href="/servicos/fidelidade/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Cadastro e fidelidade</a><a href="/servicos/whatsapp/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7l-4.2 1.2 1.2-4A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 2 2.2 4.2 4.8 4.9"/></svg>Bumerangue: cliente de volta pelo WhatsApp</a><a href="/servicos/sob-medida/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v3a2 2 0 1 0 4 0V3h4v6h-3a2 2 0 1 0 0 4h3v8h-6v-3a2 2 0 1 0-4 0v3H3v-6h3a2 2 0 1 0 0-4H3V3h6z"/></svg>Sistemas e aplicativos</a></div>
   </section>
 </main>
-<footer>Bumerangue · tecnologia para o comércio local · <a href="/">bumerangue.net.br</a></footer>
+
+<section class="fim" id="contato">
+  <div class="caixa">
+    <div>
+      <div class="rotulo" style="color:var(--laranja)">Demonstração sem compromisso</div>
+      <h2 class="largo" style="margin-top:14px">Bora acelerar <em>a sua loja?</em></h2>
+      <p>Chame no WhatsApp: a gente mostra funcionando e monta uma proposta com o que a sua loja vai usar.</p>
+    </div>
+    <a class="btn btn-laranja" data-whats href="#contato" style="font-size:18px;padding:18px 28px"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Falar no WhatsApp<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer><div class="caixa"><span>Bumerangue · tecnologia para o comércio local</span><a href="/">bumerangue.net.br</a></div></footer>
 <script>
   var WHATS = "";
   if (WHATS) document.querySelectorAll('[data-whats]').forEach(function (a) { a.href = 'https://wa.me/' + WHATS + '?text=Oi!%20Vi%20o%20site%20da%20Bumerangue%20e%20quero%20saber%20mais.'; a.target = '_blank'; a.rel = 'noopener'; });
+  
+  document.documentElement.classList.add('js');
+  var vistos = document.querySelectorAll('.surge');
+  if ('IntersectionObserver' in window) {
+    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); o.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    vistos.forEach(function (v) { o.observe(v); });
+  } else vistos.forEach(function (v) { v.classList.add('visto'); });
 </script>
 </body>
 </html>
