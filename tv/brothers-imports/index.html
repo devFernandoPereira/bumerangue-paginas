@@ -625,7 +625,7 @@
   }
 
   // Troca de fonte só no fim do vídeo: quando chega a hora, a troca fica pendente e acontece quando o vídeo atual
-  // termina (no máximo 20 min de espera, para vídeo muito longo). Parado ou sem nada tocando, troca na hora.
+  // termina (no máximo 30 min de espera, para vídeo muito longo). Parado ou sem nada tocando, troca na hora.
   let trocaPendente = 0;
   function fimDoVideo() {
     if (!trocaPendente) return false;
@@ -686,7 +686,7 @@
     try { tocando = !!(videoAtual && saida && !saida.parado()); } catch { /* player carregando */ }
     if (jaPodeTrocar !== true && tocando) {
       if (!trocaPendente) trocaPendente = Date.now();
-      if (Date.now() - trocaPendente < 20 * 60000) return;
+      if (Date.now() - trocaPendente < 30 * 60000) return;
     }
     trocaPendente = 0;
     videoAtual = chave;
@@ -887,6 +887,7 @@
     $('#video').replaceChildren(alvo);
     let embaralhado = false;
     let errosSeguidos = 0;
+    let posAnterior = -1;
     player = new YTapi.Player(alvo, {
       host: 'https://www.youtube-nocookie.com',
       width: HD ? Math.round(HD * 16 / 9) : '100%',
@@ -909,7 +910,13 @@
           p.setLoop(true);
         },
         onStateChange: (e) => {
-          if (e.data === YTapi.PlayerState.ENDED && fimDoVideo()) return;
+          // Na playlist o YouTube passa para o próximo vídeo sem avisar "terminou" (vai direto para -1/carregando).
+          // Então o fim de um vídeo é quando muda a posição na playlist: é aí que a troca de fonte pendente acontece.
+          let pos = -1;
+          try { pos = e.target.getPlaylistIndex(); } catch { /* sem playlist */ }
+          const mudouVideo = posAnterior >= 0 && pos >= 0 && pos !== posAnterior;
+          if (pos >= 0) posAnterior = pos;
+          if ((e.data === YTapi.PlayerState.ENDED || mudouVideo) && fimDoVideo()) return;
           if (e.data !== YTapi.PlayerState.PLAYING) return;
           errosSeguidos = 0;
           if (embaralhado) { cuidarDoSom(); return; }
