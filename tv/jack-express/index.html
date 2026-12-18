@@ -164,10 +164,9 @@
   #avisoSom { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 9; padding: 18px 36px; border-radius: 99px; background: #111; color: #fff; font-size: 34px; font-weight: 700; white-space: nowrap; }
   #avisoSom[hidden] { display: none; }
   .espera-som #video iframe { pointer-events: none; }
-  /* Teste de vídeo em alta (?hd=transform ou ?hd=zoom): o YouTube escolhe a qualidade pelo tamanho do player, então ele
-     nasce em 1920×1080 e é encolhido para a caixa. Ainda em teste: na caixinha, com cantos arredondados, ficou preto. */
-  #video iframe.yt-hd { width: 1920px; height: 1080px; }
-  #video iframe.yt-hd.por-transform { transform: scale(var(--esc-yt, .6167)); transform-origin: 0 0; }
+  /* Vídeo em alta: o YouTube escolhe a qualidade pelo tamanho do player, então ele nasce maior (1280×720) e é encolhido
+     para a caixa. Só sem cantos arredondados (modo leve): recortado, o vídeo ficava preto na caixinha. */
+  #video iframe.yt-hd { transform: scale(var(--esc-yt, 1)); transform-origin: 0 0; }
 
   /* ---------- modo leve (navegador de smart TV) ----------
      Numa LG, depois de um tempo, só o vídeo continuava na tela e o resto ficava preto. Aqui nada fica animando sem
@@ -261,7 +260,10 @@
   const LEVE = pedido ? pedido === '1' : CAIXINHA || /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
   const pedidoFaixa = new URLSearchParams(location.search).get('faixa');
   const FAIXA_ROLA = !LEVE || (pedidoFaixa ? pedidoFaixa === '1' : CAIXINHA);
-  const HD = new URLSearchParams(location.search).get('hd'); // teste: 'transform' ou 'zoom'
+  // Vídeo em alta: na caixinha é o padrão, em 720p (1080p esquentou o processador a 93 °C). Só funciona no modo leve:
+  // com cantos arredondados o vídeo ficava preto. ?hd=0 desliga; ?hd=720 ou ?hd=1080 forçam.
+  const pedidoHd = new URLSearchParams(location.search).get('hd');
+  const HD = pedidoHd ? Number(pedidoHd) || 0 : (CAIXINHA && LEVE ? 720 : 0);
   document.documentElement.classList.toggle('leve', LEVE);
   document.documentElement.classList.toggle('faixa-rola', FAIXA_ROLA);
 
@@ -674,8 +676,8 @@
     let errosSeguidos = 0;
     player = new YTapi.Player(alvo, {
       host: 'https://www.youtube-nocookie.com',
-      width: HD ? 1920 : '100%',
-      height: HD ? 1080 : '100%',
+      width: HD ? Math.round(HD * 16 / 9) : '100%',
+      height: HD || '100%',
       playerVars: { autoplay: 1, mute: 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, disablekb: 1 },
       events: {
         onReady: (e) => {
@@ -719,10 +721,10 @@
     });
     const quadro = HD && $('#video iframe');
     if (quadro) {
-      const esc = $('#video').clientWidth / 1920;
+      quadro.style.width = Math.round(HD * 16 / 9) + 'px';
+      quadro.style.height = HD + 'px';
+      $('#video').style.setProperty('--esc-yt', String($('#video').clientWidth / Math.round(HD * 16 / 9)));
       quadro.classList.add('yt-hd');
-      if (HD === 'zoom') quadro.style.zoom = String(esc);
-      else { $('#video').style.setProperty('--esc-yt', String(esc)); quadro.classList.add('por-transform'); }
     }
   }
   addEventListener('online', ligarVideo);
