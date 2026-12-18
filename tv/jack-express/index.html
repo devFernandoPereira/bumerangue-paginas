@@ -29,9 +29,10 @@
   .cartao { border-radius: 24px; overflow: hidden; box-shadow: 0 16px 48px rgb(0 0 0 / .35); }
 
   /* ---------- esquerda: vídeo + (QR | avisos) ---------- */
-  #esquerda { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+  #esquerda { display: flex; flex-direction: column; min-height: 0; }
+  #esquerda > * + * { margin-top: 20px; } /* margem em vez de gap: o gap no flex não existe em navegador antigo */
   #video { position: relative; width: 1184px; height: 666px; flex: none; background: #000; }
-  #video iframe, #video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #video iframe, #video video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
   /* Vídeo da loja gravado em pé (celular): no meio, com o logo e as redes nas laterais em vez de faixas pretas. */
   #video.em-pe { background: radial-gradient(circle at 50% 40%, var(--fundo), var(--fundo2)); }
   #video.em-pe video { left: 50%; width: var(--larg-pe); transform: translateX(-50%); background: #000; }
@@ -56,7 +57,7 @@
   .sem-video #qr { width: 300px; height: 360px; align-self: flex-end; }
   .sem-video #qr img { width: 260px; height: 260px; }
 
-  .aviso { position: absolute; inset: 0; display: flex; align-items: center; gap: 32px; padding: 20px 40px;
+  .aviso { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; gap: 32px; padding: 20px 40px;
     background: radial-gradient(circle at 20% 30%, rgb(255 255 255 / .16), transparent 60%), var(--fundo2);
     opacity: 0; transition: opacity .9s ease; }
   .aviso.ativa { opacity: 1; }
@@ -134,10 +135,10 @@
   #agora { flex: none; font-size: 46px; font-weight: 700; white-space: nowrap; }
 
   #noticias { position: relative; flex: 1; background: #0f172a; }
-  .noticia { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; transition: opacity .9s ease; }
+  .noticia { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; opacity: 0; transition: opacity .9s ease; }
   .noticia.ativa { opacity: 1; }
   .noticia .foto { position: relative; flex: none; height: 380px; background: #1e293b center / cover no-repeat; }
-  .noticia .foto::after { content: ""; position: absolute; inset: auto 0 0; height: 90px;
+  .noticia .foto::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 90px;
     background: linear-gradient(transparent, #0f172a); }
   .noticia .foto.sem { display: grid; place-items: center; font-size: 150px; }
   .noticia .foto.sem::after { display: none; }
@@ -174,6 +175,23 @@
   .leve .aviso .icone.relogio { filter: none; }
   .leve #barraAvisos, .leve #barraNoticias { display: none; }
   .leve #faixa .rolo { animation: none; will-change: auto; margin: 0 auto; align-items: center; }
+
+  /* Navegador antigo sem "gap" no flex (ex.: TV box com WebView 83): o script põe .sem-gap no <html> e as margens
+     abaixo fazem o mesmo espaçamento. Em navegador novo nada disto vale. */
+  .sem-gap .lateral > * + * { margin-top: 22px; }
+  .sem-gap .lateral .rede > * + *, .sem-gap #redes .rede > * + * { margin-left: 12px; }
+  .sem-gap #baixo > * + * { margin-left: 20px; }
+  .sem-gap .aviso > * + * { margin-left: 32px; }
+  .sem-gap .previsao > * + * { margin-left: 24px; }
+  .sem-gap .aviso.produto > * + * { margin-left: 0; }
+  .sem-gap .aviso.produto .info > * + * { margin-top: 2px; }
+  .sem-gap .sem-video .aviso:not(.previsao) > * + * { margin-left: 0; margin-top: 24px; }
+  .sem-gap .tela-cel > * + * { margin-top: 6px; }
+  .sem-gap .dia > * + * { margin-left: 16px; }
+  .sem-gap #direita > * + * { margin-top: 20px; }
+  .sem-gap #topo > * + * { margin-left: 20px; }
+  .sem-gap #redes > * { margin: 5px 22px 5px 0; }
+  .sem-gap .noticia .linha > * + * { margin-left: 14px; }
 </style>
 </head>
 <body>
@@ -198,6 +216,22 @@
   <div id="faixa"></div>
 </div>
 <script>
+  // Aparelhos com navegador antigo (ex.: TV box com WebView 83): substitui o que só existe em versões novas.
+  (function () {
+    var t = document.createElement('div');
+    t.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+    t.appendChild(document.createElement('div'));
+    t.appendChild(document.createElement('div'));
+    document.documentElement.appendChild(t);
+    if (t.scrollHeight !== 1) document.documentElement.classList.add('sem-gap');
+    t.remove();
+  })();
+  if (!Element.prototype.replaceChildren) {
+    Element.prototype.replaceChildren = function () {
+      while (this.firstChild) this.removeChild(this.firstChild);
+      for (var i = 0; i < arguments.length; i++) this.append(arguments[i]);
+    };
+  }
 (() => {
   'use strict';
   const FUSO = 'America/Sao_Paulo';
@@ -220,6 +254,7 @@
   const LEVE = pedido ? pedido === '1' : /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
   document.documentElement.classList.toggle('leve', LEVE);
 
+  const VITRINE = new URLSearchParams(location.search).get('vitrine') === '1';
   let cfg = null;
   let dados = {};
   let produtos = guarda.get('produtos') || []; // da planilha do lojista (se o config tiver "planilha")
@@ -242,6 +277,8 @@
   let falhasRede = 0; // buscas seguidas que falharam
   async function carregar() {
     try { cfg = await json('config.json'); guarda.set('cfg', cfg); } catch { cfg = cfg || guarda.get('cfg'); }
+    // ?vitrine=1: a TV aparece dentro do site da Bumerangue como demonstração: sempre muda e sem aviso de som.
+    if (VITRINE && cfg && cfg.video) cfg.video.som = false;
     try {
       const d = await json('dados.json');
       if (versao && d.versao && d.versao !== versao) { location.reload(); return; }
