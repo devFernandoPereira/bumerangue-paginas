@@ -207,6 +207,8 @@
   .intervalo #baixo { visibility: hidden; }
   /* Durante o intervalo a faixa de baixo para e some: rolando junto com o vídeo encolhendo, ela engasgava na caixinha. */
   .intervalo #faixa .rolo { animation-play-state: paused; visibility: hidden; }
+  /* Ao abrir a página e ao sair do intervalo a faixa já roda, mas só aparece 10 s depois: esconde o engasgo do começo. */
+  .faixa-espera #faixa .rolo { visibility: hidden; }
   .painel-intervalo { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0 !important; display: flex; flex-direction: column;
     opacity: 0; transition: opacity .6s ease .3s; pointer-events: none; color: #fff; }
   .painel-intervalo[hidden] { display: none; }
@@ -514,8 +516,15 @@
     const raiz = document.documentElement;
     if (raiz.classList.contains('intervalo')) return;
     raiz.classList.add('intervalo', classe);
-    setTimeout(() => raiz.classList.remove('intervalo', classe), segundos * 1000);
+    setTimeout(() => { raiz.classList.remove('intervalo', classe); esperarFaixa(); }, segundos * 1000);
   }
+  function esperarFaixa() {
+    const raiz = document.documentElement;
+    raiz.classList.add('faixa-espera');
+    clearTimeout(esperarFaixa.t);
+    esperarFaixa.t = setTimeout(() => raiz.classList.remove('faixa-espera'), 10000);
+  }
+  esperarFaixa();
 
   // ---------- intervalo da loja: avaliação no Google ----------
   // config.avaliacao = { "aCadaMinutos": 15, "segundos": 30 }. Usa o QR da loja (página de links, que tem o botão
