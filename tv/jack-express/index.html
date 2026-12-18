@@ -260,10 +260,9 @@
   const LEVE = pedido ? pedido === '1' : CAIXINHA || /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
   const pedidoFaixa = new URLSearchParams(location.search).get('faixa');
   const FAIXA_ROLA = !LEVE || (pedidoFaixa ? pedidoFaixa === '1' : CAIXINHA);
-  // Vídeo em alta: na caixinha é o padrão, em 720p (1080p esquentou o processador a 93 °C). Só funciona no modo leve:
-  // com cantos arredondados o vídeo ficava preto. ?hd=0 desliga; ?hd=720 ou ?hd=1080 forçam.
-  const pedidoHd = new URLSearchParams(location.search).get('hd');
-  const HD = pedidoHd ? Number(pedidoHd) || 0 : (CAIXINHA && LEVE ? 720 : 0);
+  // Vídeo em alta (?hd=720 ou ?hd=1080): fica DESLIGADO. Na caixinha, em 1080p e em 720p o processador foi a 94–95 °C
+  // e o vídeo chegou a ficar preto; com cantos arredondados fica preto sempre. Só para teste.
+  const HD = Number(new URLSearchParams(location.search).get('hd')) || 0;
   document.documentElement.classList.toggle('leve', LEVE);
   document.documentElement.classList.toggle('faixa-rola', FAIXA_ROLA);
 
