@@ -235,8 +235,9 @@
   .com-item .tx { min-width: 0; margin-left: 10px; }
   .com-item .no { font-size: 25px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .com-item .pa { font-size: 18px; line-height: 1.2; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .com-rodape { margin-top: 14px; font-size: 24px; font-weight: 700; }
+  .com-rodape { margin-top: 12px; line-height: 1.25; font-size: 24px; font-weight: 700; }
   .com-rodape b { color: #ff8a3d; }
+  .com-contatos { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -474,7 +475,10 @@
     }
     const rodape = caixa.querySelector('.com-rodape');
     rodape.append('Faça seu orçamento: ', el('b', null, 'bumerangue.net.br'));
-    if (b.whatsapp) rodape.append(' · WhatsApp ', el('b', null, String(b.whatsapp).replace(/^\+55\s*/, '')));
+    const contatos = el('div', 'com-contatos');
+    if (b.whatsapp) contatos.append('WhatsApp ', el('b', null, String(b.whatsapp).replace(/^\+55\s*/, '')));
+    if (b.instagram) contatos.append(b.whatsapp ? ' · Instagram ' : 'Instagram ', el('b', null, '@' + b.instagram));
+    if (contatos.childNodes.length) rodape.append(contatos);
     caixa.hidden = false;
     const raiz = document.documentElement;
     const mostrar = () => {
