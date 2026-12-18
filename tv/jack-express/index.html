@@ -164,6 +164,9 @@
   #avisoSom { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 9; padding: 18px 36px; border-radius: 99px; background: #111; color: #fff; font-size: 34px; font-weight: 700; white-space: nowrap; }
   #avisoSom[hidden] { display: none; }
   .espera-som #video iframe { pointer-events: none; }
+  /* O YouTube escolhe a qualidade pelo tamanho do player: em 1184×666 ele mandava 360p/480p e a imagem ficava feia.
+     O player é criado em 1920×1080 (o YouTube manda 1080p) e encolhido para caber na caixa. */
+  #video iframe.yt-hd { width: 1920px; height: 1080px; transform: scale(var(--esc-yt, .6167)); transform-origin: 0 0; }
 
   /* ---------- modo leve (navegador de smart TV) ----------
      Numa LG, depois de um tempo, só o vídeo continuava na tela e o resto ficava preto. Aqui nada fica animando sem
@@ -663,8 +666,8 @@
     let errosSeguidos = 0;
     player = new YTapi.Player(alvo, {
       host: 'https://www.youtube-nocookie.com',
-      width: '100%',
-      height: '100%',
+      width: LEVE ? '100%' : 1920,
+      height: LEVE ? '100%' : 1080,
       playerVars: { autoplay: 1, mute: 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, disablekb: 1 },
       events: {
         onReady: (e) => {
@@ -706,6 +709,12 @@
         },
       },
     });
+    if (!LEVE) {
+      const caixa = $('#video');
+      caixa.style.setProperty('--esc-yt', String(caixa.clientWidth / 1920));
+      const quadro = caixa.querySelector('iframe');
+      if (quadro) quadro.classList.add('yt-hd');
+    }
   }
   addEventListener('online', ligarVideo);
   addEventListener('offline', ligarVideo);
