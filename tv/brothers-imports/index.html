@@ -205,6 +205,7 @@
   #video { transform-origin: 0 0; transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
   .intervalo #video { transform: scale(.48649); z-index: 2; }
   .intervalo #baixo { visibility: hidden; }
+  .descanso #palco { display: none; }
   /* Durante o intervalo a faixa de baixo para e some: rolando junto com o vídeo encolhendo, ela engasgava na caixinha. */
   .intervalo #faixa .rolo { animation-play-state: paused; visibility: hidden; }
   /* Ao abrir a página e ao sair do intervalo a faixa já roda, mas só aparece 10 s depois: esconde o engasgo do começo. */
@@ -514,7 +515,7 @@
   // Um intervalo por vez: o vídeo encolhe (classe "intervalo") e aparece o painel da vez.
   function abrirIntervalo(classe, segundos) {
     const raiz = document.documentElement;
-    if (raiz.classList.contains('intervalo')) return;
+    if (raiz.classList.contains('intervalo') || raiz.classList.contains('descanso')) return;
     raiz.classList.add('intervalo', classe);
     setTimeout(() => { raiz.classList.remove('intervalo', classe); esperarFaixa(); }, segundos * 1000);
   }
@@ -623,7 +624,38 @@
     $('#video').classList.remove('em-pe');
   }
 
-  function ligarVideo() {
+  // Troca de fonte só no fim do vídeo: quando chega a hora, a troca fica pendente e acontece quando o vídeo atual
+  // termina (no máximo 20 min de espera, para vídeo muito longo). Parado ou sem nada tocando, troca na hora.
+  let trocaPendente = 0;
+  function fimDoVideo() {
+    if (!trocaPendente) return false;
+    trocaPendente = 0;
+    ligarVideo(true);
+    return true;
+  }
+  // Descanso: fora do horário em que a TV fica ligada (config.telaLigada = { "de": 6, "ate": 24 }, com 15 min de folga
+  // antes e depois) o vídeo para e a tela fica preta. É o horário de quem liga e desliga a TV no controle (chega antes
+  // de abrir e sai depois de fechar), não o horário comercial que aparece para o cliente (horarioFuncionamento).
+  // A caixinha fica na tomada: assim ela não passa a noite tocando vídeo à toa, esquentando e gastando internet.
+  // "ate": 24 = meia-noite. Sem "telaLigada", não descansa. ?descanso=0 desliga (para testes).
+  function lojaFechada() {
+    const t = cfg && cfg.telaLigada;
+    const h = t && { abre: t.de, fecha: t.ate };
+    if (!h || !(h.fecha > h.abre) || new URLSearchParams(location.search).get('descanso') === '0') return false;
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':');
+    const m = Number(p[0]) * 60 + Number(p[1]);
+    const abre = h.abre * 60 - 15;
+    const fecha = h.fecha * 60 + 15;
+    const aberta = (m >= abre && m < fecha) || m < fecha - 1440 || m >= abre + 1440;
+    return !aberta;
+  }
+  function ligarVideo(jaPodeTrocar) {
+    const raiz = document.documentElement;
+    if (lojaFechada()) {
+      if (!raiz.classList.contains('descanso')) { raiz.classList.add('descanso'); videoAtual = ''; trocaPendente = 0; pararVideo(); }
+      return;
+    }
+    if (raiz.classList.contains('descanso')) { raiz.classList.remove('descanso'); videoAtual = ''; }
     const v = (cfg && cfg.video) || {};
     // Sem internet de verdade: duas buscas falharam e o vídeo também parou (nem toda TV avisa que a rede caiu).
     const online = navigator.onLine !== false && !(falhasRede >= 2 && Date.now() - andouEm > 30000);
@@ -649,7 +681,14 @@
     for (const x of fontes) { if (pos < duracao(x)) { f = x; break; } pos -= duracao(x); }
     if (forcada >= 1 && forcada <= fontes.length) f = fontes[forcada - 1];
     const chave = JSON.stringify(f);
-    if (chave === videoAtual) return;
+    if (chave === videoAtual) { trocaPendente = 0; return; }
+    let tocando = false;
+    try { tocando = !!(videoAtual && saida && !saida.parado()); } catch { /* player carregando */ }
+    if (jaPodeTrocar !== true && tocando) {
+      if (!trocaPendente) trocaPendente = Date.now();
+      if (Date.now() - trocaPendente < 20 * 60000) return;
+    }
+    trocaPendente = 0;
     videoAtual = chave;
     andouEm = Date.now();
     pararVideo();
@@ -803,7 +842,7 @@
     vid.playsInline = true;
     let i = 0;
     const tocar = () => { vid.src = lista[i++ % lista.length]; vid.play().catch(() => {}); };
-    vid.addEventListener('ended', tocar);
+    vid.addEventListener('ended', () => { if (!fimDoVideo()) tocar(); });
     vid.addEventListener('playing', cuidarDoSom);
     saida = {
       ligar() { vid.muted = false; if (vid.paused) vid.play().catch(() => {}); },
@@ -870,6 +909,7 @@
           p.setLoop(true);
         },
         onStateChange: (e) => {
+          if (e.data === YTapi.PlayerState.ENDED && fimDoVideo()) return;
           if (e.data !== YTapi.PlayerState.PLAYING) return;
           errosSeguidos = 0;
           if (embaralhado) { cuidarDoSom(); return; }
@@ -1244,7 +1284,8 @@
     const minutos = (cfg && cfg.recarregarMinutos) || 60;
     setInterval(() => {
       const ligada = Date.now() - inicio;
-      if (LEVE ? ligada > minutos * 60000 : horaLocal() === 4 && ligada > 2 * 3600e3) recarregar();
+      // A caixinha aguenta o dia todo: recarrega só de madrugada, como os outros (de hora em hora cortava o vídeo).
+      if (LEVE && !CAIXINHA ? ligada > minutos * 60000 : horaLocal() === 4 && ligada > 2 * 3600e3) recarregar();
     }, 60 * 1000);
     buscarDireto();
     setInterval(buscarDireto, 20 * 60 * 1000);

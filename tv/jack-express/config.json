@@ -16,6 +16,10 @@
     "abre": 7,
     "fecha": 22
   },
+  "telaLigada": {
+    "de": 6,
+    "ate": 24
+  },
   "qr": {
     "imagem": "../../jack-express/qr.svg",
     "texto": "WhatsApp, Instagram e como chegar"
