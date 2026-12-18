@@ -473,6 +473,10 @@
       "emoji": "🌧️"
     }
   ],
+  "avaliacao": {
+    "aCadaMinutos": 10,
+    "segundos": 30
+  },
   "bumerangue": {
     "aCadaMinutos": 15,
     "segundos": 40,
