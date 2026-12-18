@@ -205,6 +205,8 @@
   #video { transform-origin: 0 0; transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
   .intervalo #video { transform: scale(.48649); z-index: 2; }
   .intervalo #baixo { visibility: hidden; }
+  /* Durante o intervalo a faixa de baixo para e some: rolando junto com o vídeo encolhendo, ela engasgava na caixinha. */
+  .intervalo #faixa .rolo { animation-play-state: paused; visibility: hidden; }
   .painel-intervalo { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0 !important; display: flex; flex-direction: column;
     opacity: 0; transition: opacity .6s ease .3s; pointer-events: none; color: #fff; }
   .painel-intervalo[hidden] { display: none; }
