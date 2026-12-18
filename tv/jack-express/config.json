@@ -398,7 +398,53 @@
         "emoji": "💻"
       }
     ],
-    "palavrasBloqueadas": []
+    "palavrasBloqueadas": [],
+    "fotosAssunto": {
+      "Região": [
+        {
+          "arquivo": "fotos-assunto/regiao-cabreuva-1.jpg",
+          "credito": "Foto ilustrativa: Diogo Moreira - Governo do Estado de SP / Wikimedia Commons (CC BY 2.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-cabreuva-2.jpg",
+          "credito": "Foto ilustrativa: Danilo Biazin Cabreuva / Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-cabreuva-3.jpg",
+          "credito": "Foto ilustrativa: Danilo Biazin Cabreuva / Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-rio.jpg",
+          "credito": "Foto ilustrativa: CabreuvaSP / Wikimedia Commons (CC BY 3.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-sorocaba.jpg",
+          "credito": "Foto ilustrativa: Marcos Nozella / Wikimedia Commons (CC BY 2.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-jundiai.jpg",
+          "credito": "Foto ilustrativa: DeadField / Wikimedia Commons (CC BY-SA 3.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-salto.jpg",
+          "credito": "Foto ilustrativa: enioprado / Wikimedia Commons (CC BY-SA 3.0)"
+        }
+      ],
+      "Tecnologia": [
+        {
+          "arquivo": "fotos-assunto/tec-1.jpg",
+          "credito": "Foto ilustrativa: Dennis Cortés / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/tec-2.jpg",
+          "credito": "Foto ilustrativa: Pixel.la / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/tec-3.jpg",
+          "credito": "Foto ilustrativa: autor desconhecido / Wikimedia Commons (CC0)"
+        }
+      ]
+    }
   },
   "recados": [
     "Aberto todos os dias, das 7h às 22h",
