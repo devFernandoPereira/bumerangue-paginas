@@ -164,6 +164,10 @@
   #avisoSom { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 9; padding: 18px 36px; border-radius: 99px; background: #111; color: #fff; font-size: 34px; font-weight: 700; white-space: nowrap; }
   #avisoSom[hidden] { display: none; }
   .espera-som #video iframe { pointer-events: none; }
+  /* Teste de vídeo em alta (?hd=transform ou ?hd=zoom): o YouTube escolhe a qualidade pelo tamanho do player, então ele
+     nasce em 1920×1080 e é encolhido para a caixa. Ainda em teste: na caixinha, com cantos arredondados, ficou preto. */
+  #video iframe.yt-hd { width: 1920px; height: 1080px; }
+  #video iframe.yt-hd.por-transform { transform: scale(var(--esc-yt, .6167)); transform-origin: 0 0; }
 
   /* ---------- modo leve (navegador de smart TV) ----------
      Numa LG, depois de um tempo, só o vídeo continuava na tela e o resto ficava preto. Aqui nada fica animando sem
@@ -174,7 +178,7 @@
   .leve .aviso .icone, .leve .celular { box-shadow: none; }
   .leve .aviso .icone.relogio { filter: none; }
   .leve #barraAvisos, .leve #barraNoticias { display: none; }
-  .leve #faixa .rolo { animation: none; will-change: auto; margin: 0 auto; align-items: center; }
+  .leve:not(.faixa-rola) #faixa .rolo { animation: none; will-change: auto; margin: 0 auto; align-items: center; }
 
   /* Navegador antigo sem "gap" no flex (ex.: TV box com WebView 83): o script põe .sem-gap no <html> e as margens
      abaixo fazem o mesmo espaçamento. Em navegador novo nada disto vale. */
@@ -251,8 +255,15 @@
 
   // Modo leve: liga sozinho em smart TV (LG, Samsung...). Para testar no PC: ?leve=1. Para desligar na TV: ?leve=0.
   const pedido = new URLSearchParams(location.search).get('leve');
-  const LEVE = pedido ? pedido === '1' : /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
+  // A caixinha (Aquário STV-3000) também vai no modo leve: sem ele o processador passa de 90 °C. Nela a faixa de
+  // baixo continua rolando (é só ela que se mexe). ?faixa=1 / ?faixa=0 força.
+  const CAIXINHA = /STV-3000/i.test(navigator.userAgent);
+  const LEVE = pedido ? pedido === '1' : CAIXINHA || /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
+  const pedidoFaixa = new URLSearchParams(location.search).get('faixa');
+  const FAIXA_ROLA = !LEVE || (pedidoFaixa ? pedidoFaixa === '1' : CAIXINHA);
+  const HD = new URLSearchParams(location.search).get('hd'); // teste: 'transform' ou 'zoom'
   document.documentElement.classList.toggle('leve', LEVE);
+  document.documentElement.classList.toggle('faixa-rola', FAIXA_ROLA);
 
   const VITRINE = new URLSearchParams(location.search).get('vitrine') === '1';
   let cfg = null;
@@ -663,8 +674,8 @@
     let errosSeguidos = 0;
     player = new YTapi.Player(alvo, {
       host: 'https://www.youtube-nocookie.com',
-      width: '100%',
-      height: '100%',
+      width: HD ? 1920 : '100%',
+      height: HD ? 1080 : '100%',
       playerVars: { autoplay: 1, mute: 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, disablekb: 1 },
       events: {
         onReady: (e) => {
@@ -706,6 +717,13 @@
         },
       },
     });
+    const quadro = HD && $('#video iframe');
+    if (quadro) {
+      const esc = $('#video').clientWidth / 1920;
+      quadro.classList.add('yt-hd');
+      if (HD === 'zoom') quadro.style.zoom = String(esc);
+      else { $('#video').style.setProperty('--esc-yt', String(esc)); quadro.classList.add('por-transform'); }
+    }
   }
   addEventListener('online', ligarVideo);
   addEventListener('offline', ligarVideo);
@@ -772,7 +790,7 @@
     faixa.replaceChildren();
     clearInterval(trocaFaixa);
     if (!itens.length) return;
-    if (LEVE) {
+    if (!FAIXA_ROLA) {
       // Sem rolagem: mostra dois recados parados e troca a cada 10 segundos.
       let i = 0;
       const mostrar = () => {
