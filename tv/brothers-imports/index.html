@@ -200,16 +200,50 @@
      De tempos em tempos (config.bumerangue.aCadaMinutos) o vídeo encolhe para o canto, sem parar, e entra a nossa
      propaganda: chamada, serviços e QR do site. Depois de alguns segundos tudo volta ao normal. */
   #esquerda { position: relative; }
-  #video { transition: width .8s ease, height .8s ease; }
-  .comercial #video { width: 576px; height: 324px; z-index: 2; }
-  .comercial #baixo { visibility: hidden; }
-  .comercial #video.em-pe video { left: 0; width: 100%; transform: none; object-fit: contain; }
-  .comercial .lateral { display: none; }
-  #comercial { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0 !important; display: flex; flex-direction: column;
+  /* O vídeo encolhe por escala (transform), sem mudar de tamanho: o mesmo vídeo continua tocando, sem recarregar nem
+     piscar preto (mudar largura/altura recriava a imagem do vídeo na caixinha). 1184 × 0,48649 = 576 px. */
+  #video { transform-origin: 0 0; transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
+  .intervalo #video { transform: scale(.48649); z-index: 2; }
+  .intervalo #baixo { visibility: hidden; }
+  /* Durante o intervalo a faixa de baixo para e some: rolando junto com o vídeo encolhendo, ela engasgava na caixinha. */
+  .intervalo #faixa .rolo { animation-play-state: paused; visibility: hidden; }
+  /* Ao abrir a página e ao sair do intervalo a faixa já roda, mas só aparece 10 s depois: esconde o engasgo do começo. */
+  .faixa-espera #faixa .rolo { visibility: hidden; }
+  .painel-intervalo { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0 !important; display: flex; flex-direction: column;
     opacity: 0; transition: opacity .6s ease .3s; pointer-events: none; color: #fff; }
-  #comercial[hidden] { display: none; }
-  .comercial #comercial { opacity: 1; }
-  .leve #video, .leve #comercial { transition: none; }
+  .painel-intervalo[hidden] { display: none; }
+  .comercial #comercial, .avaliando #avaliacao { opacity: 1; }
+  .leve .painel-intervalo { transition: none; }
+
+  /* Intervalo da própria loja: pede avaliação no Google com o QR da loja (config.avaliacao). Sem prêmio em troca:
+     o Google proíbe avaliação com recompensa. */
+  /* Cara de Google: cartão branco arredondado, as quatro cores e o vídeo encaixado no canto com borda branca. */
+  .avaliando #video { border-radius: 36px 24px 24px 24px; }
+  .leve.avaliando #video { border-radius: 0; } /* recortado, o vídeo fica preto na caixinha */
+  .av-cartao { position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 36px; background: #fff; color: #202124;
+    box-shadow: 0 20px 60px rgb(0 0 0 / .35); overflow: hidden; }
+  .av-cartao::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+    background: linear-gradient(90deg, #4285f4 0 25%, #ea4335 25% 50%, #fbbc05 50% 75%, #34a853 75%); }
+  .av-topo { position: absolute; top: 34px; left: 624px; right: 40px; }
+  .av-loja { display: flex; align-items: center; font-size: 28px; font-weight: 700; color: #5f6368; }
+  .av-loja img { width: 56px; height: 56px; margin-right: 14px; border-radius: 50%; object-fit: contain; background: #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / .18); }
+  .av-chamada { margin-top: 18px; font-size: 62px; font-weight: 800; line-height: 1.02; color: #202124; white-space: nowrap; }
+  .av-google { margin-top: 14px; font-size: 38px; font-weight: 500; color: #3c4043; white-space: nowrap; }
+  .av-google b { font-weight: 800; letter-spacing: -.5px; }
+  .gb { color: #4285f4; } .gr { color: #ea4335; } .gy { color: #fbbc05; } .gg { color: #34a853; }
+  .av-meio { position: absolute; top: 372px; left: 40px; right: 40px; bottom: 92px; display: flex; align-items: center; }
+  .av-anel { flex: none; width: 440px; height: 440px; padding: 14px; border-radius: 44px;
+    background: conic-gradient(#4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0); }
+  .av-anel div { width: 100%; height: 100%; border-radius: 32px; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .av-anel img { width: 360px; height: 360px; }
+  .av-dir { flex: 1; min-width: 0; margin-left: 48px; }
+  .av-estrelas { font-size: 104px; line-height: 1; color: #fbbc05; letter-spacing: 6px; }
+  .av-passo { display: flex; align-items: center; margin-top: 26px; font-size: 34px; white-space: nowrap; font-weight: 600; line-height: 1.15; color: #202124; }
+  .av-passo .n { flex: none; width: 54px; height: 54px; margin-right: 20px; border-radius: 50%; color: #fff;
+    font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .av-passo:nth-child(2) .n { background: #4285f4; } .av-passo:nth-child(3) .n { background: #ea4335; } .av-passo:nth-child(4) .n { background: #34a853; }
+  .av-obrigado { position: absolute; left: 40px; right: 40px; bottom: 36px; text-align: center; font-size: 28px; color: #5f6368; }
   .com-topo { flex: none; height: 324px; display: flex; }
   .com-espaco { flex: none; width: 576px; display: flex; align-items: center; justify-content: center; }
   .com-espaco img { width: 240px; height: 240px; }
@@ -249,7 +283,7 @@
       <div id="qr" class="cartao" hidden><img alt="QR code"><div></div></div>
       <div id="avisos" class="cartao"><div id="barraAvisos"></div></div>
     </div>
-    <div id="comercial" hidden>
+    <div id="comercial" class="painel-intervalo" hidden>
       <div class="com-topo">
         <div class="com-espaco"><img src="../../img/logo.png" alt=""></div>
         <div class="com-titulo cartao">
@@ -261,6 +295,25 @@
       <div class="com-baixo">
         <div class="com-qr cartao"><img alt="QR code do site da Bumerangue"><div class="com-aponte">📷 Aponte a câmera do celular</div><div class="com-site">bumerangue.net.br</div></div>
         <div class="com-servicos cartao"><div class="com-tit">Tecnologia para o comércio</div><div class="com-lista"></div><div class="com-rodape"></div></div>
+      </div>
+    </div>
+    <div id="avaliacao" class="painel-intervalo" hidden>
+      <div class="av-cartao">
+        <div class="av-topo">
+          <div class="av-loja"><img class="av-logo" alt=""><span class="av-nome"></span></div>
+          <div class="av-chamada">Está gostando?</div>
+          <div class="av-google">Avalie a gente no <b><span class="gb">G</span><span class="gr">o</span><span class="gy">o</span><span class="gb">g</span><span class="gg">l</span><span class="gr">e</span></b></div>
+        </div>
+        <div class="av-meio">
+          <div class="av-anel"><div><img class="av-qr" alt="QR code"></div></div>
+          <div class="av-dir">
+            <div class="av-estrelas">★★★★★</div>
+            <div class="av-passo"><span class="n">1</span>Aponte a câmera para o QR</div>
+            <div class="av-passo"><span class="n">2</span>Toque em ⭐ Avaliar no Google</div>
+            <div class="av-passo"><span class="n">3</span>Dê as estrelas e conte como foi</div>
+          </div>
+        </div>
+        <div class="av-obrigado"></div>
       </div>
     </div>
   </div>
@@ -455,6 +508,41 @@
     }
     mostrarRedes();
     prepararIntervalo();
+    prepararAvaliacao();
+  }
+
+  // Um intervalo por vez: o vídeo encolhe (classe "intervalo") e aparece o painel da vez.
+  function abrirIntervalo(classe, segundos) {
+    const raiz = document.documentElement;
+    if (raiz.classList.contains('intervalo')) return;
+    raiz.classList.add('intervalo', classe);
+    setTimeout(() => { raiz.classList.remove('intervalo', classe); esperarFaixa(); }, segundos * 1000);
+  }
+  function esperarFaixa() {
+    const raiz = document.documentElement;
+    raiz.classList.add('faixa-espera');
+    clearTimeout(esperarFaixa.t);
+    esperarFaixa.t = setTimeout(() => raiz.classList.remove('faixa-espera'), 10000);
+  }
+  esperarFaixa();
+
+  // ---------- intervalo da loja: avaliação no Google ----------
+  // config.avaliacao = { "aCadaMinutos": 15, "segundos": 30 }. Usa o QR da loja (página de links, que tem o botão
+  // "Avaliar no Google"). Entra no meio do caminho entre dois intervalos Bumerangue. ?avaliacao=1 mostra na hora.
+  function prepararAvaliacao() {
+    const a = cfg.avaliacao;
+    if (!a || !cfg.qr || !cfg.qr.imagem) return;
+    const caixa = $('#avaliacao');
+    for (const img of caixa.querySelectorAll('.av-logo')) { if (cfg.logo) img.src = cfg.logo; else img.remove(); }
+    caixa.querySelector('.av-nome').textContent = cfg.nome;
+    caixa.querySelector('.av-qr').src = cfg.qr.imagem;
+    caixa.querySelector('.av-obrigado').textContent = `Leva menos de 1 minuto. Obrigado por ajudar a ${cfg.nome}! 💙`;
+    caixa.hidden = false;
+    const ms = Math.max(3, a.aCadaMinutos || 15) * 60000;
+    const mostrar = () => abrirIntervalo('avaliando', a.segundos || 30);
+    const teste = Number(new URLSearchParams(location.search).get('avaliacao'));
+    if (teste) setTimeout(mostrar, teste > 1 ? teste * 1000 : 0); // ?avaliacao=1 na hora; ?avaliacao=20 daqui a 20 s
+    setTimeout(() => { mostrar(); setInterval(mostrar, ms); }, ms / 2);
   }
 
   // ---------- intervalo Bumerangue ----------
@@ -480,12 +568,9 @@
     if (b.instagram) contatos.append(b.whatsapp ? ' · Instagram ' : 'Instagram ', el('b', null, '@' + b.instagram));
     if (contatos.childNodes.length) rodape.append(contatos);
     caixa.hidden = false;
-    const raiz = document.documentElement;
-    const mostrar = () => {
-      raiz.classList.add('comercial');
-      setTimeout(() => raiz.classList.remove('comercial'), (b.segundos || 40) * 1000);
-    };
-    if (new URLSearchParams(location.search).get('comercial') === '1') mostrar();
+    const mostrar = () => abrirIntervalo('comercial', b.segundos || 40);
+    const teste = Number(new URLSearchParams(location.search).get('comercial'));
+    if (teste) setTimeout(mostrar, teste > 1 ? teste * 1000 : 0); // ?comercial=1 na hora; ?comercial=20 daqui a 20 s
     setInterval(mostrar, Math.max(3, b.aCadaMinutos || 15) * 60000);
   }
 
