@@ -164,6 +164,9 @@
   #avisoSom { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 9; padding: 18px 36px; border-radius: 99px; background: #111; color: #fff; font-size: 34px; font-weight: 700; white-space: nowrap; }
   #avisoSom[hidden] { display: none; }
   .espera-som #video iframe { pointer-events: none; }
+  /* Vídeo em alta: o YouTube escolhe a qualidade pelo tamanho do player, então ele nasce maior (1280×720) e é encolhido
+     para a caixa. Só sem cantos arredondados (modo leve): recortado, o vídeo ficava preto na caixinha. */
+  #video iframe.yt-hd { transform: scale(var(--esc-yt, 1)); transform-origin: 0 0; }
 
   /* ---------- modo leve (navegador de smart TV) ----------
      Numa LG, depois de um tempo, só o vídeo continuava na tela e o resto ficava preto. Aqui nada fica animando sem
@@ -174,7 +177,7 @@
   .leve .aviso .icone, .leve .celular { box-shadow: none; }
   .leve .aviso .icone.relogio { filter: none; }
   .leve #barraAvisos, .leve #barraNoticias { display: none; }
-  .leve #faixa .rolo { animation: none; will-change: auto; margin: 0 auto; align-items: center; }
+  .leve:not(.faixa-rola) #faixa .rolo { animation: none; will-change: auto; margin: 0 auto; align-items: center; }
 
   /* Navegador antigo sem "gap" no flex (ex.: TV box com WebView 83): o script põe .sem-gap no <html> e as margens
      abaixo fazem o mesmo espaçamento. Em navegador novo nada disto vale. */
@@ -192,6 +195,48 @@
   .sem-gap #topo > * + * { margin-left: 20px; }
   .sem-gap #redes > * { margin: 5px 22px 5px 0; }
   .sem-gap .noticia .linha > * + * { margin-left: 14px; }
+
+  /* ---------- intervalo Bumerangue ----------
+     De tempos em tempos (config.bumerangue.aCadaMinutos) o vídeo encolhe para o canto, sem parar, e entra a nossa
+     propaganda: chamada, serviços e QR do site. Depois de alguns segundos tudo volta ao normal. */
+  #esquerda { position: relative; }
+  #video { transition: width .8s ease, height .8s ease; }
+  .comercial #video { width: 576px; height: 324px; z-index: 2; }
+  .comercial #baixo { visibility: hidden; }
+  .comercial #video.em-pe video { left: 0; width: 100%; transform: none; object-fit: contain; }
+  .comercial .lateral { display: none; }
+  #comercial { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0 !important; display: flex; flex-direction: column;
+    opacity: 0; transition: opacity .6s ease .3s; pointer-events: none; color: #fff; }
+  #comercial[hidden] { display: none; }
+  .comercial #comercial { opacity: 1; }
+  .leve #video, .leve #comercial { transition: none; }
+  .com-topo { flex: none; height: 324px; display: flex; }
+  .com-espaco { flex: none; width: 576px; display: flex; align-items: center; justify-content: center; }
+  .com-espaco img { width: 240px; height: 240px; }
+  .com-titulo { flex: 1; margin-left: 32px; padding: 30px 40px; display: flex; flex-direction: column; justify-content: center;
+    background: #111827; border-left: 10px solid #ff6b1a; }
+  .com-marca { display: flex; align-items: center; font-size: 30px; font-weight: 800; color: #ff8a3d; letter-spacing: .5px; }
+  .com-marca img { width: 52px; height: 52px; margin-right: 12px; }
+  .com-chamada { margin-top: 14px; font-size: 56px; white-space: nowrap; font-weight: 900; line-height: 1.02; }
+  .com-sub { margin-top: 12px; font-size: 30px; line-height: 1.2; opacity: .9; }
+  .com-baixo { flex: 1; min-height: 0; margin-top: 24px; display: flex; }
+  .com-qr { flex: none; width: 300px; padding: 22px 20px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; background: #fff; color: #111827; text-align: center; }
+  .com-qr img { display: block; width: 250px; height: 250px; }
+  .com-aponte { margin-top: 14px; font-size: 25px; font-weight: 800; line-height: 1.15; }
+  .com-site { margin-top: 8px; font-size: 25px; font-weight: 800; color: #e8590c; }
+  .com-servicos { flex: 1; min-width: 0; margin-left: 24px; padding: 24px 30px; display: flex; flex-direction: column; background: #111827; }
+  .com-tit { font-size: 26px; font-weight: 800; color: #ff8a3d; text-transform: uppercase; letter-spacing: 1px; }
+  .com-lista { flex: 1; min-height: 0; margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr;
+    column-gap: 18px; row-gap: 10px; }
+  .com-item { display: flex; align-items: center; min-width: 0; padding: 6px 12px; border-radius: 12px; background: rgb(255 255 255 / .06); }
+  .com-item.esta { background: rgb(255 107 26 / .22); box-shadow: inset 0 0 0 2px #ff6b1a; }
+  .com-item .ic { flex: none; width: 46px; font-size: 34px; text-align: center; }
+  .com-item .tx { min-width: 0; margin-left: 10px; }
+  .com-item .no { font-size: 25px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .com-item .pa { font-size: 18px; line-height: 1.2; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .com-rodape { margin-top: 14px; font-size: 24px; font-weight: 700; }
+  .com-rodape b { color: #ff8a3d; }
 </style>
 </head>
 <body>
@@ -202,6 +247,20 @@
     <div id="baixo">
       <div id="qr" class="cartao" hidden><img alt="QR code"><div></div></div>
       <div id="avisos" class="cartao"><div id="barraAvisos"></div></div>
+    </div>
+    <div id="comercial" hidden>
+      <div class="com-topo">
+        <div class="com-espaco"><img src="../../img/logo.png" alt=""></div>
+        <div class="com-titulo cartao">
+          <div class="com-marca"><img src="../../img/logo.png" alt="">Bumerangue</div>
+          <div class="com-chamada">Gostou desta TV?</div>
+          <div class="com-sub">A sua loja também pode ter uma. E tem muito mais:</div>
+        </div>
+      </div>
+      <div class="com-baixo">
+        <div class="com-qr cartao"><img alt="QR code do site da Bumerangue"><div class="com-aponte">📷 Aponte a câmera do celular</div><div class="com-site">bumerangue.net.br</div></div>
+        <div class="com-servicos cartao"><div class="com-tit">Tecnologia para o comércio</div><div class="com-lista"></div><div class="com-rodape"></div></div>
+      </div>
     </div>
   </div>
   <div id="direita">
@@ -251,8 +310,17 @@
 
   // Modo leve: liga sozinho em smart TV (LG, Samsung...). Para testar no PC: ?leve=1. Para desligar na TV: ?leve=0.
   const pedido = new URLSearchParams(location.search).get('leve');
-  const LEVE = pedido ? pedido === '1' : /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
+  // A caixinha (Aquário STV-3000) também vai no modo leve: sem ele o processador passa de 90 °C. Nela a faixa de
+  // baixo continua rolando (é só ela que se mexe). ?faixa=1 / ?faixa=0 força.
+  const CAIXINHA = /STV-3000/i.test(navigator.userAgent);
+  const LEVE = pedido ? pedido === '1' : CAIXINHA || /Web0S|webOS|Tizen|SMART-?TV/i.test(navigator.userAgent);
+  const pedidoFaixa = new URLSearchParams(location.search).get('faixa');
+  const FAIXA_ROLA = !LEVE || (pedidoFaixa ? pedidoFaixa === '1' : CAIXINHA);
+  // Vídeo em alta (?hd=720 ou ?hd=1080): fica DESLIGADO. Na caixinha, em 1080p e em 720p o processador foi a 94–95 °C
+  // e o vídeo chegou a ficar preto; com cantos arredondados fica preto sempre. Só para teste.
+  const HD = Number(new URLSearchParams(location.search).get('hd')) || 0;
   document.documentElement.classList.toggle('leve', LEVE);
+  document.documentElement.classList.toggle('faixa-rola', FAIXA_ROLA);
 
   const VITRINE = new URLSearchParams(location.search).get('vitrine') === '1';
   let cfg = null;
@@ -385,6 +453,36 @@
       $('#qr').hidden = false;
     }
     mostrarRedes();
+    prepararIntervalo();
+  }
+
+  // ---------- intervalo Bumerangue ----------
+  // config.bumerangue = { aCadaMinutos, segundos, qr, whatsapp, servicos: [{ id, icone, nome, para }] } (montado pelo
+  // npm run tv a partir do site). ?comercial=1 mostra na hora, para testar.
+  function prepararIntervalo() {
+    const b = cfg.bumerangue;
+    if (!b || !Array.isArray(b.servicos)) return;
+    const caixa = $('#comercial');
+    caixa.querySelector('.com-qr img').src = b.qr;
+    const lista = caixa.querySelector('.com-lista');
+    for (const sv of b.servicos.slice(0, 10)) {
+      const item = el('div', 'com-item' + (sv.id === 'tv' ? ' esta' : ''));
+      const tx = el('div', 'tx');
+      tx.append(el('div', 'no', sv.nome), el('div', 'pa', sv.id === 'tv' ? 'Esta que você está vendo!' : sv.para));
+      item.append(el('div', 'ic', sv.icone), tx);
+      lista.append(item);
+    }
+    const rodape = caixa.querySelector('.com-rodape');
+    rodape.append('Faça seu orçamento: ', el('b', null, 'bumerangue.net.br'));
+    if (b.whatsapp) rodape.append(' · WhatsApp ', el('b', null, String(b.whatsapp).replace(/^\+55\s*/, '')));
+    caixa.hidden = false;
+    const raiz = document.documentElement;
+    const mostrar = () => {
+      raiz.classList.add('comercial');
+      setTimeout(() => raiz.classList.remove('comercial'), (b.segundos || 40) * 1000);
+    };
+    if (new URLSearchParams(location.search).get('comercial') === '1') mostrar();
+    setInterval(mostrar, Math.max(3, b.aCadaMinutos || 15) * 60000);
   }
 
   // config.redes = [{ "tipo": "instagram" | "whatsapp" | "facebook" | "tiktok", "texto": "@loja" }]
@@ -663,8 +761,8 @@
     let errosSeguidos = 0;
     player = new YTapi.Player(alvo, {
       host: 'https://www.youtube-nocookie.com',
-      width: '100%',
-      height: '100%',
+      width: HD ? Math.round(HD * 16 / 9) : '100%',
+      height: HD || '100%',
       playerVars: { autoplay: 1, mute: 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, disablekb: 1 },
       events: {
         onReady: (e) => {
@@ -706,6 +804,13 @@
         },
       },
     });
+    const quadro = HD && $('#video iframe');
+    if (quadro) {
+      quadro.style.width = Math.round(HD * 16 / 9) + 'px';
+      quadro.style.height = HD + 'px';
+      $('#video').style.setProperty('--esc-yt', String($('#video').clientWidth / Math.round(HD * 16 / 9)));
+      quadro.classList.add('yt-hd');
+    }
   }
   addEventListener('online', ligarVideo);
   addEventListener('offline', ligarVideo);
@@ -772,7 +877,7 @@
     faixa.replaceChildren();
     clearInterval(trocaFaixa);
     if (!itens.length) return;
-    if (LEVE) {
+    if (!FAIXA_ROLA) {
       // Sem rolagem: mostra dois recados parados e troca a cada 10 segundos.
       let i = 0;
       const mostrar = () => {

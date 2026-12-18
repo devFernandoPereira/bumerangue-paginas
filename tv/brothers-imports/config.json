@@ -112,6 +112,58 @@
       {
         "nome": "Apple (canal oficial)",
         "canal": "UCE_M8A5yxnLfW0KghEeajjw"
+      },
+      {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
+      },
+      {
+        "nome": "Motoplay: motos elétricas",
+        "youtube": "PLWAmfNxws_JtKTaQkIE6bHHG_hws17Cnw"
+      },
+      {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
+      },
+      {
+        "nome": "Rodrigo Ono: motos elétricas",
+        "youtube": "PLe4r_C8qq6iLbMJeBo1V9WTNO2KI4x-2A"
+      },
+      {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
+      },
+      {
+        "nome": "Rodrigo Ono: scooters elétricas",
+        "youtube": "PLe4r_C8qq6iJ2hiZg58Z29M-e04Yn8vAV"
+      },
+      {
+        "nome": "Vídeos da loja",
+        "arquivos": [
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.26.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-11%20at%2023.32.25.mp4",
+          "videos/WhatsApp%20Video%202026-12-12%20at%2009.37.16.mp4"
+        ],
+        "minutos": 3
+      },
+      {
+        "nome": "Mayco Costa: scooter 1000W no dia a dia",
+        "youtube": "PLPK7OzWFzS4583aFJkfEWm9jRAyfalJPR"
       }
     ]
   },
@@ -321,7 +373,8 @@
   },
   "recados": [
     "Siga @brothers_imports_2.0 no Instagram",
-    "Chame no WhatsApp: (11) 99718-1036"
+    "Chame no WhatsApp: (11) 99718-1036",
+    "Motos, scooters, bikes e patinetes elétricos: venha conhecer"
   ],
   "anuncios": [
     {
@@ -338,6 +391,84 @@
       "titulo": "Siga a Brothers Imports",
       "texto": "@brothers_imports_2.0 no Instagram: novidades e ofertas.",
       "icone": "logo.jpg"
+    },
+    {
+      "titulo": "Motos elétricas na Brothers",
+      "texto": "Scooters, motos, bikes e patinetes elétricos. Venha conhecer os modelos!",
+      "emoji": "⚡"
+    },
+    {
+      "titulo": "Sem gasolina",
+      "texto": "Recarrega na tomada de casa. Sem troca de óleo, manutenção simples.",
+      "emoji": "🔌"
     }
-  ]
+  ],
+  "bumerangue": {
+    "aCadaMinutos": 15,
+    "segundos": 40,
+    "qr": "bumerangue-qr.svg",
+    "whatsapp": "+55 11 95552-1715",
+    "servicos": [
+      {
+        "id": "pagina-qr",
+        "icone": "🔗",
+        "nome": "Página + QR",
+        "para": "Qualquer comércio"
+      },
+      {
+        "id": "atendente",
+        "icone": "💬",
+        "nome": "Atendente no WhatsApp",
+        "para": "Delivery, salão, pet shop"
+      },
+      {
+        "id": "google-site",
+        "icone": "🌐",
+        "nome": "Google e site",
+        "para": "Quem não aparece no Google"
+      },
+      {
+        "id": "tv",
+        "icone": "📺",
+        "nome": "Bumerangue TV",
+        "para": "Onde o cliente espera"
+      },
+      {
+        "id": "vitrine",
+        "icone": "🛍️",
+        "nome": "Vitrine",
+        "para": "Quem troca muito de produto"
+      },
+      {
+        "id": "wifi",
+        "icone": "📶",
+        "nome": "Wi-Fi com cadastro",
+        "para": "Loja com Wi-Fi para clientes"
+      },
+      {
+        "id": "fidelidade",
+        "icone": "⭐",
+        "nome": "Fidelidade",
+        "para": "Quem ainda não tem lista"
+      },
+      {
+        "id": "whatsapp",
+        "icone": "💬",
+        "nome": "Volta pelo WhatsApp",
+        "para": "Quem já tem clientes"
+      },
+      {
+        "id": "agenda",
+        "icone": "📅",
+        "nome": "Agenda online",
+        "para": "Salão, barbearia, estética"
+      },
+      {
+        "id": "sob-medida",
+        "icone": "🧩",
+        "nome": "Sistemas sob medida",
+        "para": "O que sua empresa precisar"
+      }
+    ]
+  }
 }

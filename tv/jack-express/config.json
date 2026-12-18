@@ -426,5 +426,73 @@
       "texto": "Roupa que não seca no varal sai sequinha daqui. Traga amanhã!",
       "emoji": "🌧️"
     }
-  ]
+  ],
+  "bumerangue": {
+    "aCadaMinutos": 15,
+    "segundos": 40,
+    "qr": "bumerangue-qr.svg",
+    "whatsapp": "+55 11 95552-1715",
+    "servicos": [
+      {
+        "id": "pagina-qr",
+        "icone": "🔗",
+        "nome": "Página + QR",
+        "para": "Qualquer comércio"
+      },
+      {
+        "id": "atendente",
+        "icone": "💬",
+        "nome": "Atendente no WhatsApp",
+        "para": "Delivery, salão, pet shop"
+      },
+      {
+        "id": "google-site",
+        "icone": "🌐",
+        "nome": "Google e site",
+        "para": "Quem não aparece no Google"
+      },
+      {
+        "id": "tv",
+        "icone": "📺",
+        "nome": "Bumerangue TV",
+        "para": "Onde o cliente espera"
+      },
+      {
+        "id": "vitrine",
+        "icone": "🛍️",
+        "nome": "Vitrine",
+        "para": "Quem troca muito de produto"
+      },
+      {
+        "id": "wifi",
+        "icone": "📶",
+        "nome": "Wi-Fi com cadastro",
+        "para": "Loja com Wi-Fi para clientes"
+      },
+      {
+        "id": "fidelidade",
+        "icone": "⭐",
+        "nome": "Fidelidade",
+        "para": "Quem ainda não tem lista"
+      },
+      {
+        "id": "whatsapp",
+        "icone": "💬",
+        "nome": "Volta pelo WhatsApp",
+        "para": "Quem já tem clientes"
+      },
+      {
+        "id": "agenda",
+        "icone": "📅",
+        "nome": "Agenda online",
+        "para": "Salão, barbearia, estética"
+      },
+      {
+        "id": "sob-medida",
+        "icone": "🧩",
+        "nome": "Sistemas sob medida",
+        "para": "O que sua empresa precisar"
+      }
+    ]
+  }
 }
