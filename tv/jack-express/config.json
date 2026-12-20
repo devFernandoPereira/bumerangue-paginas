@@ -352,6 +352,9 @@
   },
   "segundosPorTela": 18,
   "velocidadeFaixa": 60,
+  "artesAte": {
+    "07-natal.jpg": "2026-12-26"
+  },
   "noticias": {
     "maxHoras": 24,
     "maxPorFonte": 12,
@@ -549,5 +552,65 @@
   "avaliacao": {
     "aCadaMinutos": 10,
     "segundos": 30
-  }
+  },
+  "artes": [
+    {
+      "arquivo": "artes/01.jpg"
+    },
+    {
+      "arquivo": "artes/02.jpg"
+    },
+    {
+      "arquivo": "artes/03.jpg"
+    },
+    {
+      "arquivo": "artes/04.jpg"
+    },
+    {
+      "arquivo": "artes/05.jpg"
+    },
+    {
+      "arquivo": "artes/06.jpg"
+    },
+    {
+      "arquivo": "artes/07-natal.jpg",
+      "ate": "2026-12-26"
+    },
+    {
+      "arquivo": "artes/08.jpg"
+    },
+    {
+      "arquivo": "artes/09.jpg"
+    },
+    {
+      "arquivo": "artes/10.jpg"
+    },
+    {
+      "arquivo": "artes/11.jpg"
+    },
+    {
+      "arquivo": "artes/12.jpg"
+    },
+    {
+      "arquivo": "artes/13.jpg"
+    },
+    {
+      "arquivo": "artes/14.jpg"
+    },
+    {
+      "arquivo": "artes/15.jpg"
+    },
+    {
+      "arquivo": "artes/16.jpg"
+    },
+    {
+      "arquivo": "artes/17.jpg"
+    },
+    {
+      "arquivo": "artes/18.jpg"
+    },
+    {
+      "arquivo": "artes/19.jpg"
+    }
+  ]
 }

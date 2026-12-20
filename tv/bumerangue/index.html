@@ -137,6 +137,8 @@
   #noticias { position: relative; flex: 1; background: #0f172a; }
   .noticia { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; opacity: 0; transition: opacity .9s ease; }
   .noticia.ativa { opacity: 1; }
+  .noticia.arte { display: block; }
+  .noticia.arte img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
   .noticia .foto { position: relative; flex: none; height: 380px; background: #1e293b center / cover no-repeat; }
   .noticia .foto::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 90px;
     background: linear-gradient(transparent, #0f172a); }
@@ -742,6 +744,7 @@
   let ultimoTempo = null;
   let travadas = 0;
   let conferiuEm = 0;
+  let recomecouEm = 0;
   function vigiar() {
     const agora = Date.now();
     if (falhasRede >= 2 && agora - andouEm > 30000) ligarVideo(); // sem internet: anúncios grandes no lugar do vídeo
@@ -755,6 +758,14 @@
       return;
     }
     const parado = agora - andouEm;
+    // Player pronto mas sem vídeo nenhum (acontece logo depois de ligar): manda começar de novo a cada 20 s.
+    try {
+      if (parado > 20000 && saida && saida.semVideo && saida.semVideo() && agora - recomecouEm > 20000) {
+        recomecouEm = agora;
+        saida.recomecar();
+        return;
+      }
+    } catch { /* player trocado */ }
     if (parado > 180000) {
       andouEm = agora;
       if (++travadas >= 2 && videoAtual) { quebradas.add(videoAtual); travadas = 0; }
@@ -905,9 +916,20 @@
             parado: () => ![1, 3].includes(p.getPlayerState()), // 1 tocando, 3 carregando
           };
           const lista = f.youtube || (f.canal ? 'UU' + f.canal.slice(2) : null);
-          if (lista) p.loadPlaylist({ listType: 'playlist', list: lista });
-          else p.loadPlaylist([...(f.youtubeVideos || [])].sort(() => Math.random() - 0.5), 0);
-          p.setLoop(true);
+          const ids = f.youtubeVideos || [];
+          // Começar a lista. Logo depois de a caixinha ligar, às vezes o player fica "pronto" mas sem vídeo nenhum:
+          // o vigia percebe (semVideo) e chama de novo; na 2ª vez toca um vídeo direto, que sempre funciona.
+          let tentativas = 0;
+          const comecar = () => {
+            tentativas++;
+            if (!lista && tentativas % 2 === 0 && ids.length) p.loadVideoById(ids[Math.floor(Math.random() * ids.length)]);
+            else if (lista) p.loadPlaylist({ listType: 'playlist', list: lista });
+            else p.loadPlaylist([...ids].sort(() => Math.random() - 0.5), 0);
+            p.setLoop(true);
+          };
+          saida.semVideo = () => p.getPlayerState() === -1 && !((p.getVideoData() || {}).video_id);
+          saida.recomecar = comecar;
+          comecar();
         },
         onStateChange: (e) => {
           // Na playlist o YouTube passa para o próximo vídeo sem avisar "terminou" (vai direto para -1/carregando).
@@ -1091,8 +1113,30 @@
     return t;
   }
 
+  // Artes da loja (negocios/<id>/artes/, vindas como cfg.artes): entram uma entre cada notícia. "ate" (AAAA-MM-DD)
+  // tira a arte depois do dia (ex.: Natal). A arte aparece inteira (contain) sobre a cor da loja: sem desfoque,
+  // que esquenta a caixinha.
+  function artesValidas() {
+    const hoje = new Date().toISOString().slice(0, 10);
+    return ((cfg && cfg.artes) || []).filter((a) => a && /^artes\/[\w.-]+$/.test(a.arquivo || '') && !(a.ate && hoje > a.ate));
+  }
+  function telaArte(a) {
+    const t = el('section', 'noticia arte');
+    t.style.background = (cfg && cfg.cores && cfg.cores.fundoEscuro) || '#0f172a';
+    const img = el('img');
+    img.alt = '';
+    img.onerror = () => { t.textContent = ''; };
+    img.src = a.arquivo;
+    t.append(img);
+    return t;
+  }
+  let iArte = 0;
+  let vezDaArte = false;
   let iNoticia = 0;
   function proximaNoticia() {
+    const artes = artesValidas();
+    vezDaArte = !vezDaArte;
+    if (vezDaArte && artes.length) return telaArte(artes[iArte++ % artes.length]);
     const lista = ((dados.noticias && dados.noticias.itens) || []).filter((n) => Date.now() - Date.parse(n.quando) < ((n.horas || 24) + 6) * 3600e3);
     if (!lista.length) {
       // Sem notícias (internet caiu há muito tempo): mostra um anúncio da loja no lugar.
