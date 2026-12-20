@@ -183,6 +183,8 @@ export function urlPlanilha(link) {
     const gid = s.match(/[#&?]gid=(\d+)/);
     return `https://docs.google.com/spreadsheets/d/${m[1]}/export?format=csv${gid ? `&gid=${gid[1]}` : ''}`;
   }
+  // Arquivo nosso ao lado da TV (ex.: "vitrine.csv", da TV de demonstração da Bumerangue)
+  if (/^[\w-]+\.csv$/.test(s)) return s;
   return null;
 }
 

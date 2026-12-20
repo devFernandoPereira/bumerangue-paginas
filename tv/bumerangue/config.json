@@ -1,0 +1,542 @@
+{
+  "id": "bumerangue",
+  "nome": "Bumerangue",
+  "logo": "logo.jpg",
+  "cores": {
+    "fundo": "#ff6b1a",
+    "fundoEscuro": "#c2410c",
+    "texto": "#ffffff"
+  },
+  "cidade": {
+    "nome": "Cabreúva",
+    "lat": -23.31,
+    "lon": -47.13
+  },
+  "qr": {
+    "imagem": "bumerangue-qr.svg",
+    "texto": "Conheça a Bumerangue"
+  },
+  "video": {
+    "minutosPorFonte": 15,
+    "som": false,
+    "fontes": [
+      {
+        "nome": "Como dobrar e cuidar das roupas",
+        "youtubeVideos": [
+          "4OkxX8dJvUA",
+          "4CktiygZGNA",
+          "r_oTde8uUFE",
+          "Fah52bwMNrM",
+          "UlrR9JeKUhY",
+          "p11twcwetvM",
+          "RUVCKCJa2u4",
+          "dP1gqf5Xnvs",
+          "uLjvD3c178I",
+          "DEnb8V56gSI",
+          "zcpBdUJjqzk",
+          "bKdGz49XzQg"
+        ]
+      },
+      {
+        "nome": "Lavagem e cuidados com as roupas",
+        "youtubeVideos": [
+          "xkI8UJ18ZWo",
+          "PLJLJu5kuv8",
+          "XltV3TVW6SA",
+          "BwOy7VXMQbg",
+          "Qq0CIf29_PE",
+          "ldpp3Ti-vTU",
+          "4-LLDF1f_MY",
+          "o_bSJtJ8jG0",
+          "wLJV4bO_UQA",
+          "j2Kxx0t1guE",
+          "645cXnMZyIg",
+          "N7-H8_fwJMw",
+          "BxQiil_nYuc",
+          "kAwWP8SiMJA",
+          "DHg4L6uA6A4",
+          "Y8btGqglVJk",
+          "Y8btGqglVJk",
+          "Y8btGqglVJk",
+          "2dzOGueZ7Ac",
+          "n7nc5vfSXhA",
+          "XR9umW0bGDc",
+          "4H0rZoAEQfA",
+          "nh711qd9Di0",
+          "y3HUlYGUnwU",
+          "ZBguco9J388",
+          "FHy6zFQRUTM"
+        ]
+      },
+      {
+        "nome": "Organizar guarda-roupa",
+        "youtubeVideos": [
+          "7Ry7QXHa04I",
+          "uhbiWc9LYu8"
+        ]
+      },
+      {
+        "nome": "Arrumar a cama e dobrar lençol",
+        "youtubeVideos": [
+          "_ke41aJF11g",
+          "hnd3V8bfAmI",
+          "dP1gqf5Xnvs",
+          "tAJgj8AQP7w",
+          "zc-Ae4E46-U"
+        ]
+      },
+      {
+        "nome": "Mesa posta simples",
+        "youtubeVideos": [
+          "WDisGy6_1cU",
+          "2yVf9CNVjh4",
+          "_QDVmpjzX2I",
+          "lfyLyXIxZh8",
+          "objVOyIbHnE"
+        ]
+      },
+      {
+        "nome": "Flávia Ferrari (canal: dicas de casa)",
+        "youtubeVideos": [
+          "cVDAjKRCt_8",
+          "eCj4F6nHGuo",
+          "nJr1_-jPSh4",
+          "ORbbgiKkxHM",
+          "VxChpuImEOs",
+          "bsgWP408G38",
+          "bIwykYFGgJc",
+          "1ITrgDGR80o",
+          "HZfOmxgE9k0",
+          "aaJ1Gp3Djwo",
+          "DT43a3DBP94",
+          "0J0TGB_DFjY",
+          "y6pBs2hlTEk",
+          "EKySIW-2wws",
+          "yuNo73vq4N4",
+          "eT_fcp9yaBs",
+          "j9MmA3IE-Rc",
+          "FPHa5RoPt-E",
+          "bBd9Eg-n8Lk",
+          "NUIvcsoqkq0",
+          "XuJHxyX_b2k",
+          "sMU85N4Y8NY",
+          "c4a5TsUmcmw",
+          "ZfX9qfR7IJ8",
+          "MP10yBjH3Tk",
+          "3mveSt6QS7E",
+          "K1RhrgtJiO8",
+          "iquT3-DmJmk",
+          "S09WAXHTVrs",
+          "EGJ_KmoOvsE",
+          "qu6ADEyuFk4",
+          "wF08-GSGgcY",
+          "92yP_ITSU6s",
+          "eAmwiyxZMvg",
+          "sykB_uKtso4",
+          "Hqknk9uADHY",
+          "10PkW-g-cR4",
+          "SWsn0XzEYdE",
+          "9ciNELra98I",
+          "VHC26_gxO6Y",
+          "HnD3FUsQ01s",
+          "ywhfBnuI1Ys",
+          "1Q3uyV_C_qQ",
+          "ZUNJydMG80g",
+          "guxRpCwWZUE",
+          "awfmfbv8JpA",
+          "rnp-ucBMBPE",
+          "h_fklNv1pC0",
+          "lwE0kg2a0-Y",
+          "A1KOGSdAexY"
+        ]
+      },
+      {
+        "nome": "Ingrid Lisboa Home Organizer (canal)",
+        "youtubeVideos": [
+          "0df1emtmRUs",
+          "PuASTptfaDY",
+          "8bbL4x-gxo8",
+          "73XCuCGOQAg",
+          "iVHj-gP-kgw",
+          "f2N7mQfdfSU",
+          "oYwNMBRPCbQ",
+          "61h7gGq7JV8",
+          "HOPvmjIbSAA",
+          "OSd5RDNzQxg",
+          "wrN4zSRP9jI",
+          "MQJAF-9kGfY",
+          "hnd3V8bfAmI",
+          "qC33WPRDNc4",
+          "HpXW0HwBwTE",
+          "i4yYvf22IMs",
+          "E_OcZWSWuT0",
+          "zbCB2PWo-Fs",
+          "XlU1iNdmsj4",
+          "aAN8xgNvK_w"
+        ]
+      },
+      {
+        "nome": "Casa Caprichosa (canal)",
+        "youtubeVideos": [
+          "25kDBCAZg0A",
+          "3NgQW2R7q70",
+          "dtsKNx_KDpQ",
+          "lbg8V2_bIzE",
+          "Cym3wGYtLx0",
+          "qTb_IaEf0RM",
+          "JvNyx-xZEG0",
+          "P-JBO_4ZDVs",
+          "K8KZNl7Io9I",
+          "K-gOCPRAIWI",
+          "PnZRX4Z2D20",
+          "K8abGkEgzoc",
+          "6ViJyb-jLQI",
+          "33Tq88Bc60M",
+          "4_fEfGm-CGY",
+          "rCWFLy69g5U",
+          "Drhm8gd5yPA",
+          "0GwgrcJ9YrE",
+          "oh0jDekFbVM",
+          "nPdvKEXuQGA",
+          "AP6JiqnojLk",
+          "30jeJKqW7Yg",
+          "-aE20kYO4o8",
+          "12YAbJWEjA0",
+          "LNHda_exrj8",
+          "RClv1mA62ls",
+          "Z138EZz6pQU",
+          "fD37dyMxtZQ",
+          "w8B9Hk4Av8o",
+          "NqRnhaPoGfY",
+          "WIUIdS_l13M",
+          "CPnwU9E3Ekc",
+          "-4KHWOKjgxg",
+          "xCPrLi9K4qc",
+          "tQa0KXDKEsE",
+          "aNuyimK10Q8",
+          "8GiS43T4qeA",
+          "_v1Oa0ArrD8",
+          "-PCLLaAY8u0",
+          "DAeL4WKVDyk",
+          "ar0iMODJq-s",
+          "1q4PXzBsFwM",
+          "rRi646393Zc",
+          "RLfAUKJjitY",
+          "F4L8O8UQhqM",
+          "ejABix6Qxpo",
+          "023h8Ag77DY",
+          "UJo6QubkY_Q",
+          "InGM4vcES3A",
+          "7c13eXrMejk"
+        ]
+      },
+      {
+        "nome": "Boas de Ideias (canal)",
+        "youtubeVideos": [
+          "vhfyGcNsICA",
+          "JDIYbKN3XcM",
+          "7dttntUu3sU",
+          "RSG7wWM6fPM",
+          "juuCGgFfdQ4",
+          "YG_vIzofv2E",
+          "UUrK5ajyG3s",
+          "gqnMFPyGj0M",
+          "neY5JKzqmts",
+          "5zaFk5_mY10",
+          "zME2AM0net8",
+          "UIbeHfZnNXc",
+          "sLbDaRD-LG0",
+          "MYJ695SMNeM",
+          "oF-qF2JdJnc",
+          "2j7KLcthwU8",
+          "4gTRZuO37BA",
+          "OUcPQg_COVY",
+          "CH6izC3ZdXc",
+          "4e_lH5kdzaM",
+          "NTJa1_dNDMs",
+          "oIq6ika_NSw",
+          "dFz2C6J-EK8",
+          "TjfuORedmNs",
+          "qdFPL9DM5Ho",
+          "uhADdqGV9fM",
+          "rp2TvtjCA6Q",
+          "J3pqITAlJRE",
+          "UPnhCWTio9A",
+          "s2A7EClucy4",
+          "ZHOYu5KR-GE",
+          "I5lpIwYNmkw",
+          "ZCmwmVIaOPA",
+          "SBu132Qz4CA",
+          "r9c2DccwICM",
+          "m8dPsv9yP2I",
+          "l6Yc3T3vOoY",
+          "PKz1O-gEKnQ",
+          "m4GCKay90oQ",
+          "lqA_IXBMgXA",
+          "HoG6BXxRIVI",
+          "JT5szbEBqFw",
+          "yShC6TrgJ2A",
+          "Wufmp1nxcWs",
+          "Y9yMtTef-v4",
+          "OWIVXr0EerU",
+          "lBImAr8qVtw",
+          "p8sjp9sCPRY",
+          "LqkoKMDGitc",
+          "80GdckOAZM8"
+        ]
+      },
+      {
+        "nome": "Organize sem Frescuras (canal)",
+        "youtubeVideos": [
+          "DFCZNEEHaRM",
+          "suW8o_PbgLc",
+          "VC2KzGu2N4E",
+          "uo1dqXssmoU",
+          "m0HL3Crytwc",
+          "Z1EW3iJyCVM",
+          "IaZ9ZibVtzM",
+          "SMRJQPEqVVs",
+          "Q4p-IyXeO6U",
+          "35rY7K-w6CQ",
+          "9UPjDo-NTf8",
+          "gztuErOwZr8",
+          "7NFGsjDXrSE",
+          "ezmFhSxXIo0",
+          "hHruIAdaYxk",
+          "2mIzgSSU-Uw",
+          "4fj9QArjy9k",
+          "hwYQpBmXkvc",
+          "shFp2Vdrpm4",
+          "cJrX10mbDPk",
+          "NmeDccKXKWo",
+          "puCgQK34UlM",
+          "iWOmKpSG-dw",
+          "FHy6zFQRUTM",
+          "TwegCp5RqUQ",
+          "gUp29nNXgYo",
+          "akkBZqV3kYk",
+          "lqsmpkTqGVU",
+          "E723bVpHun8",
+          "LTQ9Cxs1tzc",
+          "eLFyVLs1nos",
+          "tDuS2bkTfNM",
+          "eqQiJ5TLDdk",
+          "9-_zmt_0VYc",
+          "KzLR_I2h8zw",
+          "qi9JQFedsIQ",
+          "AvB97qEwIIs",
+          "ZcuL-oafwPc",
+          "uEn5qo8pe6o",
+          "aKVKIcyAfyg",
+          "LDVlxqOE0k8",
+          "69_7E-LBQ_4",
+          "HUk8iYh3xwU",
+          "hZXe1KJii00",
+          "0bm9NNGQIGE",
+          "q0denV0Ge9s",
+          "T6PNVqSgxd8",
+          "EHe0PrHWkUk",
+          "0rDs0qJniJE",
+          "5OTE8RCI6Mo"
+        ]
+      }
+    ]
+  },
+  "segundosPorTela": 18,
+  "velocidadeFaixa": 60,
+  "noticias": {
+    "maxHoras": 24,
+    "maxPorFonte": 12,
+    "bloquearPolitica": true,
+    "fontes": [
+      {
+        "url": "https://g1.globo.com/rss/g1/sp/sorocaba-jundiai/",
+        "nome": "g1 Sorocaba e Jundiaí",
+        "assunto": "Região",
+        "cor": "#0f766e",
+        "emoji": "📍"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+        "direto": true,
+        "nome": "Agência Brasil",
+        "assunto": "Brasil",
+        "cor": "#b45309",
+        "emoji": "🇧🇷",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+        "direto": true,
+        "nome": "Agência Brasil",
+        "assunto": "Economia",
+        "cor": "#7c3aed",
+        "emoji": "💰",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+      },
+      {
+        "url": "https://agenciabrasil.ebc.com.br/rss/esportes/feed.xml",
+        "direto": true,
+        "nome": "Agência Brasil",
+        "assunto": "Esporte",
+        "cor": "#15803d",
+        "emoji": "⚽",
+        "fotos": true,
+        "creditoFoto": "Foto: Agência Brasil (CC BY 4.0)"
+      },
+      {
+        "url": "https://g1.globo.com/rss/g1/tecnologia/",
+        "nome": "g1 Tecnologia",
+        "assunto": "Tecnologia",
+        "cor": "#0369a1",
+        "emoji": "💻"
+      }
+    ],
+    "palavrasBloqueadas": [],
+    "fotosAssunto": {
+      "Região": [
+        {
+          "arquivo": "fotos-assunto/regiao-cabreuva-1.jpg",
+          "credito": "Foto ilustrativa: Diogo Moreira - Governo do Estado de SP / Wikimedia Commons (CC BY 2.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-cabreuva-2.jpg",
+          "credito": "Foto ilustrativa: Danilo Biazin Cabreuva / Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-cabreuva-3.jpg",
+          "credito": "Foto ilustrativa: Danilo Biazin Cabreuva / Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-rio.jpg",
+          "credito": "Foto ilustrativa: CabreuvaSP / Wikimedia Commons (CC BY 3.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-sorocaba.jpg",
+          "credito": "Foto ilustrativa: Marcos Nozella / Wikimedia Commons (CC BY 2.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-jundiai.jpg",
+          "credito": "Foto ilustrativa: DeadField / Wikimedia Commons (CC BY-SA 3.0)"
+        },
+        {
+          "arquivo": "fotos-assunto/regiao-salto.jpg",
+          "credito": "Foto ilustrativa: enioprado / Wikimedia Commons (CC BY-SA 3.0)"
+        }
+      ],
+      "Tecnologia": [
+        {
+          "arquivo": "fotos-assunto/tec-1.jpg",
+          "credito": "Foto ilustrativa: Dennis Cortés / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/tec-2.jpg",
+          "credito": "Foto ilustrativa: Pixel.la / Wikimedia Commons (CC0)"
+        },
+        {
+          "arquivo": "fotos-assunto/tec-3.jpg",
+          "credito": "Foto ilustrativa: autor desconhecido / Wikimedia Commons (CC0)"
+        }
+      ]
+    }
+  },
+  "recados": [
+    "Esta é a TV de demonstração da Bumerangue",
+    "A sua loja pode ter uma igual: bumerangue.net.br",
+    "Siga @bumerangue.net.br no Instagram"
+  ],
+  "anuncios": [
+    {
+      "titulo": "Esta TV pode ser da sua loja",
+      "texto": "Com o seu logo, as suas cores, os seus vídeos e as suas promoções.",
+      "emoji": "📺"
+    },
+    {
+      "titulo": "Ela se atualiza sozinha",
+      "texto": "Notícias, clima e cotação mudam o dia todo. Você não precisa mexer em nada.",
+      "emoji": "⚡"
+    },
+    {
+      "titulo": "Seus produtos na tela",
+      "texto": "Mudou o preço na planilha do celular? A TV já mostra o novo.",
+      "emoji": "🛍️"
+    },
+    {
+      "titulo": "Fale com a gente",
+      "texto": "Aponte a câmera para o QR ao lado e conheça tudo o que fazemos.",
+      "icone": "celular"
+    }
+  ],
+  "bumerangue": {
+    "aCadaMinutos": 4,
+    "segundos": 40,
+    "qr": "bumerangue-qr.svg",
+    "whatsapp": "+55 11 95552-1715",
+    "instagram": "bumerangue.net.br",
+    "servicos": [
+      {
+        "id": "pagina-qr",
+        "icone": "🔗",
+        "nome": "Página + QR",
+        "para": "Qualquer comércio"
+      },
+      {
+        "id": "atendente",
+        "icone": "💬",
+        "nome": "Atendente no WhatsApp",
+        "para": "Delivery, salão, pet shop"
+      },
+      {
+        "id": "google-site",
+        "icone": "🌐",
+        "nome": "Google e site",
+        "para": "Quem não aparece no Google"
+      },
+      {
+        "id": "tv",
+        "icone": "📺",
+        "nome": "Bumerangue TV",
+        "para": "Onde o cliente espera"
+      },
+      {
+        "id": "vitrine",
+        "icone": "🛍️",
+        "nome": "Vitrine",
+        "para": "Quem troca muito de produto"
+      },
+      {
+        "id": "wifi",
+        "icone": "📶",
+        "nome": "Wi-Fi com cadastro",
+        "para": "Loja com Wi-Fi para clientes"
+      },
+      {
+        "id": "fidelidade",
+        "icone": "⭐",
+        "nome": "Fidelidade",
+        "para": "Quem ainda não tem lista"
+      },
+      {
+        "id": "whatsapp",
+        "icone": "💬",
+        "nome": "Volta pelo WhatsApp",
+        "para": "Quem já tem clientes"
+      },
+      {
+        "id": "agenda",
+        "icone": "📅",
+        "nome": "Agenda online",
+        "para": "Salão, barbearia, estética"
+      },
+      {
+        "id": "sob-medida",
+        "icone": "🧩",
+        "nome": "Sistemas sob medida",
+        "para": "O que sua empresa precisar"
+      }
+    ]
+  },
+  "planilha": "vitrine.csv"
+}
