@@ -275,6 +275,24 @@
   .com-rodape { margin-top: 12px; line-height: 1.25; font-size: 24px; font-weight: 700; }
   .com-rodape b { color: #ff8a3d; }
   .com-contatos { margin-top: 4px; }
+
+  /* ---------- TV em pé (app girado ou tela mais alta que larga) ----------
+     Em cima, o bloco do vídeo exatamente do tamanho de sempre (1184 × 928): vídeo, QR, avisos e os intervalos
+     continuam iguais. Embaixo, o relógio e as notícias/artes, maiores. Tela 1248 × 2219 (9:16). */
+  .em-pe #palco { width: 1248px; height: 2219px; grid-template-columns: 1fr; grid-template-rows: 928px minmax(0, 1fr) 100px; }
+  .em-pe #topo { height: 150px; }
+  .em-pe #logo { height: 150px; width: 190px; }
+  .em-pe #logo img { width: 170px; height: 130px; }
+  .em-pe #hora { font-size: 110px; }
+  .em-pe #data { font-size: 32px; }
+  .em-pe #agora { font-size: 60px; }
+  .em-pe .noticia .foto, .em-pe.com-redes .noticia .foto { height: 560px; }
+  .em-pe .noticia .corpo { padding: 26px 44px 30px; }
+  .em-pe .noticia .linha { font-size: 28px; }
+  .em-pe .noticia .tag { font-size: 26px; }
+  .em-pe .noticia h2 { font-size: 60px; }
+  .em-pe .noticia p { font-size: 34px; }
+  .em-pe .noticia .credito { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -385,11 +403,15 @@
   let produtos = guarda.get('produtos') || []; // da planilha do lojista (se o config tiver "planilha")
   let versao = null;
 
-  // ---------- encaixa 1920×1080 em qualquer tela ----------
+  // ---------- encaixa 1920×1080 (ou 1248×2219 em pé) em qualquer tela ----------
   function encaixar() {
     const p = $('#palco');
-    const e = Math.min(innerWidth / 1920, innerHeight / 1080);
-    p.style.transform = `translate(${(innerWidth - 1920 * e) / 2}px, ${(innerHeight - 1080 * e) / 2}px) scale(${e})`;
+    // TV em pé: outro arranjo (ver .em-pe no CSS).
+    const pe = innerHeight > innerWidth;
+    document.documentElement.classList.toggle('em-pe', pe);
+    const W = pe ? 1248 : 1920, H = pe ? 2219 : 1080;
+    const e = Math.min(innerWidth / W, innerHeight / H);
+    p.style.transform = `translate(${(innerWidth - W * e) / 2}px, ${(innerHeight - H * e) / 2}px) scale(${e})`;
   }
   addEventListener('resize', encaixar);
   encaixar();

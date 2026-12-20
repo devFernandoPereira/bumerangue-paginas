@@ -5,6 +5,11 @@
       "id": "tv",
       "nome": "TV da loja",
       "url": "https://bumerangue.net.br/tv/jack-express/"
+    },
+    {
+      "id": "vitrine",
+      "nome": "Vitrine",
+      "url": "https://bumerangue.net.br/vitrine/jack-express/"
     }
   ]
 }

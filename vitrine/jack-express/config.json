@@ -1,0 +1,106 @@
+{
+  "nome": "Jack Express",
+  "segundos": 8,
+  "cores": {
+    "fundo": "#0b5cff",
+    "fundo2": "#0838a8"
+  },
+  "slides": [
+    {
+      "arquivo": "midia/01.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-01.jpg"
+    },
+    {
+      "arquivo": "midia/02.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-02.jpg"
+    },
+    {
+      "arquivo": "midia/03.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-03.jpg"
+    },
+    {
+      "arquivo": "midia/04.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-04.jpg"
+    },
+    {
+      "arquivo": "midia/05.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-05.jpg"
+    },
+    {
+      "arquivo": "midia/06.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-06.jpg"
+    },
+    {
+      "arquivo": "midia/07-natal.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-07-natal.jpg",
+      "ate": "2026-12-26"
+    },
+    {
+      "arquivo": "midia/08.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-08.jpg"
+    },
+    {
+      "arquivo": "midia/09.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-09.jpg"
+    },
+    {
+      "arquivo": "midia/10.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-10.jpg"
+    },
+    {
+      "arquivo": "midia/11.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-11.jpg"
+    },
+    {
+      "arquivo": "midia/12.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-12.jpg"
+    },
+    {
+      "arquivo": "midia/13.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-13.jpg"
+    },
+    {
+      "arquivo": "midia/14.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-14.jpg"
+    },
+    {
+      "arquivo": "midia/15.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-15.jpg"
+    },
+    {
+      "arquivo": "midia/16.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-16.jpg"
+    },
+    {
+      "arquivo": "midia/17.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-17.jpg"
+    },
+    {
+      "arquivo": "midia/18.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-18.jpg"
+    },
+    {
+      "arquivo": "midia/19.jpg",
+      "tipo": "imagem",
+      "fundo": "midia/fundo-19.jpg"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine</title>
+<!-- Bumerangue Vitrine: só as imagens e vídeos da loja passando em tela cheia, um depois do outro.
+     A mesma página serve para todas as lojas; o que muda fica em config.json (gerado por `npm run vitrine`).
+     Funciona com a TV deitada ou em pé: a imagem aparece inteira, sem cortar, e a tela fica sempre cheia (o que
+     sobra é preenchido com a própria imagem desfocada por trás).
+     Arquivo com "-em-pe" no nome só aparece com a TV em pé; com "-deitada", só com a TV deitada.
+     Original em src/vitrine/vitrine.html. Cuidado: precisa rodar no navegador antigo da caixinha (WebView 83). -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; cursor: none; }
+  body { font-family: Roboto, system-ui, "Segoe UI", sans-serif; color: #fff; }
+  #fundo { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(160deg, var(--fundo, #111827), var(--fundo2, #000)); }
+  .slide { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; transition: opacity .8s ease; }
+  .slide.ativa { opacity: 1; }
+  .slide img, .slide video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
+  /* Tela sempre cheia: atrás da imagem inteira, a mesma imagem esticada e desfocada (gerada pelo npm run vitrine). */
+  .slide .atras { position: absolute; top: -5%; left: -5%; width: 110%; height: 110%; background: center / cover no-repeat; }
+  #vazia { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 5vmin; font-size: 4vmin; opacity: .85; }
+  #vazia img { width: 18vmin; margin-bottom: 3vmin; }
+  #vazia[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="fundo"></div>
+<div id="palco"></div>
+<div id="vazia" hidden><img src="../../img/logo.png" alt=""><div>Vitrine sendo preparada pela Bumerangue</div></div>
+<script>
+(function () {
+  var cfg = null, lista = [], i = -1, timer = null, atual = null;
+  var palco = document.getElementById('palco');
+
+  function emPe() { return innerHeight > innerWidth; }
+
+  // Só o que vale agora: tira o que passou da data ("ate") e o que é da outra posição da TV.
+  function valendo() {
+    var hoje = new Date().toISOString().slice(0, 10);
+    return (cfg && cfg.slides || []).filter(function (s) {
+      if (s.ate && s.ate < hoje) return false;
+      if (s.posicao === 'em-pe' && !emPe()) return false;
+      if (s.posicao === 'deitada' && emPe()) return false;
+      return true;
+    });
+  }
+
+  function proximo() {
+    clearTimeout(timer);
+    lista = valendo();
+    document.getElementById('vazia').hidden = lista.length > 0;
+    if (!lista.length) { timer = setTimeout(proximo, 30000); return; }
+    i = (i + 1) % lista.length;
+    var s = lista[i];
+    var el = document.createElement('div');
+    el.className = 'slide';
+    var midia;
+    if (s.fundo) {
+      var atras = document.createElement('div');
+      atras.className = 'atras';
+      atras.style.backgroundImage = 'url("' + s.fundo + '")';
+      el.appendChild(atras);
+    }
+    if (s.tipo === 'video') {
+      midia = document.createElement('video');
+      midia.muted = true; midia.autoplay = true; midia.playsInline = true; midia.preload = 'auto';
+      midia.setAttribute('muted', ''); midia.setAttribute('playsinline', '');
+      midia.onended = proximo;
+      midia.onerror = function () { timer = setTimeout(proximo, 1000); };
+      // Se o vídeo travar, passa adiante depois de um tempo (duração conhecida + folga, ou 2 minutos).
+      midia.onloadedmetadata = function () {
+        clearTimeout(timer);
+        var seg = isFinite(midia.duration) && midia.duration > 0 ? midia.duration + 10 : 120;
+        timer = setTimeout(proximo, seg * 1000);
+      };
+      timer = setTimeout(proximo, 120000);
+    } else {
+      midia = document.createElement('img');
+      midia.onerror = function () { clearTimeout(timer); timer = setTimeout(proximo, 1000); };
+      timer = setTimeout(proximo, (s.segundos || cfg.segundos || 8) * 1000);
+    }
+    midia.src = s.arquivo;
+    el.appendChild(midia);
+    palco.appendChild(el);
+    if (midia.play) { var p = midia.play(); if (p && p.catch) p.catch(function () {}); }
+    var velho = atual;
+    atual = el;
+    // Entra por cima da anterior e só depois tira a anterior (sem piscar preto).
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('ativa'); }); });
+    if (velho) setTimeout(function () { if (velho.parentNode) velho.parentNode.removeChild(velho); }, 900);
+  }
+
+  function carregar(primeira) {
+    fetch('config.json?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
+      var mudou = !cfg || JSON.stringify(c.slides) !== JSON.stringify(cfg.slides);
+      cfg = c;
+      if (c.cores) {
+        if (c.cores.fundo) document.documentElement.style.setProperty('--fundo', c.cores.fundo);
+        if (c.cores.fundo2) document.documentElement.style.setProperty('--fundo2', c.cores.fundo2);
+      }
+      if (c.nome) document.title = 'Vitrine · ' + c.nome;
+      if (primeira || (mudou && !lista.length)) proximo();
+    }).catch(function () {
+      if (primeira) setTimeout(function () { carregar(true); }, 15000);
+    });
+  }
+
+  carregar(true);
+  // Imagem nova da loja entra sozinha em até 5 minutos (sem recarregar a página).
+  setInterval(function () { carregar(false); }, 5 * 60 * 1000);
+  // Girou a TV: recomeça com o que vale na posição nova.
+  addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(proximo, 500); });
+})();
+</script>
+</body>
+</html>
