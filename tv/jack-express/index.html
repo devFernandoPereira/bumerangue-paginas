@@ -542,12 +542,32 @@
   }
 
   // Um intervalo por vez: o vídeo encolhe (classe "intervalo") e aparece o painel da vez.
-  function abrirIntervalo(classe, segundos) {
+  function abrirIntervalo(classe, segundos, tentarDepois) {
     const raiz = document.documentElement;
-    if (raiz.classList.contains('intervalo') || raiz.classList.contains('descanso')) return;
+    if (raiz.classList.contains('descanso')) return;
+    // A nossa propaganda nunca entra logo depois da avaliação da loja: quem acabou de ver o pedido de avaliação ainda
+    // pode estar avaliando. Se a avaliação está na tela ou acabou há menos de 4 min, a nossa espera e entra depois.
+    if (classe === 'comercial') {
+      const livreEm = raiz.classList.contains('avaliando') ? Infinity : abrirIntervalo.fimAvaliacao + 4 * 60000;
+      if (Date.now() < livreEm) {
+        const espera = livreEm === Infinity ? 60000 : livreEm - Date.now() + 1000;
+        setTimeout(() => abrirIntervalo(classe, segundos, true), espera);
+        return;
+      }
+    }
+    // A avaliação que cai em cima da nossa espera ela acabar (a ordem nossa → avaliação pode).
+    if (raiz.classList.contains('intervalo')) {
+      if (!tentarDepois) setTimeout(() => abrirIntervalo(classe, segundos, true), 75000);
+      return;
+    }
     raiz.classList.add('intervalo', classe);
-    setTimeout(() => { raiz.classList.remove('intervalo', classe); esperarFaixa(); }, segundos * 1000);
+    setTimeout(() => {
+      raiz.classList.remove('intervalo', classe);
+      if (classe === 'avaliando') abrirIntervalo.fimAvaliacao = Date.now();
+      esperarFaixa();
+    }, segundos * 1000);
   }
+  abrirIntervalo.fimAvaliacao = -Infinity;
   function esperarFaixa() {
     const raiz = document.documentElement;
     raiz.classList.add('faixa-espera');

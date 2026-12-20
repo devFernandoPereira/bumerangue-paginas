@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>TV</title>
 <!-- Bumerangue TV. A mesma página serve para todas as lojas: o que muda fica em config.json (cores, vídeos, anúncios,
      cidade) e dados.json (notícias, cotação, clima; gerado pelo _tv/buscar-dados.mjs e completado pela própria TV). Original em src/tv/tv.html.
@@ -22,6 +22,9 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #000; cursor: none; }
   body { font-family: Roboto, system-ui, "Segoe UI", sans-serif; color: var(--texto); }
+  /* Moldura do tamanho exato da tela: o quadro (maior que a tela antes de encolher, ex.: 1248 px de largura em pé)
+     não pode "vazar", senão o navegador do app afasta o zoom para caber e o encaixe sai errado. */
+  #moldura { position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
   #palco { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
     display: grid; grid-template-columns: 1184px 1fr; grid-template-rows: minmax(0, 1fr) 100px;
     column-gap: 32px; padding: 28px 32px 0; row-gap: 24px;
@@ -275,9 +278,28 @@
   .com-rodape { margin-top: 12px; line-height: 1.25; font-size: 24px; font-weight: 700; }
   .com-rodape b { color: #ff8a3d; }
   .com-contatos { margin-top: 4px; }
+
+  /* ---------- TV em pé (app girado ou tela mais alta que larga) ----------
+     Em cima, o bloco do vídeo exatamente do tamanho de sempre (1184 × 928): vídeo, QR, avisos e os intervalos
+     continuam iguais. Embaixo, o relógio e as notícias/artes, maiores. Tela 1248 × 2219 (9:16). */
+  .em-pe #palco { width: 1248px; height: 2219px; grid-template-columns: 1fr; grid-template-rows: 928px minmax(0, 1fr) 100px; }
+  .em-pe #topo { height: 150px; }
+  .em-pe #logo { height: 150px; width: 190px; }
+  .em-pe #logo img { width: 170px; height: 130px; }
+  .em-pe #hora { font-size: 110px; }
+  .em-pe #data { font-size: 32px; }
+  .em-pe #agora { font-size: 60px; }
+  .em-pe .noticia .foto, .em-pe.com-redes .noticia .foto { height: 560px; }
+  .em-pe .noticia .corpo { padding: 26px 44px 30px; }
+  .em-pe .noticia .linha { font-size: 28px; }
+  .em-pe .noticia .tag { font-size: 26px; }
+  .em-pe .noticia h2 { font-size: 60px; }
+  .em-pe .noticia p { font-size: 34px; }
+  .em-pe .noticia .credito { font-size: 20px; }
 </style>
 </head>
 <body>
+<div id="moldura">
 <div id="palco">
   <div id="avisoSom" hidden>🔇 Aperte OK no controle para ligar o som</div>
   <div id="esquerda">
@@ -330,6 +352,7 @@
     <div id="noticias" class="cartao"><div id="barraNoticias"></div></div>
   </div>
   <div id="faixa"></div>
+</div>
 </div>
 <script>
   // Aparelhos com navegador antigo (ex.: TV box com WebView 83): substitui o que só existe em versões novas.
@@ -385,11 +408,15 @@
   let produtos = guarda.get('produtos') || []; // da planilha do lojista (se o config tiver "planilha")
   let versao = null;
 
-  // ---------- encaixa 1920×1080 em qualquer tela ----------
+  // ---------- encaixa 1920×1080 (ou 1248×2219 em pé) em qualquer tela ----------
   function encaixar() {
     const p = $('#palco');
-    const e = Math.min(innerWidth / 1920, innerHeight / 1080);
-    p.style.transform = `translate(${(innerWidth - 1920 * e) / 2}px, ${(innerHeight - 1080 * e) / 2}px) scale(${e})`;
+    // TV em pé: outro arranjo (ver .em-pe no CSS).
+    const pe = innerHeight > innerWidth;
+    document.documentElement.classList.toggle('em-pe', pe);
+    const W = pe ? 1248 : 1920, H = pe ? 2219 : 1080;
+    const e = Math.min(innerWidth / W, innerHeight / H);
+    p.style.transform = `translate(${(innerWidth - W * e) / 2}px, ${(innerHeight - H * e) / 2}px) scale(${e})`;
   }
   addEventListener('resize', encaixar);
   encaixar();
@@ -515,12 +542,32 @@
   }
 
   // Um intervalo por vez: o vídeo encolhe (classe "intervalo") e aparece o painel da vez.
-  function abrirIntervalo(classe, segundos) {
+  function abrirIntervalo(classe, segundos, tentarDepois) {
     const raiz = document.documentElement;
-    if (raiz.classList.contains('intervalo') || raiz.classList.contains('descanso')) return;
+    if (raiz.classList.contains('descanso')) return;
+    // A nossa propaganda nunca entra logo depois da avaliação da loja: quem acabou de ver o pedido de avaliação ainda
+    // pode estar avaliando. Se a avaliação está na tela ou acabou há menos de 4 min, a nossa espera e entra depois.
+    if (classe === 'comercial') {
+      const livreEm = raiz.classList.contains('avaliando') ? Infinity : abrirIntervalo.fimAvaliacao + 4 * 60000;
+      if (Date.now() < livreEm) {
+        const espera = livreEm === Infinity ? 60000 : livreEm - Date.now() + 1000;
+        setTimeout(() => abrirIntervalo(classe, segundos, true), espera);
+        return;
+      }
+    }
+    // A avaliação que cai em cima da nossa espera ela acabar (a ordem nossa → avaliação pode).
+    if (raiz.classList.contains('intervalo')) {
+      if (!tentarDepois) setTimeout(() => abrirIntervalo(classe, segundos, true), 75000);
+      return;
+    }
     raiz.classList.add('intervalo', classe);
-    setTimeout(() => { raiz.classList.remove('intervalo', classe); esperarFaixa(); }, segundos * 1000);
+    setTimeout(() => {
+      raiz.classList.remove('intervalo', classe);
+      if (classe === 'avaliando') abrirIntervalo.fimAvaliacao = Date.now();
+      esperarFaixa();
+    }, segundos * 1000);
   }
+  abrirIntervalo.fimAvaliacao = -Infinity;
   function esperarFaixa() {
     const raiz = document.documentElement;
     raiz.classList.add('faixa-espera');
