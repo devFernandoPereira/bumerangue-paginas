@@ -103,6 +103,10 @@
   .sem-video .aviso.produto h2 { font-size: 72px; white-space: normal; }
   .sem-video .aviso.produto .preco { font-size: 110px; }
   .sem-video .aviso.produto .parc { font-size: 40px; }
+  .aviso.produto.com-texto h2 { white-space: normal; font-size: 38px; }
+  .aviso.produto.com-texto p { margin-top: 6px; font-size: 24px; }
+  .sem-video .aviso.produto.com-texto h2 { font-size: 80px; }
+  .sem-video .aviso.produto.com-texto p { font-size: 40px; max-width: 90%; text-align: center; }
   .aviso.imagem { padding: 0; background: #000; }
   .aviso.imagem img { width: 100%; height: 100%; object-fit: contain; }
   .sem-video .aviso:not(.previsao) { flex-direction: column; justify-content: center; text-align: center; gap: 24px; }
@@ -636,7 +640,9 @@
     const mostrar = () => abrirIntervalo('comercial', b.segundos || 40);
     const teste = Number(new URLSearchParams(location.search).get('comercial'));
     if (teste) setTimeout(mostrar, teste > 1 ? teste * 1000 : 0); // ?comercial=1 na hora; ?comercial=20 daqui a 20 s
-    setInterval(mostrar, Math.max(3, b.aCadaMinutos || 15) * 60000);
+    setInterval(mostrar, Math.max(2, b.aCadaMinutos || 20) * 60000);
+    // "primeiroSegundos": a primeira entra logo depois de abrir (TV de demonstração no site: a visita é curta).
+    if (b.primeiroSegundos > 0) setTimeout(mostrar, b.primeiroSegundos * 1000);
   }
 
   // config.redes = [{ "tipo": "instagram" | "whatsapp" | "facebook" | "tiktok", "texto": "@loja" }]
@@ -1211,7 +1217,9 @@
     const lista = ((dados.noticias && dados.noticias.itens) || []).filter((n) => Date.now() - Date.parse(n.quando) < ((n.horas || 24) + 6) * 3600e3);
     if (!lista.length) {
       // Sem notícias (internet caiu há muito tempo): mostra um anúncio da loja no lugar.
-      const a = anunciosValidos()[0] || {};
+      // O segundo anúncio: sem vídeo, o primeiro já está no painel grande ao lado.
+      const av = anunciosValidos();
+      const a = av[1] || av[0] || {};
       return telaNoticia({ titulo: a.titulo || (cfg && cfg.nome) || '', resumo: a.texto || '', assunto: (cfg && cfg.nome) || '',
         emoji: a.emoji, cor: cfg && cfg.cores.fundoEscuro });
     }
@@ -1240,6 +1248,13 @@
 
   function telaAnuncio(a) {
     if (a.produto) return telaProduto(a.produto);
+    // "foto": anúncio com foto de verdade, no mesmo jeito do produto (foto grande e o texto embaixo/ao lado).
+    if (a.foto) {
+      const t = telaProduto({ nome: a.titulo || '', foto: a.foto, etiqueta: a.etiqueta });
+      t.classList.add('com-texto');
+      if (a.texto) t.querySelector('.info').append(el('p', null, a.texto));
+      return t;
+    }
     const t = el('section', 'aviso' + (a.imagem ? ' imagem' : ''));
     if (a.imagem) {
       const img = el('img');

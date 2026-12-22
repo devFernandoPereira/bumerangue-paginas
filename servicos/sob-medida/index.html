@@ -70,6 +70,8 @@
   .tv { position: absolute; right: 0; top: 0; width: 90%; padding: 10px; border-radius: 16px; background: #1a1c22;
     box-shadow: 0 40px 80px rgb(0 0 0 / .55), inset 0 0 0 1px rgb(255 255 255 / .08); transform: perspective(1400px) rotateY(-9deg) rotateX(2deg); }
   .palco .tv.grande { right: -17%; top: -70px; width: 116%; }
+  /* A TV grande do topo passa da beirada direita de propósito: o selo vai para a esquerda, senão fica cortado. */
+  .palco .tv.grande .selo { right: auto; left: 24px; }
   .palco:has(.tv.grande) { min-height: 540px; }
   .palco:has(.tv.grande) .cel { bottom: -40px; width: 170px; }
   .palco:has(.tv.grande) .zapcel { bottom: -60px; width: 200px; }
