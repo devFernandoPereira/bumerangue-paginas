@@ -201,6 +201,12 @@
   .sem-gap #redes > * { margin: 5px 22px 5px 0; }
   .sem-gap .noticia .linha > * + * { margin-left: 14px; }
 
+  /* Aviso de sem internet: faixa pequena embaixo, fora do palco (não gira junto com a escala, sempre legível). */
+  #sem-internet { position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 50; padding: 1.2vh 2.4vh;
+    border-radius: 999px; background: rgb(0 0 0 / .78); color: #fff; font: 700 2.6vmin/1.2 system-ui, sans-serif;
+    white-space: nowrap; box-shadow: 0 4px 18px rgb(0 0 0 / .4); }
+  #sem-internet[hidden] { display: none; }
+
   /* ---------- intervalo Bumerangue ----------
      De tempos em tempos (config.bumerangue.aCadaMinutos) o vídeo encolhe para o canto, sem parar, e entra a nossa
      propaganda: chamada, serviços e QR do site. Depois de alguns segundos tudo volta ao normal. */
@@ -300,6 +306,7 @@
 </head>
 <body>
 <div id="moldura">
+<div id="sem-internet" hidden>📶 Sem internet — confira o Wi-Fi da loja</div>
 <div id="palco">
   <div id="avisoSom" hidden>🔇 Aperte OK no controle para ligar o som</div>
   <div id="esquerda">
@@ -374,6 +381,11 @@
 (() => {
   'use strict';
   const FUSO = 'America/Sao_Paulo';
+  // Hora certa: a caixinha não tem bateria de relógio e, quando fica sem energia, pode voltar com a hora errada. Toda
+  // resposta do nosso site traz a hora do servidor (cabeçalho Date); se o relógio da caixinha estiver mais de 1 min
+  // fora, a TV usa a do servidor. agora() substitui new Date() em tudo que depende da hora (relógio, descanso, datas).
+  let desvioRelogio = 0;
+  const agora = () => new Date(Date.now() + desvioRelogio);
   const inicio = Date.now();
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, texto) => {
@@ -438,6 +450,7 @@
       base = d;
       falhasRede = 0;
     } catch { falhasRede++; /* sem internet: fica com o que já tinha */ }
+    avisoRede();
     juntar();
     aplicarMarca();
     ligarVideo();
@@ -484,6 +497,8 @@
     const t = setTimeout(() => c.abort(), 20000);
     try {
       const r = await fetch(url, { ...opcoes, signal: c.signal });
+      const servidor = Date.parse(r.headers.get('date') || '');
+      if (servidor) desvioRelogio = Math.abs(servidor - Date.now()) > 60000 ? servidor - Date.now() : 0;
       if (!r.ok) throw new Error(url + ' ' + r.status);
       return await r[tipo]();
     } finally { clearTimeout(t); }
@@ -691,7 +706,7 @@
     const t = cfg && cfg.telaLigada;
     const h = t && { abre: t.de, fecha: t.ate };
     if (!h || !(h.fecha > h.abre) || new URLSearchParams(location.search).get('descanso') === '0') return false;
-    const p = new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':');
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(agora()).split(':');
     const m = Number(p[0]) * 60 + Number(p[1]);
     const abre = h.abre * 60 - 15;
     const fecha = h.fecha * 60 + 15;
@@ -1019,17 +1034,26 @@
   }
   addEventListener('online', ligarVideo);
   addEventListener('offline', ligarVideo);
+  // Aviso discreto na tela quando a caixinha perde a internet (duas buscas seguidas falharam ou o aparelho avisou),
+  // para a loja perceber e conferir o Wi-Fi em vez de ficar com o vídeo preto sem saber por quê. Some sozinho quando
+  // a internet volta. Não aparece na demonstração dentro do site.
+  function avisoRede() {
+    const sem = !VITRINE && (navigator.onLine === false || falhasRede >= 2);
+    $('#sem-internet').hidden = !sem;
+  }
+  addEventListener('online', () => { avisoRede(); carregar().catch(() => {}); });
+  addEventListener('offline', avisoRede);
 
   // ---------- relógio ----------
   const fmtHora = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' });
   const fmtData = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, weekday: 'short', day: '2-digit', month: '2-digit' });
-  const horaLocal = () => Number(new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+  const horaLocal = () => Number(new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', hourCycle: 'h23' }).format(agora()));
   const trocarTexto = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   function relogio() {
-    const agora = new Date();
+    const hora = agora();
     const c = dados.clima;
-    trocarTexto($('#hora'), fmtHora.format(agora));
-    trocarTexto($('#data'), fmtData.format(agora).replace('.', '').replace(',', ''));
+    trocarTexto($('#hora'), fmtHora.format(hora));
+    trocarTexto($('#data'), fmtData.format(hora).replace('.', '').replace(',', ''));
     trocarTexto($('#agora'), fresco(c, 6) ? `${tempo(c.agora.simbolo)[0]} ${c.agora.temp}°` : '');
   }
 
@@ -1164,7 +1188,7 @@
   // tira a arte depois do dia (ex.: Natal). A arte aparece inteira (contain) sobre a cor da loja: sem desfoque,
   // que esquenta a caixinha.
   function artesValidas() {
-    const hoje = new Date().toISOString().slice(0, 10);
+    const hoje = agora().toISOString().slice(0, 10);
     return ((cfg && cfg.artes) || []).filter((a) => a && /^artes\/[\w.-]+$/.test(a.arquivo || '') && !(a.ate && hoje > a.ate));
   }
   function telaArte(a) {
@@ -1273,7 +1297,7 @@
       // Quando a tela sai do rodízio, o relógio para de rodar (não acumula timers o dia todo).
       if (ligado && !caixa.isConnected) { clearInterval(timer); return; }
       ligado = true;
-      const [h, m, s] = partes.format(new Date()).split(':').map(Number);
+      const [h, m, s] = partes.format(agora()).split(':').map(Number);
       svg.querySelector('.h').setAttribute('transform', `rotate(${(h % 12) * 30 + m * 0.5} 100 100)`);
       svg.querySelector('.m').setAttribute('transform', `rotate(${m * 6 + s * 0.1} 100 100)`);
       svg.querySelector('.s').setAttribute('transform', `rotate(${s * 6} 100 100)`);
