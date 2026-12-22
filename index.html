@@ -317,12 +317,17 @@
   .sub-como { margin: 72px 0 34px; font-size: clamp(30px, 4vw, 46px); }
   .sub-como em { color: var(--laranja); }
   .linha { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
-  .linha::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 8px; border-radius: 4px; background: var(--laranja); }
-  .linha li { position: relative; padding-top: 52px; counter-increment: p; }
-  .linha li::before { content: ""; position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--papel);
-    border: 6px solid var(--tinta); }
-  .linha li::after { content: "0" counter(p); position: absolute; left: 46px; top: 5px; font: 700 13px "JetBrains Mono", monospace; letter-spacing: .06em;
-    background: var(--papel); padding: 0 6px; }
+  /* Passo a passo: a linha passa por trás, no meio exato das bolinhas; o número fica dentro da bolinha. */
+  .linha::before { content: ""; position: absolute; left: 0; right: 0; top: 21px; height: 4px; border-radius: 2px; background: var(--laranja); }
+  .linha li { position: relative; padding-top: 66px; counter-increment: p; }
+  .linha li::before { content: "0" counter(p); position: absolute; left: 0; top: 0; box-sizing: border-box; width: 46px; height: 46px;
+    display: grid; place-items: center; border-radius: 50%; background: var(--laranja); color: #120500;
+    font: 700 15px/1 "JetBrains Mono", monospace; letter-spacing: .02em; box-shadow: 0 0 0 7px var(--papel);
+    transition: background-color .25s ease, color .25s ease, transform .25s ease; }
+  .linha li:hover::before { background: var(--tinta); color: #fff; transform: scale(1.08); }
+  /* Setinha na linha, chegando na bolinha do passo seguinte (o espaço entre os passos é de 28px). */
+  .linha li:not(:last-child)::after { content: ""; position: absolute; top: 14px; right: -21px; width: 0; height: 0;
+    border-left: 15px solid var(--laranja); border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
   .linha h3 { margin: 0 0 6px; font-size: 28px; }
   .linha p { margin: 0; color: var(--cinza); font-size: 16.5px; }
 
@@ -390,6 +395,23 @@
   .js .surge { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
   .js .surge.visto { opacity: 1; transform: none; }
 
+  /* Todos os quadrados reagem ao mouse (pedido do Fernando, 2026-12-22), no mesmo jeito dos cartões de ramo:
+     os brancos ficam laranja, os laranja ficam escuros e os escuros ganham borda laranja. Sobem um pouco. */
+  .cnum, .ganho, .passo, .bloco, .peca, .calc { transition: background-color .25s ease, color .25s ease, border-color .25s ease,
+    transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+  .cnum:not(.destaque):hover, .ganho:hover, .passo:hover, .bloco:not(.escuro):hover, .peca:not(.laranja):not(.escura):hover {
+    background: var(--laranja); border-color: var(--laranja); color: #120500; transform: translateY(-4px);
+    box-shadow: 0 18px 40px -18px rgb(255 90 31 / .7); }
+  :is(.cnum:not(.destaque), .ganho, .passo, .bloco:not(.escuro), .peca:not(.laranja):not(.escura)):hover :is(b, span, p, h3, li, small, .nome, .ic, .topo-peca, .cod, .quem, td, th) {
+    color: #120500; }
+  .passo:hover::before { -webkit-text-stroke-color: #120500; }
+  .cnum.destaque:hover, .peca.laranja:hover { background: var(--tinta); color: #fff; transform: translateY(-4px);
+    box-shadow: 0 18px 40px -18px rgb(11 12 16 / .6); }
+  .cnum.destaque:hover :is(b, span), .peca.laranja:hover :is(p, .topo-peca, .ic, .nome, b, span) { color: #fff; }
+  .bloco.escuro:hover, .peca.escura:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--laranja), 0 18px 40px -18px rgb(255 90 31 / .7); }
+  .calc:hover { box-shadow: 0 0 0 2px var(--laranja); }
+  .perguntas summary:hover { color: var(--laranja); }
+
   @media (max-width: 960px) {
     .palco .tv.grande { right: -2%; top: 10px; width: 100%; }
     .caso, .calc { grid-template-columns: 1fr; }
@@ -409,9 +431,10 @@
     .linha, .linha[style*="--n"] { grid-template-columns: 1fr; gap: 26px; }
     .ficha { grid-template-columns: 1fr 1fr; }
     .ficha div { border-right: 0; margin-right: 0; padding-right: 12px; }
-    .linha::before { left: 13px; right: auto; top: 0; bottom: 0; width: 8px; height: auto; }
-    .linha li { margin-top: 22px; padding: 0 0 0 58px; }
-    .linha li::after { left: 58px; top: -22px; padding: 0; }
+    .linha::before { left: 21px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; }
+    .linha li { padding: 8px 0 0 66px; min-height: 46px; }
+    .linha li:not(:last-child)::after { top: auto; right: auto; left: 14px; bottom: -20px;
+      border-top: 15px solid var(--laranja); border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 0; }
   }
   @media (max-width: 560px) {
     .palco:has(.zapcel) { min-height: 480px; }
